@@ -123,9 +123,10 @@ All EXP-019 numerical results, split manifests, model checkpoints, and preregist
     - **Verdicts (`W100`, `N=46`):** `H-A2` **NOT SUPPORTED (practically)** (`+0.58 pp` `[-0.06, +1.22]`, $p=0.0263$, $d_z=0.259$); `S-SPEC` **INCONCLUSIVE** (`+1.45 pp` `[+0.89, +2.02]`, $p=1.23 \times 10^{-5}$); `E4` calibration-depth **NOT CLAIMABLE** (`L=835.0`, $z=+0.573$, raw two-sided $p=0.5667$). Descriptive `FT-2 - ZS`: `p1_100k +0.51 pp`, `P190 -0.02 pp`, `full_v5 +0.45 pp`.
     - **Part B (`W100` SleepAccel `em_off`):** `61.23%` (`mean_single_model`) / `62.93%` (`prob_ensemble`) on `qc_clean` (`n=25`), `61.58%` / `63.43%` on `all` (`N=31`), with Bland-Altman (`qc_clean n=25`).
     - **All pre-registered experiments (`EXP-018`–`EXP-033`) are now complete.**
-12. **Author-Led Writing Workflow Organization (2026-12-02)**:
+12. **Author-Led Writing Workflow Organization & Proof Bundle (2026-12-02 / 2026-12-03)**:
     - Created read-only reference mirror `paper_reference_pack/` (`01_verified_truth/`, `02_current_drafts/`, `03_experiment_summaries/`, `04_figures_and_tables/`, and `INDEX.md`) without moving or modifying any canonical originals.
-    - Archived 3 untracked LaTeX build scratch files (`paper_orchestra_out/manuscript_jbhi.{aux,log,out}`) to `_archive/cleanup_2026_12_02/`.
+    - Created self-contained, read-only `proof_bundle/` (`01_verification_gate/` through `05_manuscript_and_figures/` + `PROOF_MANIFEST.md` with SHA-256 checksums for all 87 artifacts).
+    - Performed two-stage safe deletion (staged to `_trash_staging/`, verified `83/83 PASS` and `100.00%` numeric coverage, then permanently removed) of `_archive/cleanup_2026_12_02/`, `paper_orchestra_inputs/`, and `__pycache__/` bytecode.
     - Re-verified `.venv/bin/python scripts/verify_manuscript_numbers.py`: `PASS=83, FAIL=0, EXPECTED_FAIL=0, WARN=0`, `100.00%` (`896/896`) numeric token coverage, exit code `0`.
 13. **Next Concrete Task**:
-    - Author-led manuscript writing and review using `paper_reference_pack/` with Gemini Neon, followed by final submission packaging of `paper_orchestra_out/manuscript_jbhi.pdf`.
+    - Author-led manuscript writing and review using `paper_reference_pack/` and `proof_bundle/`, followed by final submission packaging of `paper_orchestra_out/manuscript_jbhi.pdf`.
