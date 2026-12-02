@@ -1,0 +1,210 @@
+model_id,model_name,layer_name,pytorch_class,input_shape,output_shape,calls,params
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.0,"Conv1d(1, 32, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 32, 30)",1,192
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.1,"GroupNorm(num_groups=4, num_channels=32)","(1200, 32, 30)","(1200, 32, 30)",1,64
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.2,GELU(),"(1200, 32, 30)","(1200, 32, 30)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 32, 30)","(1200, 32, 15)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.4.conv,"Conv1d(32, 64, kernel_size=5, stride=1, padding=2)","(1200, 32, 15)","(1200, 64, 15)",1,10304
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.4.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 15)","(1200, 64, 15)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.4.act,GELU(),"(1200, 64, 15)","(1200, 64, 15)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.4.res,"Conv1d(32, 64, kernel_size=1, stride=1, padding=0)","(1200, 32, 15)","(1200, 64, 15)",1,2112
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 64, 15)","(1200, 64, 7)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.6.conv,"Conv1d(64, 64, kernel_size=3, stride=1, padding=1)","(1200, 64, 7)","(1200, 64, 7)",1,12352
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.6.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 7)","(1200, 64, 7)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.6.act,GELU(),"(1200, 64, 7)","(1200, 64, 7)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.6.res,Identity,"(1200, 64, 7)","(1200, 64, 7)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.7,AdaptiveAvgPool1d(output_size=1),"(1200, 64, 7)","(1200, 64, 1)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.net.8,Dropout(p=0.2),"(1200, 64, 1)","(1200, 64, 1)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.proj,"Linear(64, 64, bias=True)","(1200, 64)","(1200, 64)",1,4160
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),hr_encoder.norm,LayerNorm([64]),"(1200, 64)","(1200, 64)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.0,"Conv1d(1, 32, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 32, 30)",1,192
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.1,"GroupNorm(num_groups=4, num_channels=32)","(1200, 32, 30)","(1200, 32, 30)",1,64
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.2,GELU(),"(1200, 32, 30)","(1200, 32, 30)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 32, 30)","(1200, 32, 15)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.4.conv,"Conv1d(32, 64, kernel_size=5, stride=1, padding=2)","(1200, 32, 15)","(1200, 64, 15)",1,10304
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.4.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 15)","(1200, 64, 15)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.4.act,GELU(),"(1200, 64, 15)","(1200, 64, 15)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.4.res,"Conv1d(32, 64, kernel_size=1, stride=1, padding=0)","(1200, 32, 15)","(1200, 64, 15)",1,2112
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 64, 15)","(1200, 64, 7)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.6.conv,"Conv1d(64, 64, kernel_size=3, stride=1, padding=1)","(1200, 64, 7)","(1200, 64, 7)",1,12352
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.6.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 7)","(1200, 64, 7)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.6.act,GELU(),"(1200, 64, 7)","(1200, 64, 7)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.6.res,Identity,"(1200, 64, 7)","(1200, 64, 7)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.7,AdaptiveAvgPool1d(output_size=1),"(1200, 64, 7)","(1200, 64, 1)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.net.8,Dropout(p=0.2),"(1200, 64, 1)","(1200, 64, 1)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.proj,"Linear(64, 64, bias=True)","(1200, 64)","(1200, 64)",1,4160
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),acc_encoder.norm,LayerNorm([64]),"(1200, 64)","(1200, 64)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),meta_proj.0,"Linear(5, 16, bias=True)","(1, 1200, 5)","(1, 1200, 16)",1,96
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),meta_proj.1,GELU(),"(1, 1200, 16)","(1, 1200, 16)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),temporal_gru,"GRU(input_size=144, hidden_size=48, num_layers=2, bidirectional=True, dropout=0.2)","PackedSeq(data=(1200, 144), batch_sizes=1200)","PackedSeq(data=(1200, 96), batch_sizes=1200) | (4, 1, 48)",1,97920
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),temp_norm,LayerNorm([96]),"(1, 1200, 96)","(1, 1200, 96)",1,192
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),classifier_head.0,"Linear(96, 64, bias=True)","(1, 1200, 96)","(1, 1200, 64)",1,6208
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),classifier_head.1,LayerNorm([64]),"(1, 1200, 64)","(1, 1200, 64)",1,128
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),classifier_head.2,GELU(),"(1, 1200, 64)","(1, 1200, 64)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),classifier_head.3,Dropout(p=0.2),"(1, 1200, 64)","(1, 1200, 64)",1,0
+model_a_w100,Model A / W100 (ConventionalCNNBiGRU),classifier_head.4,"Linear(64, 4, bias=True)","(1, 1200, 64)","(1, 1200, 4)",1,260
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.0,"Conv1d(2, 128, kernel_size=5, stride=1, padding=2)","(1, 2, 36000)","(1, 128, 36000)",1,1408
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.1,LeakyReLU(negative_slope=0.01),"(1, 128, 36000)","(1, 128, 36000)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.2,"MaxPool1d(kernel_size=6, stride=6)","(1, 128, 36000)","(1, 128, 6000)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.3,"Conv1d(128, 128, kernel_size=5, stride=1, padding=2)","(1, 128, 6000)","(1, 128, 6000)",1,82048
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.4,LeakyReLU(negative_slope=0.01),"(1, 128, 6000)","(1, 128, 6000)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.5,"Conv1d(128, 128, kernel_size=5, stride=1, padding=2)","(1, 128, 6000)","(1, 128, 6000)",1,82048
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.6,LeakyReLU(negative_slope=0.01),"(1, 128, 6000)","(1, 128, 6000)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.7,"MaxPool1d(kernel_size=5, stride=5)","(1, 128, 6000)","(1, 128, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.8,"Conv1d(128, 128, kernel_size=5, stride=1, padding=2)","(1, 128, 1200)","(1, 128, 1200)",1,82048
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.9,LeakyReLU(negative_slope=0.01),"(1, 128, 1200)","(1, 128, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.10,"Conv1d(128, 128, kernel_size=5, stride=1, padding=2)","(1, 128, 1200)","(1, 128, 1200)",1,82048
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn.11,Dropout(p=0.5),"(1, 128, 1200)","(1, 128, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.rnn,"GRU(input_size=2, hidden_size=64, num_layers=3, bidirectional=True, dropout=0.5)","(1, 36000, 2)","(1, 36000, 128) | (6, 1, 64)",1,175104
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn_ACT.0,"Conv1d(5, 16, kernel_size=9, stride=1, padding=4)","(1, 5, 1200)","(1, 16, 1200)",1,736
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn_ACT.1,LeakyReLU(negative_slope=0.01),"(1, 16, 1200)","(1, 16, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn_ACT.2,"Conv1d(16, 32, kernel_size=9, stride=1, padding=4)","(1, 16, 1200)","(1, 32, 1200)",1,4640
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn_ACT.3,LeakyReLU(negative_slope=0.01),"(1, 32, 1200)","(1, 32, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn_ACT.4,"Conv1d(32, 64, kernel_size=9, stride=1, padding=4)","(1, 32, 1200)","(1, 64, 1200)",1,18496
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn_ACT.5,Dropout(p=0.5),"(1, 64, 1200)","(1, 64, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn3.0,"Conv1d(320, 256, kernel_size=11, stride=1, padding=5)","(1, 320, 1200)","(1, 256, 1200)",1,901376
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn3.1,LeakyReLU(negative_slope=0.01),"(1, 256, 1200)","(1, 256, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn3.2,"Conv1d(256, 256, kernel_size=15, stride=1, padding=7)","(1, 256, 1200)","(1, 256, 1200)",1,983296
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn3.3,LeakyReLU(negative_slope=0.01),"(1, 256, 1200)","(1, 256, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn3.4,"Conv1d(256, 512, kernel_size=21, stride=1, padding=10)","(1, 256, 1200)","(1, 512, 1200)",1,2753024
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),cnn.cnn3.5,Dropout(p=0.5),"(1, 512, 1200)","(1, 512, 1200)",1,0
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.encoder.rnn,"GRU(input_size=517, hidden_size=96, num_layers=1, bidirectional=False, dropout=0.2)","(1, 1200, 517)","(1, 1200, 96) | (1, 1, 96)",1,177120
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.encoder.fc.0,"Linear(96, 96, bias=True)","(1, 96)","(1, 96)",1,9312
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.rnn.rnn,"GRU(input_size=2, hidden_size=32, num_layers=2, bidirectional=True, dropout=0.5)","(1, 30, 2)","(1, 30, 64) | (4, 1, 32)",1200,25728
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.rnn.fc.0,"Linear(64, 128, bias=True)","(1, 64)","(1, 128)",1200,8320
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.decoder.attention.attn,"Linear(192, 96, bias=True)","(1, 1200, 192)","(1, 1200, 96)",1200,18528
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.decoder.rnn,"GRU(input_size=100, hidden_size=96, num_layers=1, bidirectional=False, dropout=0.2)","(1, 1, 100) | (1, 1, 96)","(1, 1, 96) | (1, 1, 96)",1200,57024
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.decoder.out.0,"Linear(841, 4, bias=True)","(1, 1, 841)","(1, 1, 4)",1200,3368
+official_slamss_ifs,Official SLAMSS-IFS (OfficialSLAMSSIFSWrapper),s2s.decoder.attention.v,nn.Parameter,N/A (Attention vector),"(96,)",1200,96
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.0,"Conv1d(1, 32, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 32, 30)",1,192
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.1,"GroupNorm(num_groups=4, num_channels=32)","(1200, 32, 30)","(1200, 32, 30)",1,64
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.2,GELU(),"(1200, 32, 30)","(1200, 32, 30)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 32, 30)","(1200, 32, 15)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.4.conv,"Conv1d(32, 64, kernel_size=5, stride=1, padding=2)","(1200, 32, 15)","(1200, 64, 15)",1,10304
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.4.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 15)","(1200, 64, 15)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.4.act,GELU(),"(1200, 64, 15)","(1200, 64, 15)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.4.res,"Conv1d(32, 64, kernel_size=1, stride=1, padding=0)","(1200, 32, 15)","(1200, 64, 15)",1,2112
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 64, 15)","(1200, 64, 7)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.6.conv,"Conv1d(64, 64, kernel_size=3, stride=1, padding=1)","(1200, 64, 7)","(1200, 64, 7)",1,12352
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.6.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 7)","(1200, 64, 7)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.6.act,GELU(),"(1200, 64, 7)","(1200, 64, 7)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.prepool.6.res,Identity,"(1200, 64, 7)","(1200, 64, 7)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.0,"Conv1d(1, 32, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 32, 30)",1,192
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.1,"GroupNorm(num_groups=4, num_channels=32)","(1200, 32, 30)","(1200, 32, 30)",1,64
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.2,GELU(),"(1200, 32, 30)","(1200, 32, 30)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 32, 30)","(1200, 32, 15)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.4.conv,"Conv1d(32, 64, kernel_size=5, stride=1, padding=2)","(1200, 32, 15)","(1200, 64, 15)",1,10304
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.4.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 15)","(1200, 64, 15)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.4.act,GELU(),"(1200, 64, 15)","(1200, 64, 15)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.4.res,"Conv1d(32, 64, kernel_size=1, stride=1, padding=0)","(1200, 32, 15)","(1200, 64, 15)",1,2112
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 64, 15)","(1200, 64, 7)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.6.conv,"Conv1d(64, 64, kernel_size=3, stride=1, padding=1)","(1200, 64, 7)","(1200, 64, 7)",1,12352
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.6.gn,"GroupNorm(num_groups=4, num_channels=64)","(1200, 64, 7)","(1200, 64, 7)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.6.act,GELU(),"(1200, 64, 7)","(1200, 64, 7)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.prepool.6.res,Identity,"(1200, 64, 7)","(1200, 64, 7)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),intra_film.film_proj,"Conv1d(64, 128, kernel_size=1, stride=1, padding=0)","(1200, 64, 7)","(1200, 128, 7)",1,8320
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.pool,AdaptiveAvgPool1d(output_size=1),"(1200, 64, 7)","(1200, 64, 1)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.dropout,Dropout(p=0.2),"(1200, 64)","(1200, 64)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.proj,"Linear(64, 64, bias=True)","(1200, 64)","(1200, 64)",1,4160
+full_v5,full_v5 (UltradianPyramidalCoupler),hr_encoder.norm,LayerNorm([64]),"(1200, 64)","(1200, 64)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.pool,AdaptiveAvgPool1d(output_size=1),"(1200, 64, 7)","(1200, 64, 1)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.dropout,Dropout(p=0.2),"(1200, 64)","(1200, 64)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.proj,"Linear(64, 64, bias=True)","(1200, 64)","(1200, 64)",1,4160
+full_v5,full_v5 (UltradianPyramidalCoupler),acc_encoder.norm,LayerNorm([64]),"(1200, 64)","(1200, 64)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),meta_proj.0,"Linear(5, 16, bias=True)","(1, 1200, 5)","(1, 1200, 16)",1,96
+full_v5,full_v5 (UltradianPyramidalCoupler),meta_proj.1,GELU(),"(1, 1200, 16)","(1, 1200, 16)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),fine_gru,"GRU(input_size=144, hidden_size=48, num_layers=1, bidirectional=True, dropout=0.0)","PackedSeq(data=(1200, 144), batch_sizes=1200)","PackedSeq(data=(1200, 96), batch_sizes=1200) | (2, 1, 48)",1,55872
+full_v5,full_v5 (UltradianPyramidalCoupler),mask_pool,MaskWeightedPool1d,"(1, 1200, 96) | (1, 1200, 1)","(1, 300, 96)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),coarse_gru,"GRU(input_size=96, hidden_size=48, num_layers=1, bidirectional=True, dropout=0.0)","PackedSeq(data=(300, 96), batch_sizes=300)","PackedSeq(data=(300, 96), batch_sizes=300) | (2, 1, 48)",1,42048
+full_v5,full_v5 (UltradianPyramidalCoupler),fusion_proj,"Linear(192, 96, bias=True)","(1, 1200, 192)","(1, 1200, 96)",1,18528
+full_v5,full_v5 (UltradianPyramidalCoupler),temp_norm,LayerNorm([96]),"(1, 1200, 96)","(1, 1200, 96)",1,192
+full_v5,full_v5 (UltradianPyramidalCoupler),classifier_head.0,"Linear(96, 64, bias=True)","(1, 1200, 96)","(1, 1200, 64)",1,6208
+full_v5,full_v5 (UltradianPyramidalCoupler),classifier_head.1,LayerNorm([64]),"(1, 1200, 64)","(1, 1200, 64)",1,128
+full_v5,full_v5 (UltradianPyramidalCoupler),classifier_head.2,GELU(),"(1, 1200, 64)","(1, 1200, 64)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),classifier_head.3,Dropout(p=0.2),"(1, 1200, 64)","(1, 1200, 64)",1,0
+full_v5,full_v5 (UltradianPyramidalCoupler),classifier_head.4,"Linear(64, 4, bias=True)","(1, 1200, 64)","(1, 1200, 4)",1,260
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.0,"Conv1d(1, 24, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 24, 30)",1,144
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.1,"GroupNorm(num_groups=4, num_channels=24)","(1200, 24, 30)","(1200, 24, 30)",1,48
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.2,GELU(),"(1200, 24, 30)","(1200, 24, 30)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 24, 30)","(1200, 24, 15)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.4.conv,"Conv1d(24, 48, kernel_size=5, stride=1, padding=2)","(1200, 24, 15)","(1200, 48, 15)",1,5808
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.4.gn,"GroupNorm(num_groups=4, num_channels=48)","(1200, 48, 15)","(1200, 48, 15)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.4.act,GELU(),"(1200, 48, 15)","(1200, 48, 15)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.4.res,"Conv1d(24, 48, kernel_size=1, stride=1, padding=0)","(1200, 24, 15)","(1200, 48, 15)",1,1200
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 48, 15)","(1200, 48, 7)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.6.conv,"Conv1d(48, 48, kernel_size=3, stride=1, padding=1)","(1200, 48, 7)","(1200, 48, 7)",1,6960
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.6.gn,"GroupNorm(num_groups=4, num_channels=48)","(1200, 48, 7)","(1200, 48, 7)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.6.act,GELU(),"(1200, 48, 7)","(1200, 48, 7)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.6.res,Identity,"(1200, 48, 7)","(1200, 48, 7)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.7,AdaptiveAvgPool1d(output_size=1),"(1200, 48, 7)","(1200, 48, 1)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.net.8,Dropout(p=0.2),"(1200, 48, 1)","(1200, 48, 1)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.proj,"Linear(48, 48, bias=True)","(1200, 48)","(1200, 48)",1,2352
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),hr_encoder.norm,LayerNorm([48]),"(1200, 48)","(1200, 48)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.0,"Conv1d(1, 24, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 24, 30)",1,144
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.1,"GroupNorm(num_groups=4, num_channels=24)","(1200, 24, 30)","(1200, 24, 30)",1,48
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.2,GELU(),"(1200, 24, 30)","(1200, 24, 30)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 24, 30)","(1200, 24, 15)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.4.conv,"Conv1d(24, 48, kernel_size=5, stride=1, padding=2)","(1200, 24, 15)","(1200, 48, 15)",1,5808
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.4.gn,"GroupNorm(num_groups=4, num_channels=48)","(1200, 48, 15)","(1200, 48, 15)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.4.act,GELU(),"(1200, 48, 15)","(1200, 48, 15)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.4.res,"Conv1d(24, 48, kernel_size=1, stride=1, padding=0)","(1200, 24, 15)","(1200, 48, 15)",1,1200
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 48, 15)","(1200, 48, 7)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.6.conv,"Conv1d(48, 48, kernel_size=3, stride=1, padding=1)","(1200, 48, 7)","(1200, 48, 7)",1,6960
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.6.gn,"GroupNorm(num_groups=4, num_channels=48)","(1200, 48, 7)","(1200, 48, 7)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.6.act,GELU(),"(1200, 48, 7)","(1200, 48, 7)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.6.res,Identity,"(1200, 48, 7)","(1200, 48, 7)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.7,AdaptiveAvgPool1d(output_size=1),"(1200, 48, 7)","(1200, 48, 1)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.net.8,Dropout(p=0.2),"(1200, 48, 1)","(1200, 48, 1)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.proj,"Linear(48, 48, bias=True)","(1200, 48)","(1200, 48)",1,2352
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),acc_encoder.norm,LayerNorm([48]),"(1200, 48)","(1200, 48)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),meta_proj.0,"Linear(5, 16, bias=True)","(1, 1200, 5)","(1, 1200, 16)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),meta_proj.1,GELU(),"(1, 1200, 16)","(1, 1200, 16)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),temporal_gru,"GRU(input_size=112, hidden_size=38, num_layers=2, bidirectional=True, dropout=0.2)","PackedSeq(data=(1200, 112), batch_sizes=1200)","PackedSeq(data=(1200, 76), batch_sizes=1200) | (4, 1, 38)",1,61104
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),temp_norm,LayerNorm([76]),"(1, 1200, 76)","(1, 1200, 76)",1,152
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),classifier_head.0,"Linear(76, 48, bias=True)","(1, 1200, 76)","(1, 1200, 48)",1,3696
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),classifier_head.1,LayerNorm([48]),"(1, 1200, 48)","(1, 1200, 48)",1,96
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),classifier_head.2,GELU(),"(1, 1200, 48)","(1, 1200, 48)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),classifier_head.3,Dropout(p=0.2),"(1, 1200, 48)","(1, 1200, 48)",1,0
+p1_100k,p1_100k (ScaledConventionalCNNBiGRU),classifier_head.4,"Linear(48, 4, bias=True)","(1, 1200, 48)","(1, 1200, 4)",1,196
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.0,"Conv1d(1, 36, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 36, 30)",1,216
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.1,"GroupNorm(num_groups=4, num_channels=36)","(1200, 36, 30)","(1200, 36, 30)",1,72
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.2,GELU(),"(1200, 36, 30)","(1200, 36, 30)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 36, 30)","(1200, 36, 15)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.4.conv,"Conv1d(36, 72, kernel_size=5, stride=1, padding=2)","(1200, 36, 15)","(1200, 72, 15)",1,13032
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.4.gn,"GroupNorm(num_groups=4, num_channels=72)","(1200, 72, 15)","(1200, 72, 15)",1,144
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.4.act,GELU(),"(1200, 72, 15)","(1200, 72, 15)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.4.res,"Conv1d(36, 72, kernel_size=1, stride=1, padding=0)","(1200, 36, 15)","(1200, 72, 15)",1,2664
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 72, 15)","(1200, 72, 7)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.6.conv,"Conv1d(72, 72, kernel_size=3, stride=1, padding=1)","(1200, 72, 7)","(1200, 72, 7)",1,15624
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.6.gn,"GroupNorm(num_groups=4, num_channels=72)","(1200, 72, 7)","(1200, 72, 7)",1,144
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.6.act,GELU(),"(1200, 72, 7)","(1200, 72, 7)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.6.res,Identity,"(1200, 72, 7)","(1200, 72, 7)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.7,AdaptiveAvgPool1d(output_size=1),"(1200, 72, 7)","(1200, 72, 1)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.net.8,Dropout(p=0.2),"(1200, 72, 1)","(1200, 72, 1)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.proj,"Linear(72, 72, bias=True)","(1200, 72)","(1200, 72)",1,5256
+p190,P190 (ScaledConventionalCNNBiGRU),hr_encoder.norm,LayerNorm([72]),"(1200, 72)","(1200, 72)",1,144
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.0,"Conv1d(1, 36, kernel_size=5, stride=1, padding=2)","(1200, 1, 30)","(1200, 36, 30)",1,216
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.1,"GroupNorm(num_groups=4, num_channels=36)","(1200, 36, 30)","(1200, 36, 30)",1,72
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.2,GELU(),"(1200, 36, 30)","(1200, 36, 30)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.3,"MaxPool1d(kernel_size=2, stride=2)","(1200, 36, 30)","(1200, 36, 15)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.4.conv,"Conv1d(36, 72, kernel_size=5, stride=1, padding=2)","(1200, 36, 15)","(1200, 72, 15)",1,13032
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.4.gn,"GroupNorm(num_groups=4, num_channels=72)","(1200, 72, 15)","(1200, 72, 15)",1,144
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.4.act,GELU(),"(1200, 72, 15)","(1200, 72, 15)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.4.res,"Conv1d(36, 72, kernel_size=1, stride=1, padding=0)","(1200, 36, 15)","(1200, 72, 15)",1,2664
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.5,"MaxPool1d(kernel_size=2, stride=2)","(1200, 72, 15)","(1200, 72, 7)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.6.conv,"Conv1d(72, 72, kernel_size=3, stride=1, padding=1)","(1200, 72, 7)","(1200, 72, 7)",1,15624
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.6.gn,"GroupNorm(num_groups=4, num_channels=72)","(1200, 72, 7)","(1200, 72, 7)",1,144
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.6.act,GELU(),"(1200, 72, 7)","(1200, 72, 7)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.6.res,Identity,"(1200, 72, 7)","(1200, 72, 7)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.7,AdaptiveAvgPool1d(output_size=1),"(1200, 72, 7)","(1200, 72, 1)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.net.8,Dropout(p=0.2),"(1200, 72, 1)","(1200, 72, 1)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.proj,"Linear(72, 72, bias=True)","(1200, 72)","(1200, 72)",1,5256
+p190,P190 (ScaledConventionalCNNBiGRU),acc_encoder.norm,LayerNorm([72]),"(1200, 72)","(1200, 72)",1,144
+p190,P190 (ScaledConventionalCNNBiGRU),meta_proj.0,"Linear(5, 16, bias=True)","(1, 1200, 5)","(1, 1200, 16)",1,96
+p190,P190 (ScaledConventionalCNNBiGRU),meta_proj.1,GELU(),"(1, 1200, 16)","(1, 1200, 16)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),temporal_gru,"GRU(input_size=160, hidden_size=50, num_layers=2, bidirectional=True, dropout=0.2)","PackedSeq(data=(1200, 160), batch_sizes=1200)","PackedSeq(data=(1200, 100), batch_sizes=1200) | (4, 1, 50)",1,109200
+p190,P190 (ScaledConventionalCNNBiGRU),temp_norm,LayerNorm([100]),"(1, 1200, 100)","(1, 1200, 100)",1,200
+p190,P190 (ScaledConventionalCNNBiGRU),classifier_head.0,"Linear(100, 64, bias=True)","(1, 1200, 100)","(1, 1200, 64)",1,6464
+p190,P190 (ScaledConventionalCNNBiGRU),classifier_head.1,LayerNorm([64]),"(1, 1200, 64)","(1, 1200, 64)",1,128
+p190,P190 (ScaledConventionalCNNBiGRU),classifier_head.2,GELU(),"(1, 1200, 64)","(1, 1200, 64)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),classifier_head.3,Dropout(p=0.2),"(1, 1200, 64)","(1, 1200, 64)",1,0
+p190,P190 (ScaledConventionalCNNBiGRU),classifier_head.4,"Linear(64, 4, bias=True)","(1, 1200, 64)","(1, 1200, 4)",1,260
