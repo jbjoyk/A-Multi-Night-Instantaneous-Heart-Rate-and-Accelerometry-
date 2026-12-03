@@ -25,7 +25,7 @@
 | `full_v5_vs_P190` | +0.14 | [-0.34, +0.61] | -1.50 pp | 0.00e+00 | 1.23e-08 | 7.65e-09 | **PASS** | PASS / PASS |
 | `full_v5_vs_P190` | +0.14 | [-0.34, +0.61] | -2.00 pp | 0.00e+00 | 1.18e-11 | 3.63e-10 | **PASS** | PASS / PASS |
 
-> **Resolution:** Under the standardized `α = 0.025` bootstrap-CI rule, **`W100 vs. SLAMSS-IFS` PASSES** non-inferiority at both `Δ = -1.50 pp` (`ci95_low = -1.44 > -1.50`, `p_boot = 0.0176`) and `Δ = -2.00 pp` (`p_boot = 0.0005`), whereas **`p1_100k vs. SLAMSS-IFS` FAILS** at `-1.50 pp` (`ci95_low = -1.57 < -1.50`, `p_boot = 0.0365`) and **PASSES** at `-2.00 pp` (`p_boot = 0.0014`). Note that under rank-based Wilcoxon at `α = 0.025`, `W100` is borderline (`p = 0.0330`, PASS at `α = 0.05`).
+> **Resolution:** Under the standardized `α = 0.025` bootstrap-CI rule, **`W100 vs. SLAMSS-IFS` PASSES** non-inferiority at both `Δ = -1.50 pp` (`ci95_low = -1.44 > -1.50`, `p_boot = 0.0175`) and `Δ = -2.00 pp` (`p_boot = 0.0005`), whereas **`p1_100k vs. SLAMSS-IFS` FAILS** at `-1.50 pp` (`ci95_low = -1.57 < -1.50`, `p_boot = 0.0351`) and **PASSES** at `-2.00 pp` (`p_boot = 0.0021`). Note that under rank-based Wilcoxon at `α = 0.025`, `W100` is borderline (`p = 0.0330`, PASS at `α = 0.05`).
 
 ### 1.2 Serialized INT8 Flash Size (`182.00–375.16 KiB` vs. `210.0–404.0 KiB`)
 
