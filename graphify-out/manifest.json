@@ -6504,8 +6504,8 @@
     "semantic_hash": ""
   },
   "docs/verification/verification_summary.md": {
-    "mtime": 1796314521.5500202,
-    "seen": 1796314727.3141832,
+    "mtime": 1796318569.4661677,
+    "seen": 1796318595.007273,
     "ast_hash": "4d6d3be4e8024e10568ceddd9c1efd6e",
     "semantic_hash": ""
   },
@@ -7860,9 +7860,9 @@
     "semantic_hash": ""
   },
   "experiments/EXP-034_professor_audit/exp034_full_audit_summary.json": {
-    "mtime": 1796314660.2246962,
-    "seen": 1796314727.3139436,
-    "ast_hash": "7bafa8714a3811136dd5e55203f65e66",
+    "mtime": 1796318567.7181478,
+    "seen": 1796318595.007002,
+    "ast_hash": "480aff79b522f16b096712a48f71e001",
     "semantic_hash": ""
   },
   "experiments/EXP-034_professor_audit/launch_part2_gpu_queue.py": {
@@ -8667,6 +8667,90 @@
     "mtime": 1796314660.2255864,
     "seen": 1796314727.314241,
     "ast_hash": "6669b70ce5c8bdbe61f0cff0868c172c",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/build_reconciliation_docs.py": {
+    "mtime": 1796318540.29502,
+    "seen": 1796318595.0070002,
+    "ast_hash": "f1c3c5a8a093a0ddf58a8f7432f85b6b",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/reconciliation_metrics.json": {
+    "mtime": 1796318083.583681,
+    "seen": 1796318595.0071132,
+    "ast_hash": "d46f02fb670510640826d01534ff68c1",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/run_reconciliation_pass.py": {
+    "mtime": 1796317346.5404665,
+    "seen": 1796318595.0071182,
+    "ast_hash": "ee92abffed9fbd74f9884bde1c4070a7",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/audit/edge_claim.md": {
+    "mtime": 1796318567.694145,
+    "seen": 1796318595.0073361,
+    "ast_hash": "b23a3674a84e5b38cb4c0b20dae46f74",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/audit/reconciliation.md": {
+    "mtime": 1796318567.6931477,
+    "seen": 1796318595.0073369,
+    "ast_hash": "f909d4cb36044735205676f0b7d9646e",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/reviewer_responses.md": {
+    "mtime": 1796318567.6941826,
+    "seen": 1796318595.0073378,
+    "ast_hash": "0d0fd1e2b23438c0cec50ef6d97b8ce3",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_bidsleep_core6.png": {
+    "mtime": 1796318081.13466,
+    "seen": 1796318595.0075438,
+    "ast_hash": "d58dfc4aab15b807ac011e3582fc9581",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_bidsleep_core6.svg": {
+    "mtime": 1796318081.3456619,
+    "seen": 1796318595.0075448,
+    "ast_hash": "2f42034e9e96fa2c9a678335a1322a94",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_bidsleep_remlat_durations.png": {
+    "mtime": 1796318082.6856735,
+    "seen": 1796318595.0075457,
+    "ast_hash": "45083b4b6046a4eb173572ad91ee55cb",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_bidsleep_remlat_durations.svg": {
+    "mtime": 1796318082.856675,
+    "seen": 1796318595.0075462,
+    "ast_hash": "942fb324c9db3221c44ca28112418ac0",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_sleepaccel_core6.png": {
+    "mtime": 1796318081.943667,
+    "seen": 1796318595.007547,
+    "ast_hash": "0e83c39f1bc41c2c150feeeefee6cb04",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_sleepaccel_core6.svg": {
+    "mtime": 1796318082.162669,
+    "seen": 1796318595.0075476,
+    "ast_hash": "63986cad4e77a62005114740538117df",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_sleepaccel_remlat_durations.png": {
+    "mtime": 1796318083.3826792,
+    "seen": 1796318595.007548,
+    "ast_hash": "e911cc00e70909b8a4612809c4ba3e58",
+    "semantic_hash": ""
+  },
+  "experiments/EXP-034_professor_audit/figures/fig_ba_sleepaccel_remlat_durations.svg": {
+    "mtime": 1796318083.5606809,
+    "seen": 1796318595.0075486,
+    "ast_hash": "f9b1f6c76b2d383a7083f3364181520c",
     "semantic_hash": ""
   }
 }

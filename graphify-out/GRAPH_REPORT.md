@@ -1,23 +1,23 @@
 # Graph Report - 02. A Multi-Night Instantaneous Heart Rate and Accelerometry Dataset with EEG Sleep Stage Labels  (2026-12-03)
 
 ## Corpus Check
-- 1337 files · ~1,503,879 words
+- 1343 files · ~1,616,410 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 260 file(s) not represented in the graph (top: .csv 227, .log 11, .tex 6)
 
 ## Summary
-- 6671 nodes · 12310 edges · 516 communities (360 shown, 156 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1086 edges (avg confidence: 0.91)
+- 6723 nodes · 12440 edges · 526 communities (370 shown, 156 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1096 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b1fb8e23`
+- Built from commit: `4afdf2b0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - pandas
-- RandomCropSleepDataset
+- prepare_sleepaccel.py
 - ExperimentStateMachine
 - Safety, Calibration Thresholds, and External Clinical PSG Generalisation of Lightweight Consumer-Smartwatch Sleep Staging: A Pre-Registered, Leakage-Free Study
 - load_all_records_by_subject
@@ -36,7 +36,7 @@
 - Safety, Calibration Thresholds, and External Clinical PSG Generalisation of Lightweight Consumer-Smartwatch Sleep Staging: A Pre-Registered, Leakage-Free Study
 - evaluate_dataset
 - Manuscript Draft: Sections 1–8 (Version 0.1)
-- render_diagram
+- generate_fig1_architecture.py
 - analyze_exp031_confirmatory.py
 - test_nas_iteration1_adversarial.py
 - Master Roadmap Audit: Research Direction v4 Comprehensive Assessment
@@ -46,7 +46,7 @@
 - .__init__
 - governor.py
 - Research Governance, Autonomy Policies, and Scientific Safeguards
-- hypothesis_agent.py
+- build_report_architectures.py
 - render_separate_arch_diagrams.py
 - .__init__
 - .__init__
@@ -71,12 +71,12 @@
 - CircadianAnchoredCrossAttention
 - run_exp018_execution.py
 - 2. Objective-by-Objective Goal Attainment Audit
-- LinearChainCRF4
+- build_exp013_model
 - analyze_tsk08_paired_benchmark.py
 - 3. Results
 - EGM Synchronization Review Report: Post-Sync Audit of Research Workspace
 - SLEEP Research Direction (v4, full and consolidated)
-- run_part1_eval.py
+- evaluate_model_bidsleep_oof
 - 3. Results
 - EXP012_AUDIT/EXP012_AUDIT_REPORT.md
 - SUPERVISOR_REVIEW_EXP012/EXP012_AUDIT_REPORT.md
@@ -95,7 +95,7 @@
 - 1. `[egm-design]` — Biostatistical Design, Claim Boundaries & TRIPOD+AI Rigor
 - run_part1_edge_profile.py
 - raw_artifacts
-- evaluate_outer_test
+- InterEpochSkipAttentionCNNBiGRU
 - audit_calibration_stage_coverage
 - Detailed Findings
 - DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU
@@ -114,14 +114,14 @@
 - EXP-014 Protocol Specification: 5-Fold Subject Cross-Validation
 - EXP-017 Final Report: Controlled Evaluation of Sequence Truncation in Wearable Sleep Staging
 - evaluate_model_on_epochs
-- build_report_figures_2_3_4.py
+- matplotlib_pyplot
 - Independent Governance and Scientific Review: Phase A3 Diagnostic Extraction Specification
 - Prioritized Findings (Blockers -> Major -> Nits)
 - Autoresearch & AI-Scientist Adaptation Document
 - Detailed Audit by Document & Dimension
 - PRE-REGISTRATION: EXP-019, H-A Multi-Night Within-Person Adaptation
 - PRE-REGISTRATION: SLAMSS-IFS Matched 5-Fold Cross-Validation Paired Comparative Benchmark
-- test_frozen_test_shield.py
+- evaluate_outer_test
 - Tensor
 - reconciled_sleepaccel_part_b
 - EXP-013: Rigorous Component Attribution Experiment Results
@@ -155,7 +155,7 @@
 - Decisions
 - Prioritized Findings & Resolution Actions
 - phan2023lseqsleepnet
-- run_full_analysis
+- estimate_pi_src_from_records
 - Comprehensive Resolution Report: BIDSleep Candidates 2, 4, and 5
 - CODE_FOR_REVIEW.md: Source Code of Critical Pipeline and Model Components
 - Research Handoff
@@ -219,18 +219,18 @@
 - quarantine_erratum_status
 - Technical & Experimental Report (Code- & Artifact-Verified)
 - Detailed Reviewer Observations
-- Tensor
-- ScientificReviewer
+- nas_iteration17_model.py
+- experiment_engine.py
 - subject_analysis.md: Per-Subject Staging Performance, Reliability, and Covariate Analysis
 - test_exp019_invariants.py
 - SLAMSS_IFS
-- RCCLoss
+- build_exp029_model
 - Manuscript Unresolved Evidence & Open Verification Register
 - evaluate_validation_sweep
 - torch
 - bidsleep_within_cohort_agreement_analysis.py
 - RCCLoss
-- Tensor
+- build_report_tables_and_md.py
 - Stage D Post-Execution EGM Drift Report
 - evaluate_model
 - 01_verification_gate/claim_registry.yaml
@@ -359,13 +359,12 @@
 - compute_bh_fdr
 - build_report_architectures.py
 - run_stage3_dual_gpu.sh
-- RandomCropSleepDataset
-- Target Files to Create/Modify
+- eval_arm_both_datasets
+- .compute_night_metrics
 - subject_metrics
 - evaluate_dataset
 - tolerance
 - Phase D Experimental Decision Plan: BIDSleep Personalization Project
-- 4. Model 4: `p1_100k` (`ScaledConventionalCNNBiGRU`, 98,940 params)
 - evaluate_dataset
 - subject_metrics
 - evaluate_dataset
@@ -376,8 +375,8 @@
 - evaluate_dataset
 - Stage 2: Final Model Freeze Verification Report
 - Research Knowledge & Literature Intelligence System
-- compute_ece
-- build_exp013_model
+- UnbiasedHypersphericalBoundedMarginPyramidCNNBiGRU
+- evaluate_validation_sweep_exp013
 - json
 - sleepaccel
 - 01_verified_truth/claim_registry.yaml
@@ -434,8 +433,8 @@
 - int8_profiles
 - dreamt_v2_2_0
 - simons_sleep_project
-- test_exp019b_features.py
-- DecisionEngine
+- Target Files to Create / Modify
+- evaluate_model_sleepaccel
 - berry_2020_aasm
 - experiments/README.md
 - brookshire_2024
@@ -448,21 +447,22 @@
 - SlidingWindowPredictor
 - FinalModelConfig
 - justified_reference_collisions
-- Code Discrepancy in `experiments/EXP-019/exp019_adaptation_core.py`
+- evaluate_dataset
 - target_documents
 - Comprehension Audit Findings (Stage 6 Naive Peer-Reviewer & TRIPOD+AI Biostatistician Assessment)
 - Independent Forensic & Governance Audit: Phase A Close-Out Evaluation
 - Prioritized Findings (Blockers -> Major -> Nits)
 - Forensic Audit: TSK-06 Calibration-Depth Zero-Shot Baseline Discrepancy
-- matplotlib_pyplot
+- evaluate_dataset
 - PRE-REGISTRATION (PROPOSAL): EXP-034, 500-Epoch Convergence Audit on Compact CNN-BiGRU Widths
 - Goldfish Review Report: Round 1 (EXP-018 Design Proposal)
 - 01_verification_gate/facts.yaml
 - paper
 - version_evidence
+- OfficialSLAMSSCompositeLoss
 - justified_reference_collisions
 - evaluate_dataset
-- run_part2_classical_gbm.py
+- test_exp027_exp028_preflight.py
 - EXP-014: 75-Run 5-Fold Cross-Validation & Autonomous NAS Loop
 - EXP-017: Sequence Horizon Evaluation ($T=600$ vs $T \le 1200$)
 - int8_profiles
@@ -471,25 +471,25 @@
 - dreamt_v2_2_0
 - COVER_LETTER_JBHI.md
 - simons_sleep_project
-- test_sliding_inference_full_night_coverage
+- build_reconciliation_docs.py
 - 01_verified_truth/facts.yaml
 - paper
 - version_evidence
-- Technical & Experimental Report (Code- & Artifact-Verified)
-- raw_materials/experimental_log.md
+- main
+- .__init__
 - Stage D Pre-Execution Drift Report (DEC-037 Gate)
 - Paper Reference Pack (`paper_reference_pack/`)
-- profile_official_slamss_ifs_hw.py
+- Tensor
 - evaluate_dataset
 - int8_profiles
 - hardware_devices_verified_in_readme
 - dreamt_v2_2_0
 - simons_sleep_project
-- run_k_learning_curve
-- run_ua2_rerun
+- exp019_adaptation_core.py
+- evaluate_p2_manifest
 - Competing Hypotheses Database: Heterogeneous Adaptation Response
-- test_recurrent_padding.py
-- EXP-031 Pre-Execution Drift & Readiness Report
+- evaluate_1epoch_fold1
+- Verification Plan
 - 11. Final Decision & Next EGM Action
 - berry_2020_aasm
 - irb_evidence
@@ -502,8 +502,8 @@
 - Research State
 - 01_verified_truth/internal_id_map.md
 - EXP-008: Boundary Weight Sweep & GRL Disentanglement
-- ModalityMaskedWrapper
-- create_infinite_batch_stream
+- Non-Functional Requirements
+- Alternatives Considered
 - berry_2020_aasm
 - irb_evidence
 - brookshire_2024
@@ -511,8 +511,18 @@
 - oldham_1962
 - van_der_aar_2025
 - Proof Bundle Manifest (`proof_bundle/`)
-- 04_model_architectures_and_tables/exp031_models.py
+- build_exp031_model
 - 01_verification_gate/internal_id_map.md
+- Technical Plan (Architecture)
+- map_sleepaccel_labels
+- robust_scale
+- Edge Deployment Claim Governance & Pareto Boundary Specification
+- Explicit Methodological Responses
+- BoundedMarginCrossModalSynergy
+- DualScaleAccelerometryDSLBS
+- DualScaleLocalBasalStandardization
+- DynamicCircadianPhaseGating
+- MultiScaleLocalUltradianLatentNorm
 
 ## God Nodes (most connected - your core abstractions)
 1. `ConventionalCNNBiGRU` - 130 edges
@@ -527,49 +537,49 @@
 10. `DatasetGate` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `NAS Iteration 1 — Pre-Recurrent Multi-Scale Temporal Fusion (Completed)` --references--> `MultiScaleConventionalCNNBiGRU`  [INFERRED]
-  EXPERIMENTS.md → experiments/EXP-014/nas_iteration1_model.py
-- `EXP-019-EXPLORATORY — 500-Epoch Extended Training Benchmark: Baseline vs MultiScale (Completed)` --references--> `MultiScaleConventionalCNNBiGRU`  [INFERRED]
-  EXPERIMENTS.md → experiments/EXP-014/nas_iteration1_model.py
-- `EXP-019 — Multi-Night Within-Person Adaptation (Confirmatory Test of Hypothesis H-A) (Completed)` --references--> `compute_wearable_quality_mask()`  [INFERRED]
-  EXPERIMENTS.md → experiments/EXP-019/exp019_adaptation_core.py
-- `Governance Summary & Leakage Status` --references--> `robust_scale()`  [INFERRED]
-  EXPERIMENTS.md → experiments/EXP-027/prepare_sleepaccel.py
 - `SleepAccel Zero-Shot (`n = 25 qc_clean`, `*_sleepaccel_summary.json`)` --references--> `DampedEMCalibrator`  [INFERRED]
   docs/audits/EXP029_POST_EXECUTION_EGM_DRIFT_REPORT.md → experiments/EXP-029/exp029_calibration.py
+- `Axis 4: Unit Tests & Smoke Telemetry` --references--> `DampedEMCalibrator`  [INFERRED]
+  docs/audits/EXP029_PRE_EXECUTION_DRIFT_REPORT.md → experiments/EXP-029/exp029_calibration.py
+- `Alternative C: Keep `DampedEMCalibrator` (`em_on`) in SleepAccel Evaluation` --references--> `DampedEMCalibrator`  [INFERRED]
+  docs/designs/exp030_cnn_bigru_capacity_pareto.md → experiments/EXP-029/exp029_calibration.py
+- `Non-Goals` --references--> `DampedEMCalibrator`  [INFERRED]
+  docs/designs/exp030_cnn_bigru_capacity_pareto.md → experiments/EXP-029/exp029_calibration.py
+- `The Problem` --references--> `DampedEMCalibrator`  [INFERRED]
+  docs/designs/exp030_cnn_bigru_capacity_pareto.md → experiments/EXP-029/exp029_calibration.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (516 total, 156 thin omitted)
+## Communities (526 total, 156 thin omitted)
 
 ### Community 0 - "pandas"
-Cohesion: 0.32
+Cohesion: 0.29
 Nodes (10): build_figure_1(), build_figure_2(), build_figure_3(), build_figure_4(), build_figure_5(), main(), pick_col(), save_fig() (+2 more)
 
-### Community 1 - "RandomCropSleepDataset"
-Cohesion: 0.10
-Nodes (6): create_infinite_batch_stream(), RandomCropSleepDataset, seed_worker(), train_and_save_checkpoint(), evaluate_records(), train_single_run()
+### Community 1 - "prepare_sleepaccel.py"
+Cohesion: 0.20
+Nodes (8): compute_sha256(), download_sleepaccel(), ExternalValidationGateError, _load_txt_auto(), main(), preprocess_sleepaccel_subject(), run_preflight_distribution_gate(), verify_sleepaccel_manifest()
 
 ### Community 2 - "ExperimentStateMachine"
-Cohesion: 0.13
-Nodes (13): 2.7 State Machine Validator (`research_engine/state_machine.py`), Invariants, ExecutionMode, ExecutionModeViolationError, ExperimentStateMachine, IllegalStateTransitionError, LifecycleStatus, sample_memory() (+5 more)
+Cohesion: 0.18
+Nodes (12): 2.7 State Machine Validator (`research_engine/state_machine.py`), Invariants, ExecutionMode, ExecutionModeViolationError, ExperimentStateMachine, IllegalStateTransitionError, LifecycleStatus, test_execution_mode_mutation_rejected() (+4 more)
 
 ### Community 3 - "Safety, Calibration Thresholds, and External Clinical PSG Generalisation of Lightweight Consumer-Smartwatch Sleep Staging: A Pre-Registered, Leakage-Free Study"
 Cohesion: 0.04
 Nodes (44): 1.1 Clinical and Wearable Context, 1.2 The Promise and Peril of Personalisation, 1.3 Addressed Research Gaps and Claim Boundaries, 1. Introduction, 2.1 Study Design, Datasets, and Participant Flow, 2.2 Input Representation, Architectures, and Edge Quantisation, 2.3 Personalisation Protocols, Controls, and Exploratory Closures, 2.4 Statistical Analysis and Clinical Agreement (+36 more)
 
 ### Community 4 - "load_all_records_by_subject"
-Cohesion: 0.07
-Nodes (34): 1. Executed Artifact & Integrity Verification, 2. Locked §5.2 Verdict & Scientific Attribution Check, EXP-032 Post-Execution EGM Drift Report, 1. Axis-by-Axis Final Verification, 2. Resolution Audit Trail, EXP-032 Pre-Execution EGM Drift Audit Report, build_exp032_model(), compute_fold_class_weights() (+26 more)
+Cohesion: 0.06
+Nodes (37): 1. Axis-by-Axis Final Verification, 2. Resolution Audit Trail, EXP-032 Pre-Execution EGM Drift Audit Report, Design Document Sitemap, build_exp032_model(), compute_exp032_loss(), compute_fold_class_weights(), compute_masked_kl_fp32() (+29 more)
 
 ### Community 5 - "SleepEvaluator"
-Cohesion: 0.11
-Nodes (11): compute_ece(), EvaluatorError, MetricHierarchy, SleepEvaluator, TestSetProtectionViolation, O. Test-Set Protection Mechanism, test_compute_ece(), test_evaluator_predictions_math() (+3 more)
+Cohesion: 0.09
+Nodes (13): compute_ece(), EvaluatorError, MetricHierarchy, SleepEvaluator, TestSetProtectionViolation, O. Test-Set Protection Mechanism, evaluate_participant_metrics(), Safeguards Implemented: (+5 more)
 
 ### Community 6 - "EXP-019: Multi-Night Within-Person Sleep Staging Adaptation Specification"
-Cohesion: 0.05
-Nodes (43): 10. `HANDOFF.md` (`Modify`), 1. Architectural Invariant, 1. `experiments/EXP-019-EXPLORATORY/` (`Directory Migration / Pre-Execution Cleanup`), 1. Reproducibility & Determinism, 1. Static Analysis & Compilation Check, 2. Execution Budget & Resource Isolation, 2. `experiments/EXP-018/regenerate_modelA_checkpoints.py` (`Create`), 2. The Five Evaluated Arms (+35 more)
+Cohesion: 0.15
+Nodes (13): 1. Architectural Invariant, 2. The Five Evaluated Arms, 3. Nested Cross-Validation & Leakage Prevention Protocol, Critical User Journeys (CUJs), CUJ 1: Stage D Nested Hyperparameter Optimization & Variance Calibration, CUJ 2: Stage C Confirmatory Cohort Evaluation, EXP-019: Multi-Night Within-Person Sleep Staging Adaptation Specification, Goals (+5 more)
 
 ### Community 7 - ".__init__"
 Cohesion: 0.07
@@ -580,8 +590,8 @@ Cohesion: 0.10
 Nodes (21): 1. Download, `.gitignore` Governance, and Coverage QC, 2. Exact Sensor & Feature Parity Contract, 3. Pre-Flight Distribution Comparison Gate, 5. External PSG Bland-Altman Agreement (`EXP-028`), Alternative A: Cohort-Level Z-Scoring or Fine-Tuning on SleepAccel, Alternative B: Evaluating Only the 15-Checkpoint Probability Ensemble, Alternative C: Storing Only Summary Bland-Altman Tables Without Raw Paired Tuples, Alternatives Considered (+13 more)
 
 ### Community 9 - "LogitStitchingSlidingWindowPredictor"
-Cohesion: 0.07
-Nodes (23): 1. Executive Summary, 2. Spec-to-Code Parity & Drift Audit, 3. Exact Parameter Count, Dynamic INT8 Payload & MMACs Verification, 4. Integrity & Pre-Flight Execution Results, 5. Dual-GPU Launch Commands (For User Execution), EXP-030 Pre-Execution Drift & Readiness Report, 1. Exact 6-Point Width Grid (`~100k` to `~1M` Parameters), 2. Training Protocol Parity (`EXP-021` / `EXP-029`) (+15 more)
+Cohesion: 0.08
+Nodes (29): Section 1: Dataset Descriptions & Exact Train / Validation / Test Splits, Table 1: BIDSleep 5-Fold Subject-Disjoint Splits ([table1_dataset_splits.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table1_dataset_splits.csv)), 1. Executive Summary, 2. Spec-to-Code Parity & Drift Audit, 3. Exact Parameter Count, Dynamic INT8 Payload & MMACs Verification, 4. Integrity & Pre-Flight Execution Results, 5. Dual-GPU Launch Commands (For User Execution), EXP-030 Pre-Execution Drift & Readiness Report (+21 more)
 
 ### Community 10 - "evaluate_validation_sweep"
 Cohesion: 0.07
@@ -600,16 +610,16 @@ Cohesion: 0.05
 Nodes (43): 10. `HANDOFF.md` (`Modify`), 1. Architectural Invariant, 1. `experiments/EXP-019-EXPLORATORY/` (`Directory Migration / Pre-Execution Cleanup`), 1. Reproducibility & Determinism, 1. Static Analysis & Compilation Check, 2. Execution Budget & Resource Isolation, 2. `experiments/EXP-018/regenerate_modelA_checkpoints.py` (`Create`), 2. The Five Evaluated Arms (+35 more)
 
 ### Community 14 - "ResearchMemoryValidator"
-Cohesion: 0.11
-Nodes (17): 6. Simulation Non-Evidence Boundaries & Data Model Decoupling, MemoryCorruptionError, ResearchMemoryValidator, test_duplicate_experiment_ids_raises(), test_impossible_metric_values_raise(), test_invalid_lifecycle_status_raises(), test_missing_required_fields_raises(), test_real_recorded_as_simulation_safety() (+9 more)
+Cohesion: 0.09
+Nodes (18): main(), MemoryCorruptionError, ResearchMemoryValidator, test_duplicate_experiment_ids_raises(), test_impossible_metric_values_raise(), test_invalid_lifecycle_status_raises(), test_missing_required_fields_raises(), test_real_recorded_as_simulation_safety() (+10 more)
 
 ### Community 15 - "Design Specification: EXP-019 Phase A3 Diagnostic Extraction and Reconstruction"
 Cohesion: 0.05
 Nodes (42): 10.1 Stratification Scheme, 10.2 Metrics Reported per Night Index, 10. Night-Index Evaluation Methodology ($k=2$), 11. Statistical Tests and Inference Rules, 12. Multiplicity Handling, 13. Missing-Data and Edge-Case Handling, 14.1 `exp019_k_learning_curve.csv`, 14.2 `exp019_confusion_matrices.json` (+34 more)
 
 ### Community 16 - "dataset_gate.py"
-Cohesion: 0.09
-Nodes (19): DatasetGate, DatasetGateError, DatasetIntegrityError, SplitDisjointnessError, main(), Local Interface & Invariants, main(), run_governed_preflight() (+11 more)
+Cohesion: 0.08
+Nodes (23): DatasetGate, DatasetGateError, DatasetIntegrityError, SplitDisjointnessError, TestSetLeakageError, run_governed_exp017(), Local Interface & Invariants, test_assert_no_test_leakage_blocked() (+15 more)
 
 ### Community 17 - "Safety, Calibration Thresholds, and External Clinical PSG Generalisation of Lightweight Consumer-Smartwatch Sleep Staging: A Pre-Registered, Leakage-Free Study"
 Cohesion: 0.05
@@ -623,17 +633,17 @@ Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 Cohesion: 0.05
 Nodes (39): 1.1 Clinical and Wearable Context, 1.2 The Promise and Peril of Personalization, 1.3 Addressed Research Gaps, 1.4 Formal Contributions and Claim Boundaries, 1. Introduction, 2.1 Wearable Sleep Staging from Autonomic and Biomechanical Signals, 2.2 Protocol Heterogeneity and Data Leakage Pitfalls, 2.3 Personalization and Domain Adaptation in Physiological Signals (+31 more)
 
-### Community 20 - "render_diagram"
-Cohesion: 0.33
-Nodes (3): draw_arrow(), draw_box(), render_diagram()
+### Community 20 - "generate_fig1_architecture.py"
+Cohesion: 0.22
+Nodes (6): count_params(), describe_modality_encoder(), draw_box(), extract_model_spec(), main(), render_diagram()
 
 ### Community 21 - "analyze_exp031_confirmatory.py"
-Cohesion: 0.14
-Nodes (13): compute_pages_l(), evaluate_confirmatory_tests(), evaluate_h_arch(), _load_arm_subject_df(), main(), profile_all_9_widths(), profile_single_arm_cpu(), run_full_confirmatory_analysis() (+5 more)
+Cohesion: 0.10
+Nodes (19): compute_pages_l(), evaluate_confirmatory_tests(), evaluate_h_arch(), _load_arm_subject_df(), main(), profile_all_9_widths(), profile_single_arm_cpu(), run_full_confirmatory_analysis() (+11 more)
 
 ### Community 22 - "test_nas_iteration1_adversarial.py"
-Cohesion: 0.04
-Nodes (33): evaluate_1epoch_fold1(), run_nas_iteration1_evaluation(), build_nas_iteration1_model(), MultiScaleConventionalCNNBiGRU, MultiScaleTemporalConvBlock, MultiScaleTemporalFusion, compute_mstf_params_analytical(), run_adversarial_suite() (+25 more)
+Cohesion: 0.05
+Nodes (31): run_nas_iteration1_evaluation(), build_nas_iteration1_model(), MultiScaleConventionalCNNBiGRU, MultiScaleTemporalConvBlock, MultiScaleTemporalFusion, compute_mstf_params_analytical(), run_adversarial_suite(), test_baseline_and_mutated_parameter_counts() (+23 more)
 
 ### Community 23 - "Master Roadmap Audit: Research Direction v4 Comprehensive Assessment"
 Cohesion: 0.08
@@ -641,31 +651,35 @@ Nodes (23): 10. Scientific Claim Audit, 1. Claims Currently Supported by Verifie
 
 ### Community 24 - "GPUResourceManager"
 Cohesion: 0.10
-Nodes (14): run_governed_exp017(), GPUResourceManager, ResourceAllocationError, test_gpu_resource_manager_allocation_and_release(), resource_manager(), test_concurrent_allocation_exclusivity(), test_double_allocation_saturation(), test_invalid_gpu_specifications() (+6 more)
+Nodes (14): GPUResourceManager, ResourceAllocationError, test_autonomy_level_default(), test_gpu_resource_manager_allocation_and_release(), resource_manager(), test_concurrent_allocation_exclusivity(), test_double_allocation_saturation(), test_invalid_gpu_specifications() (+6 more)
 
 ### Community 25 - "evaluate_dataset"
-Cohesion: 0.09
-Nodes (6): build_nas_iteration7_model(), DynamicCircadianPhaseGating, InterEpochSequenceAttention, LocalUltradianAdaptiveNormCNNBiGRU, LocalUltradianBasalStandardization, LocalUltradianLatentNorm
+Cohesion: 0.10
+Nodes (4): DynamicCircadianPhaseGating, InterEpochSequenceAttention, LocalUltradianBasalStandardization, LocalUltradianLatentNorm
 
 ### Community 26 - "evaluate_dataset"
 Cohesion: 0.09
 Nodes (6): build_nas_iteration8_model(), DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention, LocalUltradianPyramidCNNBiGRU, MultiScaleLocalUltradianLatentNorm
 
 ### Community 27 - ".__init__"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (10): build_nas_iteration15_model(), CalibratedMultiStreamClassifierHead, ConjunctiveAutonomicDispersionModulationSynergy, ConjunctiveDispersionSubjectAdaptivePyramidCNNBiGRU, DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention (+2 more)
 
 ### Community 28 - "governor.py"
-Cohesion: 0.07
-Nodes (29): main(), AutonomyLevel, main(), ResearchGovernor, ExperimentDesigner, ExperimentSpecification, ResearchHypothesis, test_governor_blocks_test_set_proposals() (+21 more)
+Cohesion: 0.09
+Nodes (24): AutonomyLevel, ExperimentDesigner, test_governor_blocks_test_set_proposals(), test_500_epoch_hard_block(), test_autonomy_escalation_security(), test_test_set_proposal_protection(), designer(), governor() (+16 more)
 
 ### Community 29 - "Research Governance, Autonomy Policies, and Scientific Safeguards"
-Cohesion: 0.12
-Nodes (14): 1. Governance Principles, 2. Autonomy Levels and Escalation Protocol, 3. Compute Budgets and Execution Limits, 4. Hardware Allocation and Dual-GPU Guardrails, 5. Test-Set Protection Gates (Hard Non-Bypassable Safeguards), 7. The Governed Experiment Lifecycle State Machine, 8. Git Governance and Branch Isolation (`GIT_BRANCH_ISOLATION_NOT_FULLY_AUTOMATED`), 9. Registry Statistics & Institutional Memory Verification (+6 more)
+Cohesion: 0.13
+Nodes (14): 1. Governance Principles, 2. Autonomy Levels and Escalation Protocol, 3. Compute Budgets and Execution Limits, 4. Hardware Allocation and Dual-GPU Guardrails, 5. Test-Set Protection Gates (Hard Non-Bypassable Safeguards), 6. Simulation Non-Evidence Boundaries & Data Model Decoupling, 7. The Governed Experiment Lifecycle State Machine, 8. Git Governance and Branch Isolation (`GIT_BRANCH_ISOLATION_NOT_FULLY_AUTOMATED`) (+6 more)
+
+### Community 30 - "build_report_architectures.py"
+Cohesion: 0.31
+Nodes (13): arrow(), build_specs(), count_params(), draw_box(), main(), render_cnn_bigru_card(), render_full_v5_card(), render_slamss_card() (+5 more)
 
 ### Community 31 - "render_separate_arch_diagrams.py"
-Cohesion: 0.20
-Nodes (8): draw_block(), draw_ortho_arrow(), load_verified_params(), main(), render_full_v5(), render_scaled_cnn_bigru(), render_slamss_ifs(), save_figure()
+Cohesion: 0.17
+Nodes (9): draw_arrow(), draw_block(), draw_ortho_arrow(), load_verified_params(), main(), render_full_v5(), render_scaled_cnn_bigru(), render_slamss_ifs() (+1 more)
 
 ### Community 32 - ".__init__"
 Cohesion: 0.07
@@ -676,32 +690,32 @@ Cohesion: 0.07
 Nodes (9): build_nas_iteration14_model(), CalibratedAutonomicDispersionPyramidCNNBiGRU, CalibratedMultiStreamClassifierHead, DualAutonomicBoundedMarginSynergy, DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention (+1 more)
 
 ### Community 34 - ".__init__"
-Cohesion: 0.06
-Nodes (11): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation(), build_nas_iteration10_model(), CrossModalAutonomicSomatomotorInteraction, DualScaleAccelerometryDSLBS, DualScaleAutonomicSomatomotorPyramidCNNBiGRU, DualScaleLocalBasalStandardization (+3 more)
+Cohesion: 0.07
+Nodes (8): build_nas_iteration10_model(), CrossModalAutonomicSomatomotorInteraction, DualScaleAccelerometryDSLBS, DualScaleAutonomicSomatomotorPyramidCNNBiGRU, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention, MultiScaleLocalUltradianLatentNorm
 
 ### Community 35 - ".__init__"
 Cohesion: 0.07
 Nodes (8): build_nas_iteration11_model(), DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention, MultiScaleLocalUltradianLatentNorm, SmoothSynergyUltradianPyramidCNNBiGRU, SoftContinuousBilinearSynergyManifold
 
 ### Community 36 - "build_exp031_model"
-Cohesion: 0.08
-Nodes (22): build_exp029_model(), build_exp031_model(), build_models_and_inputs(), compute_mmacs_unified(), get_cpu_info(), main(), run_single_thread_setting(), summarize_times() (+14 more)
+Cohesion: 0.07
+Nodes (19): compute_stage_loss_fp32(), clone_arm_model_with_state(), _run_ft2_single_subject(), build_exp031_model(), build_models_and_inputs(), compute_mmacs_unified(), get_cpu_info(), main() (+11 more)
 
 ### Community 37 - "Decisions"
 Cohesion: 0.06
-Nodes (34): DEC-001 — Use repository files as the shared research memory, DEC-002 — Exclude raw dataset recordings from normal Git commits, DEC-003 — Do not infer unverified research facts, DEC-004 — Keep requested ablations separate from the recorded baseline, DEC-005 — Do not describe current no-graph control as exact SLAMSS-IFS, DEC-006 — Use head entropy adaptation where BatchNorm adaptation is unavailable, DEC-007 — Keep optimization and final evaluation separate, DEC-008 — Freeze optimizer settings before the one-time test pass (+26 more)
+Nodes (33): DEC-001 — Use repository files as the shared research memory, DEC-002 — Exclude raw dataset recordings from normal Git commits, DEC-003 — Do not infer unverified research facts, DEC-004 — Keep requested ablations separate from the recorded baseline, DEC-005 — Do not describe current no-graph control as exact SLAMSS-IFS, DEC-006 — Use head entropy adaptation where BatchNorm adaptation is unavailable, DEC-007 — Keep optimization and final evaluation separate, DEC-008 — Freeze optimizer settings before the one-time test pass (+25 more)
 
 ### Community 38 - "CNN"
 Cohesion: 0.09
-Nodes (19): 2. Baseline 2: `Official SLAMSS-IFS` (`OfficialSLAMSSIFSWrapper`, 5,465,768 params), Exact Mathematical Equations (`Official SLAMSS-IFS`), Layer-by-Layer Specification (`Official SLAMSS-IFS`), Ready-to-Paste ChatGPT Diagram Prompt (`Official SLAMSS-IFS`), DEC-011 — SLAMSS-IFS Reproduction Fidelity Classification and Discrepancy Resolution, Attention, CNN, Decoder (+11 more)
+Nodes (23): 2. Baseline 2: `Official SLAMSS-IFS` (`OfficialSLAMSSIFSWrapper`, 5,465,768 params), Exact Mathematical Equations (`Official SLAMSS-IFS`), Layer-by-Layer Specification (`Official SLAMSS-IFS`), Ready-to-Paste ChatGPT Diagram Prompt (`Official SLAMSS-IFS`), DEC-011 — SLAMSS-IFS Reproduction Fidelity Classification and Discrepancy Resolution, Attention, CNN, Decoder (+15 more)
 
 ### Community 39 - "ExperimentEngine"
 Cohesion: 0.07
-Nodes (16): ExperimentEngine, HypothesisAgent, LiteratureAgent, Interface, Overview, research_engine, Side Effects, Verification (+8 more)
+Nodes (19): ResearchGovernor, DecisionEngine, ExperimentEngine, HypothesisAgent, LiteratureAgent, Interface, Overview, research_engine (+11 more)
 
 ### Community 40 - "evaluate_outer_test"
-Cohesion: 0.21
-Nodes (4): evaluate_outer_test(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
+Cohesion: 0.20
+Nodes (5): evaluate_outer_test(), load_fold_data(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
 
 ### Community 41 - ".__init__"
 Cohesion: 0.08
@@ -720,8 +734,8 @@ Cohesion: 0.09
 Nodes (22): 1. Executive Summary & Verdict, 2. Master Finding Table, 3.1 Multiplicity Across the 24 Arm-by-Metric Bias Tests (FIND-P3-01), 3.2 Evaluation Night Inventory and Variance Weighting (FIND-P3-02), 3.3 Bland–Altman Distributional Assumptions (FIND-P3-03), 3.4 Numerical and Unit Consistency in Table 1 (FIND-P3-04), 3.5 Confidence Interval and Limits of Agreement Interpretation, 3.6 Claim-to-Evidence Traceability (`MANUSCRIPT_EVIDENCE_TO_CLAIM_MATRIX.csv`) (+14 more)
 
 ### Community 45 - "Technical and Reproducibility Review: Phase A3 Diagnostic Extraction Specification"
-Cohesion: 0.08
-Nodes (20): ClinicalHypnogramEvaluator, 2.1 Critical Defect in Proposed Gate (Section 15.1), 2.2 Scientifically Defensible Tiered Integrity Gate, 2. Integrity Gate Reformulation, 3.1 Clustered Structure in Bland–Altman Agreement (MAJOR), 3.2 Unit of Analysis for Hypothesis Tests (MINOR), 3. Statistical Methodology Review, 4.1 Masking of Unscored and Artifact Epochs in Hypnograms (CRITICAL) (+12 more)
+Cohesion: 0.11
+Nodes (18): 2.1 Critical Defect in Proposed Gate (Section 15.1), 2.2 Scientifically Defensible Tiered Integrity Gate, 2. Integrity Gate Reformulation, 3.1 Clustered Structure in Bland–Altman Agreement (MAJOR), 3.2 Unit of Analysis for Hypothesis Tests (MINOR), 3. Statistical Methodology Review, 4.1 Masking of Unscored and Artifact Epochs in Hypnograms (CRITICAL), 4.2 Resource and Execution Feasibility (+10 more)
 
 ### Community 46 - "Independent Conformance Audit Report: Phase B and Phase C Corrections"
 Cohesion: 0.09
@@ -744,28 +758,24 @@ Cohesion: 0.10
 Nodes (19): 1. Executive Summary & Verdict Overview, 2.1 B1 — Knowledge Base Corrections (PASSED), 2.2 B2 — Systematic Literature Search (DEFICIENT IN DATABASE COVERAGE), 2.3 B3 — Core Full-Text Examination & Exit Deliverables (PARTIALLY COMPLETE), 2. Phase B Detailed Conformance Checks, 3.1 Candidate Dataset Audit (PASSED), 3.2 Global Negative Claim Defect (MAJOR FINDING), 3. Phase C Detailed Conformance Checks (+11 more)
 
 ### Community 51 - "run_exp033_pipeline.py"
-Cohesion: 0.13
-Nodes (17): clone_arm_model_with_state(), _run_ft2_single_subject(), build_exp033_backbone(), get_backbone_ckpt_map(), get_backbone_oof_csv(), get_scope_regex(), metrics_from_night_preds(), predict_nights() (+9 more)
+Cohesion: 0.14
+Nodes (15): build_exp033_backbone(), get_backbone_ckpt_map(), get_backbone_oof_csv(), get_scope_regex(), metrics_from_night_preds(), predict_nights(), run_single_ft(), state_dict_sha256() (+7 more)
 
 ### Community 52 - "CircadianAnchoredCrossAttention"
-Cohesion: 0.12
-Nodes (4): CircadianAnchoredCrossAttention, LocalizedCosineCrossAttention, MaskedTemporalInstanceNorm, MultiScaleModalityBlock
+Cohesion: 0.10
+Nodes (6): build_nas_iteration4_model(), CircadianAnchoredCrossAttention, CircadianCrossAttentionCNNBiGRU, LocalizedCosineCrossAttention, MaskedTemporalInstanceNorm, MultiScaleModalityBlock
 
 ### Community 53 - "run_exp018_execution.py"
-Cohesion: 0.08
-Nodes (13): verify_compute_schedule_invariant(), compute_paired_subject_bootstrap_delta(), evaluate_decision_matrix(), fit_parametric_saturation_curve(), bi_exp(), root_fn(), generate_markdown_report(), generate_phase1b_report() (+5 more)
+Cohesion: 0.04
+Nodes (35): ClinicalHypnogramEvaluator, create_infinite_batch_stream(), RandomCropSleepDataset, seed_worker(), verify_compute_schedule_invariant(), main(), train_and_save_checkpoint(), create_infinite_batch_stream() (+27 more)
 
 ### Community 54 - "2. Objective-by-Objective Goal Attainment Audit"
 Cohesion: 0.11
 Nodes (17): 1. Executive Summary & Central Verdict, 2.1 Contribution C1: Multi-Night Supervised Personalization, 2.2 Contribution C2: Calibration-Night Class Coverage and Adaptation Failure, 2.3 Contribution C3: External Validation and Clinical Sleep-Summary Agreement, 2.4 Algorithmic Research Contribution, 2.5 Matched Baseline Evaluation, 2.6 Evidence Needed to Support a Credible Q1 Publication, 2. Objective-by-Objective Goal Attainment Audit (+9 more)
 
-### Community 55 - "LinearChainCRF4"
-Cohesion: 0.10
-Nodes (10): Design Document Sitemap, compute_exp032_loss(), compute_masked_kl_fp32(), compute_weighted_ce_fp32(), _crf_forward_backward_marginals(), _crf_forward_log_partition(), _crf_viterbi_decode(), MultiScaleTCNBiGRU (+2 more)
-
 ### Community 56 - "analyze_tsk08_paired_benchmark.py"
 Cohesion: 0.17
-Nodes (7): classify_preregistered_outcome(), load_model_a_oof_dataframe(), paired_metric_inference(), run_paired_comparative_analysis(), validate_subject_seed_completeness(), write_comparative_markdown_report(), test_stage3_paired_inference_discordance_and_partial_seed_rejection()
+Nodes (8): classify_preregistered_outcome(), load_model_a_oof_dataframe(), main(), paired_metric_inference(), run_paired_comparative_analysis(), validate_subject_seed_completeness(), write_comparative_markdown_report(), test_stage3_paired_inference_discordance_and_partial_seed_rejection()
 
 ### Community 57 - "3. Results"
 Cohesion: 0.07
@@ -779,9 +789,9 @@ Nodes (16): 10. File-Change Audit (Categorization of Previous Sync), 11. Recomme
 Cohesion: 0.09
 Nodes (23): 10. Decision gates and paper outcomes, 11. Q1 readiness checklist, 12. Risks, 13. Discipline (what is not allowed), 14. Pre-registration protocol (every confirmatory experiment), 15. Paper skeleton (working), 16. One-sentence target for every research and coding agent, 17. Amendment log (+15 more)
 
-### Community 60 - "run_part1_eval.py"
-Cohesion: 0.17
-Nodes (15): build_model_by_name(), cm_to_pooled_stage_metrics(), compute_bidsleep_ba_for_predictions(), compute_detailed_metrics(), compute_sleepaccel_ba(), evaluate_model_bidsleep_oof(), evaluate_model_sleepaccel(), get_checkpoint_path() (+7 more)
+### Community 60 - "evaluate_model_bidsleep_oof"
+Cohesion: 0.27
+Nodes (10): cm_to_pooled_stage_metrics(), compute_bidsleep_ba_for_predictions(), compute_detailed_metrics(), compute_sleepaccel_ba(), evaluate_model_bidsleep_oof(), holm_bonferroni(), main(), non_inferiority_check() (+2 more)
 
 ### Community 61 - "3. Results"
 Cohesion: 0.07
@@ -812,8 +822,8 @@ Cohesion: 0.13
 Nodes (14): 1. System Overview, 2.10 Decision Engine (`research_engine/decision_logic.py`), 2.11 Research Memory Validator & Shielding (`research_engine/memory_validator.py` & `research_memory.json`), 2.1 The Research Governor (`governor.py`), 2.2 Literature Agent (`research_engine/literature_agent.py`), 2.3 Hypothesis Agent (`research_engine/hypothesis_agent.py`), 2.4 Experiment Designer (`research_engine/experiment_designer.py`), 2.5 Scientific Reviewer (`research_engine/scientific_reviewer.py`) (+6 more)
 
 ### Community 68 - "numpy"
-Cohesion: 0.05
-Nodes (36): compute_sha256(), download_sleepaccel(), ExternalValidationGateError, _load_txt_auto(), main(), map_sleepaccel_labels(), nearest_gap(), preprocess_sleepaccel_arrays() (+28 more)
+Cohesion: 0.04
+Nodes (25): load_real_bidsleep_batch(), compute_subject_window_features(), load_usable_nights_by_subject(), main(), run_exp019b_audit(), spearman_with_bootstrap(), load_subject_metrics(), main() (+17 more)
 
 ### Community 69 - "Prioritized Findings & Resolution Decisions"
 Cohesion: 0.13
@@ -840,24 +850,24 @@ Cohesion: 0.19
 Nodes (5): compute_effective_margins(), evaluate_dataset(), extract_margins(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 75 - "evaluate_outer_test"
-Cohesion: 0.21
-Nodes (4): evaluate_outer_test(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
+Cohesion: 0.20
+Nodes (5): evaluate_outer_test(), load_fold_data(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
 
 ### Community 76 - "1. `[egm-design]` — Biostatistical Design, Claim Boundaries & TRIPOD+AI Rigor"
 Cohesion: 0.10
 Nodes (19): 1. `[egm-design]` — Biostatistical Design, Claim Boundaries & TRIPOD+AI Rigor, 2. `[egm-structural]` — *The Lancet Digital Health* Structural & Editorial Compliance, 3. `[egm-style]` — Clinical Prose vs. Raw ML Engineering / Git Audit Report Style, 🔴 BLOCKER D-1: Exploratory `EXP-020` (`GATE_tau`) and `TSK-06` Override the Null/Inconclusive Primary Confirmatory Outcome (`H-A`) in the Structured Summary, 🔴 BLOCKER D-2: Unqualified Equivalence Claim ("match") in Structured Summary Interpretation Violates `DEC-041` Non-TOST Boundary, 🔴 BLOCKER S-1: "Research in context" Panel Violates Mandatory *Lancet Digital Health* Systematic Search Reporting Requirements, 🔴 BLOCKER S-2: Table Numbering Out of Sequence in Main Text (`Table 2` Appears Before `Table 1`), 🔴 BLOCKER S-3: Incomplete, Unnumbered, and Non-Vancouver Reference List (+11 more)
 
 ### Community 77 - "run_part1_edge_profile.py"
-Cohesion: 0.12
+Cohesion: 0.17
 Nodes (8): audit_bidsleep_stage_distributions(), build_model_cpu(), check_rapl_and_energy(), main(), measure_inmemory_weight_bytes(), measure_serialized_bytes(), profile_layerwise_latency(), worker_profile_single_model()
 
 ### Community 78 - "raw_artifacts"
 Cohesion: 0.08
 Nodes (25): raw_artifacts, bidsleep_raw_dir, bidsleep_readme, confusion_matrices, exp031_confirmatory, exp031_recipe_comparison, exp033_distribution_stats, fold_manifests (+17 more)
 
-### Community 79 - "evaluate_outer_test"
-Cohesion: 0.06
-Nodes (11): evaluate_outer_test(), load_fold_data(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed(), evaluate_dataset(), run_proxy_evaluation(), build_nas_iteration5_model() (+3 more)
+### Community 79 - "InterEpochSkipAttentionCNNBiGRU"
+Cohesion: 0.12
+Nodes (4): build_nas_iteration5_model(), InterEpochSequenceAttention, InterEpochSkipAttentionCNNBiGRU, MaskedTemporalInstanceNorm
 
 ### Community 80 - "audit_calibration_stage_coverage"
 Cohesion: 0.09
@@ -868,8 +878,8 @@ Cohesion: 0.14
 Nodes (13): 1. Undefined Dependent Metric & Delta Scale — Severity: 🟡 Major, 2. Undefined Distribution Priors & Divergence Bounds — Severity: 🟡 Major, 3. Undefined Project Acronym: H-A — Severity: 🟡 Major, 4. Unstated Responder Threshold — Severity: 🟡 Major, 5. Incompletely Defined Oldham Predictor & Baselines — Severity: 🟡 Major, 6. Architectural Context for Adaptation Scope Discrepancy — Severity: 🟡 Major, 7. Missing Units and Definitions for Calibration Predictors — Severity: 🟡 Major, 8. Dataset Subject Identifier Context — Severity: 🟢 Nit (+5 more)
 
 ### Community 82 - "DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU"
-Cohesion: 0.18
-Nodes (11): DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU, DEC-028 (2026-11-16): Confirmatory Execution of EXP-019 (Multi-Night Within-Person Adaptation Hypothesis H-A), DEC-029 (2026-11-17): Formal Adoption of Research Direction v4, Prior Art Re-alignment, and EXP-019 Governance Reconciliation, DEC-031 (2026-11-17): Parameter-Count Governance Reformulation — Adoption of Lightweight-First Principle and Removal of Arbitrary Numerical Ceiling, DEC-032 (2026-11-19): Phase B Sleep-Summary Agreement Ratification, Finding Reconciliations (FIND-B-01 to FIND-B-06), and Methodological Boundary Resolution, DEC-033 (2026-11-19): Phase D Governance Framework, Task Decoupling, and Preregistration Formalization, DEC-034 (2026-11-19): User Strategy Authorization: Deferral of TSK-08 (SLAMSS-IFS Benchmark) Until Final Model Freeze; Execution Prioritization for TSK-06 and TSK-07, DEC-035 (2026-11-19): Stage 1 Execution Results: Calibration-Depth Learning Curve (TSK-06 / EXP-019-K) (+3 more)
+Cohesion: 0.17
+Nodes (12): DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU, DEC-028 (2026-11-16): Confirmatory Execution of EXP-019 (Multi-Night Within-Person Adaptation Hypothesis H-A), DEC-029 (2026-11-17): Formal Adoption of Research Direction v4, Prior Art Re-alignment, and EXP-019 Governance Reconciliation, DEC-030 (2026-11-17): Phase A2 S3 Forensic Diagnosis Ratification & Invalidation of Unsupervised Adaptation Negative Claim, DEC-031 (2026-11-17): Parameter-Count Governance Reformulation — Adoption of Lightweight-First Principle and Removal of Arbitrary Numerical Ceiling, DEC-032 (2026-11-19): Phase B Sleep-Summary Agreement Ratification, Finding Reconciliations (FIND-B-01 to FIND-B-06), and Methodological Boundary Resolution, DEC-033 (2026-11-19): Phase D Governance Framework, Task Decoupling, and Preregistration Formalization, DEC-034 (2026-11-19): User Strategy Authorization: Deferral of TSK-08 (SLAMSS-IFS Benchmark) Until Final Model Freeze; Execution Prioritization for TSK-06 and TSK-07 (+4 more)
 
 ### Community 83 - "EXP-019 Final Report: Multi-Night Within-Person Adaptation (Hypothesis H-A)"
 Cohesion: 0.14
@@ -900,8 +910,8 @@ Cohesion: 0.15
 Nodes (12): 1. Classification Definitions, 2. Technical Claims Audit, Claim 10: "Parameter Count: 162,325 vs SLAMSS-IFS 5,465,768 (33.7x reduction)", Claim 1: "34,800 evaluated 30-second windows on the test set", Claim 2: "REM support is 8,871 windows", Claim 4: "Physiologically plausible sleep architectures", Claim 5: "Exceptional calibration (ECE 0.0257)", Claim 6: "Edge feasibility: High" (+4 more)
 
 ### Community 90 - "eval_exp029_downstream.py"
-Cohesion: 0.06
-Nodes (42): 🟡 Majors (`6`), 1. `experiments/EXP-030/exp030_models.py` (Create), 2. `experiments/EXP-030/run_exp030_cv.py` (Create), 3. `experiments/EXP-030/select_exp030_star.py` (Create), 4. `experiments/EXP-030/eval_exp030_downstream.py` (Create), 5. `experiments/EXP-030/test_exp030_unit.py` (Create), Detailed Implementation Plan, Reused Helpers (Do Not Duplicate) (+34 more)
+Cohesion: 0.09
+Nodes (30): 🟡 Majors (`6`), 1. `experiments/EXP-030/exp030_models.py` (Create), 2. `experiments/EXP-030/run_exp030_cv.py` (Create), 3. `experiments/EXP-030/select_exp030_star.py` (Create), 4. `experiments/EXP-030/eval_exp030_downstream.py` (Create), 5. `experiments/EXP-030/test_exp030_unit.py` (Create), Detailed Implementation Plan, Reused Helpers (Do Not Duplicate) (+22 more)
 
 ### Community 91 - "raw_artifacts"
 Cohesion: 0.08
@@ -931,9 +941,9 @@ Nodes (11): 1. Executive Summary, 2. Experimental Setup and Preflight Verificati
 Cohesion: 0.21
 Nodes (4): Interface, compute_paired_cluster_bootstrap(), evaluate_model_on_epochs(), train_single_run()
 
-### Community 98 - "build_report_figures_2_3_4.py"
-Cohesion: 0.33
-Nodes (7): arrow(), build_fig2_dataset_and_splits(), build_fig3_confusion_matrices(), build_fig4_latency_memory_pareto(), draw_box(), main(), save_fig()
+### Community 98 - "matplotlib_pyplot"
+Cohesion: 0.22
+Nodes (15): arrow(), build_fig2_dataset_and_splits(), build_fig3_confusion_matrices(), build_fig4_latency_memory_pareto(), draw_box(), main(), save_fig(), build_fig1_architectures() (+7 more)
 
 ### Community 99 - "Independent Governance and Scientific Review: Phase A3 Diagnostic Extraction Specification"
 Cohesion: 0.17
@@ -944,8 +954,8 @@ Cohesion: 0.17
 Nodes (11): 1. Exploratory Gating Rule Suffers from Post-Hoc Data Snooping and Rejects Genuine Responders — Severity: 🔴 Blocker / 🟡 Major, 2. Methodological Inconsistency in Oldham's Method for RTM Evaluation — Severity: 🟡 Major, 3. Incomplete Parameter Displacement Stratification (Fold Hyperparameter Confounder) — Severity: 🟡 Major, 4. Severe Structural Asymmetry & Omission of Mechanisms 2, 4, and 6 — Severity: 🟡 Major, 5. Taxonomy & Nomenclature Disconnect Between Section 1 and Section 2 — Severity: 🟡 Major, 6. Emotional Typography and Promotional Framing in Gating Results — Severity: 🟡 Major, 7. Epistemic Overreach and Uncalibrated Causal Claims — Severity: 🟡 Major, 8. Escaped TeX Formatting Artifacts and Unit Standardization — Severity: 🟢 Nit (+3 more)
 
 ### Community 101 - "Autoresearch & AI-Scientist Adaptation Document"
-Cohesion: 0.22
-Nodes (8): 1. Executive Summary, 2. What Was Borrowed, 4. What Was Intentionally NOT Adopted & Capability Disclosures, 5. Governance Limitation: Direct Git Push to Main (`GIT_BRANCH_ISOLATION_NOT_FULLY_AUTOMATED`), 6. Institutional Memory Consistency Audit (Phase 2.1), Autoresearch & AI-Scientist Adaptation Document, From Karpathy / Autoresearch:, From SakanaAI / AI-Scientist:
+Cohesion: 0.20
+Nodes (9): 1. Executive Summary, 2. What Was Borrowed, 3. What Was Changed and Why, 4. What Was Intentionally NOT Adopted & Capability Disclosures, 5. Governance Limitation: Direct Git Push to Main (`GIT_BRANCH_ISOLATION_NOT_FULLY_AUTOMATED`), 6. Institutional Memory Consistency Audit (Phase 2.1), Autoresearch & AI-Scientist Adaptation Document, From Karpathy / Autoresearch: (+1 more)
 
 ### Community 102 - "Detailed Audit by Document & Dimension"
 Cohesion: 0.17
@@ -959,13 +969,13 @@ Nodes (12): 10. Known limitations to state in the paper, 11. Amendments, 1. Purp
 Cohesion: 0.17
 Nodes (12): 1.1 The Published Benchmark (Song et al., 2026), 1.2 Distinguishing the Published Architecture from the Repository Implementation, 1.3 The Need for a Protocol-Matched Benchmark, 1. Scientific Motivation & The Published Baseline Protocol, 2. Evaluation Framework: Paired Comparative Estimation with Confidence Intervals, 3. Matched Experimental Protocol & Constants, 4.1 Participant-Level Paired Estimand, 4.2 Bootstrap & Non-Parametric Inference (+4 more)
 
-### Community 105 - "test_frozen_test_shield.py"
+### Community 105 - "evaluate_outer_test"
 Cohesion: 0.20
-Nodes (11): TestSetLeakageError, Safeguards Implemented:, test_assert_no_test_leakage_blocked(), test_data_integrity_and_no_leakage(), dataset_gate(), evaluator(), test_indirect_leakage_early_stopping_blocked(), test_indirect_leakage_training_role_blocked() (+3 more)
+Nodes (5): evaluate_outer_test(), load_fold_data(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
 
 ### Community 106 - "Tensor"
-Cohesion: 0.07
-Nodes (8): AdaptiveCosineClassifierHead, AutonomicHomeostasisBoundedMarginCrossModalSynergy, BoundedMarginSTE, DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention, MultiScaleLocalUltradianLatentNorm
+Cohesion: 0.06
+Nodes (12): AdaptiveCosineClassifierHead, AutonomicHomeostasisBoundedMarginCrossModalSynergy, AutonomicHomeostasisBoundedMarginPyramidCNNBiGRU, bounded_margin(), BoundedMarginSTE, build_nas_iteration19_model(), DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization (+4 more)
 
 ### Community 107 - "reconciled_sleepaccel_part_b"
 Cohesion: 0.17
@@ -984,8 +994,8 @@ Cohesion: 0.18
 Nodes (10): 1. Executive Summary & Core Scientific Findings, 2. Experimental Execution Audit, 3. Overall Performance Summary Table (15 Evaluations per Model, Mean ± SD), 4. Paired Subject-Level Cluster Bootstrap Analysis ($B=1000$), 5. Fold-by-Fold Staging Performance, 6. Per-Stage Metrics Breakdown (Cohort-Level Mean ± SD Across 3 Seeds), 7. Sleep Stage Transition Boundary Dynamics, 8. Saved Artifacts Manifest (+2 more)
 
 ### Community 111 - "Experiments"
-Cohesion: 0.08
-Nodes (25): 10. Formal Test-Access Log (EXP-001 through EXP-019), 8.1 EXP-019-K — Calibration-Depth Learning Curve (k = 1, 2, 3, 4), 8.2 EXP-019-S3 — UA-2 Unsupervised Test-Time Adaptation Re-Run, 8.3 EXP-021 — SLAMSS-IFS Matched 5-Fold Cross-Validation Paired Comparative Benchmark, 8.4 EXP-019B — Exploratory Subject-Level Adaptation Heterogeneity Audit, 8.5 EXP-020 — Exploratory Regularized and Gated Adaptation Closure, 8.6 EXP-027 & EXP-028 — Zero-Shot External Single-Night PSG Validation & Bland-Altman Agreement on PhysioNet SleepAccel v1.0.0, 9. Research Trajectory (v4 Working Direction) (+17 more)
+Cohesion: 0.09
+Nodes (22): 8.1 EXP-019-K — Calibration-Depth Learning Curve (k = 1, 2, 3, 4), 8.2 EXP-019-S3 — UA-2 Unsupervised Test-Time Adaptation Re-Run, 8.3 EXP-021 — SLAMSS-IFS Matched 5-Fold Cross-Validation Paired Comparative Benchmark, 8.4 EXP-019B — Exploratory Subject-Level Adaptation Heterogeneity Audit, 8.5 EXP-020 — Exploratory Regularized and Gated Adaptation Closure, 8.6 EXP-027 & EXP-028 — Zero-Shot External Single-Night PSG Validation & Bland-Altman Agreement on PhysioNet SleepAccel v1.0.0, 9. Research Trajectory (v4 Working Direction), EXP-001 — Real-data SleepChannelNet and SleepJEPA comparison (+14 more)
 
 ### Community 112 - "EXP-018: Context-Horizon Scaling Curve — Phase 1 Final Report"
 Cohesion: 0.18
@@ -993,7 +1003,7 @@ Nodes (10): 1. Executive Summary & Gating Decision, 2. Context-Horizon Performan
 
 ### Community 113 - "DampedEMCalibrator"
 Cohesion: 0.06
-Nodes (32): Section 1: Dataset Descriptions & Exact Train / Validation / Test Splits, Section 2: Exact Layer-by-Layer Architecture Tables & Parameter Breakdowns, Section 3: Master Performance Comparison Across All Models & Experiments, Section 4: Inference Time, Memory Footprint & Dynamic INT8 Quantization Difference, Section 5: Direct Responses to Supervisor Questions & Methodological Critiques, Table 1: BIDSleep 5-Fold Subject-Disjoint Splits ([table1_dataset_splits.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table1_dataset_splits.csv)), Table 2: Submodule Parameter & Tensor Shape Breakdown ([table2_architecture_layer_breakdown.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table2_architecture_layer_breakdown.csv)), Table 3: BIDSleep 5-Fold OOF Performance (`N = 47`, 3-Seed Participant Means, `ddof = 1`) ([table3_bidsleep_master_comparison.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table3_bidsleep_master_comparison.csv)) (+24 more)
+Nodes (29): Section 2: Exact Layer-by-Layer Architecture Tables & Parameter Breakdowns, Section 3: Master Performance Comparison Across All Models & Experiments, Section 4: Inference Time, Memory Footprint & Dynamic INT8 Quantization Difference, Section 5: Direct Responses to Supervisor Questions & Methodological Critiques, Table 2: Submodule Parameter & Tensor Shape Breakdown ([table2_architecture_layer_breakdown.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table2_architecture_layer_breakdown.csv)), Table 3: BIDSleep 5-Fold OOF Performance (`N = 47`, 3-Seed Participant Means, `ddof = 1`) ([table3_bidsleep_master_comparison.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table3_bidsleep_master_comparison.csv)), Table 4: EXP-031 Single-Factor Width Sweep (`W050`–`W250`) ([table4_exp031_width_sweep.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table4_exp031_width_sweep.csv)), Table 5: External Zero-Shot PhysioNet SleepAccel v1.0.0 (`n = 25` `qc_clean` & `N = 31` `all`) ([table5_sleepaccel_zeroshot.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table5_sleepaccel_zeroshot.csv)) (+21 more)
 
 ### Community 114 - "Phase A3 Diagnostic Extraction and Reconstruction Report"
 Cohesion: 0.18
@@ -1020,8 +1030,8 @@ Cohesion: 0.13
 Nodes (14): 1.1 Structured Summary Exact Word Count ([MANUSCRIPT_DRAFT_v0.2.md](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/research_knowledge/updates/MANUSCRIPT_DRAFT_v0.2.md#L11-L27)), 1.2 High-Level Claim-Boundary Verification, 1. Executive Verification: Word Count & Claim-Boundary Compliance, 2. Detailed Audit Findings (`egm-zoom-out` & *Lancet Digital Health* Editorial Review), 3.1 The Physical & Editorial Contradiction, 3.2 TRIZ Inventive Principles Applied, 3. Inventive Catalyst (`egm-inventive-catalyst`): TRIZ Zero-Compromise Resolution of Audit Provenance vs. *Lancet* Clinical Prose, 🔴 FIND-ZO-01 [Blocker] — Structured Summary & Research in Context Overstate Exploratory `GATE_tau` and $k \ge 3$ Scaling Ahead of Locked Confirmatory `H-A` (`INCONCLUSIVE`), and Imply Personalization Applies to External Zero-Shot PSG (+6 more)
 
 ### Community 121 - "LinearChainCRF4"
-Cohesion: 0.11
-Nodes (17): 1.1 Empirical Motivation, 1.2 Anchored Working Hypothesis & Comparators, 1. Scientific Grounding & Hypothesis, 2.1 Shared Backbone (`M1` Base, `1,402,468` Params, `4,053.08` MMACs at `L=1200`), 2.2 Locked Loss Formulations & Per-Fold Class Weighting, 2.3 Comparison Matrix (CPU-Verified via `eval_exp030_downstream.compute_model_mmacs`), 2. Candidate Architectures, Exact Losses & Compute Profile, 3. Technical Specifications & Anti-Leakage Contracts (+9 more)
+Cohesion: 0.06
+Nodes (23): 1. Executed Artifact & Integrity Verification, 2. Locked §5.2 Verdict & Scientific Attribution Check, EXP-032 Post-Execution EGM Drift Report, 1.1 Empirical Motivation, 1.2 Anchored Working Hypothesis & Comparators, 1. Scientific Grounding & Hypothesis, 2.1 Shared Backbone (`M1` Base, `1,402,468` Params, `4,053.08` MMACs at `L=1200`), 2.2 Locked Loss Formulations & Per-Fold Class Weighting (+15 more)
 
 ### Community 122 - "experiments/README.md"
 Cohesion: 0.33
@@ -1036,16 +1046,16 @@ Cohesion: 0.17
 Nodes (23): mean_single_model, prob_ensemble, all, qc_clean, all, qc_clean, all, qc_clean (+15 more)
 
 ### Community 126 - "adapt_supervised_ft_kl"
-Cohesion: 0.14
-Nodes (11): AXIS 1: Spec-to-Code Drift Table, adapt_supervised_ft_kl(), compute_calibration_min_stage_frac(), compute_kl_regularized_loss(), holm_bonferroni(), load_subject_records(), main(), restore_pristine_model() (+3 more)
+Cohesion: 0.15
+Nodes (10): AXIS 1: Spec-to-Code Drift Table, adapt_supervised_ft_kl(), compute_calibration_min_stage_frac(), compute_kl_regularized_loss(), holm_bonferroni(), main(), restore_pristine_model(), run_exp020() (+2 more)
 
 ### Community 127 - "Empirical INT8 Quantization & Edge Deployment Benchmark Report"
 Cohesion: 0.18
 Nodes (10): 1. Executive Summary: Empirical Edge Deployment Verification, 2. Parameter Footprint & Serialization Profiles, 3. Computational Complexity (FLOPs & MACs), 4. Activation Buffers & Peak Inference RAM, 5. Wall-Clock Latency Benchmark (Per-Night $L=1200$), 6. Static PTQ Feasibility & Operator Compatibility Audit, 7. 47-Subject Paired OOF Statistical Evaluation (INT8 vs FP32), 8. Artifact Registry (+2 more)
 
 ### Community 128 - "Any"
-Cohesion: 0.20
-Nodes (13): evaluate_exp020_gate_tau(), evaluate_sleepaccel_isolated(), load_arm_checkpoint_map(), load_selected_backbone(), main(), analyze_backbone(), holm_bonferroni(), locked_verdict() (+5 more)
+Cohesion: 0.29
+Nodes (8): analyze_backbone(), holm_bonferroni(), locked_verdict(), main(), make_depth_curve_plot(), make_forest_plot(), paired_stats(), verify_state_dict_hashes()
 
 ### Community 129 - "Empirical INT8 Quantization & Edge Deployment Benchmark Report"
 Cohesion: 0.18
@@ -1056,12 +1066,12 @@ Cohesion: 0.17
 Nodes (11): 1. Executive Verification Summary across Audit Axes, 2. Detailed Findings (Ordered by Severity), 🔴 BLOCKER-01: Four of Five Excluded SleepAccel Short-PSG Subject IDs Contradict `sleepaccel_qc_summary.csv`, 🔴 BLOCKER-02: Internal Manuscript Contradiction on BIDSleep Dreem 2 Reference Stage Distribution (`46.2%` Light, `18.6%` Deep vs. `44.2%` Light, `18.9%` Deep), 🟡 MAJOR-01: Table 4 (`EXP-028`) Rounding Error (`10.25` vs. `10.26%`), Omitted Non-Parametric LoA Bounds, Omitted Significant Proportional-Bias $p$-Values, and Inconsistent Precision in Secondary Rows, 🟡 MAJOR-02: Section 3.2 `S1` and `S2` CIs and Wilcoxon $p$-Values Use Parametric $t$-Intervals from `bidsleep_sleep_summary_and_specificity_analysis.py`, Contradicting Section 2.4, `exp019_stage_c_results.json`, `DEC-028`, and `CLM-022`, 🟡 MAJOR-03: Table 3 (`EXP-027`) `qc_clean` Secondary (`prob_ensemble`) Compresses Wake/Deep/REM F1 (Omitting CIs, $d_z$, and Win/Loss/Tie Counts) and Omits Cohen's Kappa, 🟡 MAJOR-04: Mandatory Disclosure #2 (`DEC-039` Forensic Audit Transparency) Cited Only as an Internal Code Without Explaining the Prior-Subject Baseline Mutation Reconciliation (+3 more)
 
 ### Community 131 - "compute_wearable_quality_mask"
-Cohesion: 0.17
-Nodes (11): DEC-030 (2026-11-17): Phase A2 S3 Forensic Diagnosis Ratification & Invalidation of Unsupervised Adaptation Negative Claim, adapt_unsupervised_infomax(), compute_wearable_quality_mask(), 1. Executive Summary & Verdict Classification, 2. Complete S3 Execution Path Audit (Stages 1–14), 3. Quantitative Forensic Metrics, 5. Minimum Corrective Actions Required by `RESEARCH_DIRECTION_v4`, EXP-019 S3 Diagnostic Audit: Implementation No-Op Forensic Report (+3 more)
+Cohesion: 0.15
+Nodes (13): compute_wearable_quality_mask(), 1. Executive Summary & Verdict Classification, 1. The Wearable Quality Filter, 2. Complete S3 Execution Path Audit (Stages 1–14), 2. The Silent Loop Termination, 3. Impact on Stage D Hyperparameter Tuning, 3. Quantitative Forensic Metrics, 4. Root Cause Analysis (+5 more)
 
 ### Community 132 - "build_exp030_model"
-Cohesion: 0.07
-Nodes (21): clone_scaled_model_with_state(), compute_exp030_int8_profile(), _compute_min_stage_frac(), compute_model_mmacs(), evaluate_bidsleep_paired(), evaluate_exp020_gate_tau(), evaluate_sleepaccel_isolated(), evaluate_w0b_int8_oof() (+13 more)
+Cohesion: 0.06
+Nodes (25): clone_scaled_model_with_state(), compute_exp030_int8_profile(), _compute_min_stage_frac(), compute_model_mmacs(), evaluate_bidsleep_paired(), evaluate_exp020_gate_tau(), evaluate_sleepaccel_isolated(), evaluate_w0b_int8_oof() (+17 more)
 
 ### Community 133 - "MaskedTemporalInstanceNorm"
 Cohesion: 0.10
@@ -1080,8 +1090,8 @@ Cohesion: 0.20
 Nodes (9): 1. Reframing Section 3: Rejection of Overfitted "Gating Solution" in Favor of Diagnostic Negative Finding — Severity: 🔴 Blocker / 🟡 Major, 2. Guarding Against Scope Creep: Modular Context vs. Textbook Bloat — Severity: 🟡 Major, 3. Preventing Symmetrical Over-Engineering: Consolidating Null Mechanisms — Severity: 🟡 Major, 4. Methodological & Epistemic Calibration (Oldham & Causal De-escalation) — Severity: 🟡 Major, 5. Architectural Altitude: Preserving the Root Scientific Insight — Severity: 🟡 Major, Action Plan for Report Refactoring, Executive Architectural Assessment, Intermediate Zoom Out Review Report (Stage 8) (+1 more)
 
 ### Community 137 - "Decisions"
-Cohesion: 0.06
-Nodes (32): DEC-001 — Use repository files as the shared research memory, DEC-002 — Exclude raw dataset recordings from normal Git commits, DEC-003 — Do not infer unverified research facts, DEC-004 — Keep requested ablations separate from the recorded baseline, DEC-005 — Do not describe current no-graph control as exact SLAMSS-IFS, DEC-006 — Use head entropy adaptation where BatchNorm adaptation is unavailable, DEC-007 — Keep optimization and final evaluation separate, DEC-008 — Freeze optimizer settings before the one-time test pass (+24 more)
+Cohesion: 0.05
+Nodes (39): 1. Post-Execution Drift Axis Verification, 1. Post-Execution Drift Axis Verification, 2. 6-Point Capacity–Accuracy–Edge Pareto Grid (`N = 47`, 5-Fold × 3-Seed CV), 2. Single-Factor Width Sweep Table (`N = 47`, 5-Fold × 3-Seed CV), 3. Confirmatory Verdicts & Section 10 Downstream Summary (`P190`), 3. Downstream Pillar Summary (`CNN-BiGRU-Star = p1_100k`), DEC-001 — Use repository files as the shared research memory, DEC-002 — Exclude raw dataset recordings from normal Git commits (+31 more)
 
 ### Community 138 - "Prioritized Findings & Resolution Actions"
 Cohesion: 0.20
@@ -1091,9 +1101,9 @@ Nodes (9): [Additional Correction] [`egm-critic`] - Status: RESOLVED, [FIND-B-01
 Cohesion: 0.11
 Nodes (18): authors, doi, journal, title, year, approx_params, authors, doi (+10 more)
 
-### Community 140 - "run_full_analysis"
-Cohesion: 0.33
-Nodes (4): aggregate_arm(), compute_pages_l_exact_spec(), holm_bonferroni(), run_full_analysis()
+### Community 140 - "estimate_pi_src_from_records"
+Cohesion: 0.13
+Nodes (18): evaluate_exp020_gate_tau(), estimate_pi_src_from_records(), aggregate_arm_results(), compute_epoch_metrics(), evaluate_records(), get_run_tag(), main(), parse_fold_seed_pairs() (+10 more)
 
 ### Community 141 - "Comprehensive Resolution Report: BIDSleep Candidates 2, 4, and 5"
 Cohesion: 0.20
@@ -1108,8 +1118,8 @@ Cohesion: 0.29
 Nodes (6): 1. Key Direction Changes (v4 Summary), 2. Experimental Status & Governance Reconciliation (EXP-019), 3. Work Plan Phasing (v4), 4. Next Concrete Tasks, Current Task, Research Handoff
 
 ### Community 144 - "typing"
-Cohesion: 0.06
-Nodes (29): run_10_step_benchmark_and_reproducibility(), run_smoke_training(), run_exp009(), run_exp010(), run_exp011(), Q2. Sequence Length and Cropping Mechanics (`ControlledSleepDataset`), Question Summary, Verified Audit Findings (+21 more)
+Cohesion: 0.07
+Nodes (20): run_data_sanity_check(), run_10_step_benchmark_and_reproducibility(), run_smoke_training(), run_exp009(), run_exp010(), run_exp011(), Q2. Sequence Length and Cropping Mechanics (`ControlledSleepDataset`), Question Summary (+12 more)
 
 ### Community 145 - "evaluate_test_set"
 Cohesion: 0.22
@@ -1125,7 +1135,7 @@ Nodes (8): 1. Protocol Comparison Table, 2. In-Depth Analysis of Differences, 3.
 
 ### Community 148 - "Tensor"
 Cohesion: 0.06
-Nodes (14): bounded_margin(), BoundedMarginCrossModalSynergy, BoundedMarginSTE, build_candidate_pi_model(), build_nas_iteration18_model(), DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating (+6 more)
+Nodes (10): bounded_margin(), BoundedMarginCrossModalSynergy, BoundedMarginSTE, DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention, MultiScaleLocalUltradianLatentNorm (+2 more)
 
 ### Community 149 - "EXP-014 Preflight Audit 0B: Sleep Stage Boundary Definition & Verification"
 Cohesion: 0.22
@@ -1144,16 +1154,16 @@ Cohesion: 0.22
 Nodes (8): 1. Primary Exploratory Hypothesis Results (Pre-Adaptation Predictors), 2. Key Methodological & Forensic Findings, 3. Stress-Testing Static Pre-Adaptation Gating (Counterfactual Analysis), A. Prior Probability Shift & Stage Absence (Mechanism 1), B. Regression to the Mean vs Headroom (Mechanism 3), C. Scope-Stratified Parameter Displacement (Mechanism 5), D. Uniformly Null Autonomic, Structural, and Exposure Predictors (Mechanisms 2, 4, 6), Exploratory Diagnostic Audit: Deconstructing Adaptation Heterogeneity (EXP-019)
 
 ### Community 153 - "SLAMSS_IFS"
-Cohesion: 0.16
-Nodes (5): run_unit_tests(), BahdanauAttention, InterEpochSeq2Seq, IntraEpochBiLSTM, IntraEpochCNN
+Cohesion: 0.09
+Nodes (6): run_unit_tests(), BahdanauAttention, InterEpochSeq2Seq, IntraEpochBiLSTM, IntraEpochCNN, RWLoss
 
 ### Community 154 - "Literature Search Strategy"
 Cohesion: 0.22
 Nodes (8): 1. Search Scope & Priority Tiers, 2. Recency & Foundational Balance, 3. Multi-Database, Forward-Citation & Contradiction-First Protocol, 4. Two-Stage PRISMA-Style Screening & Update Pipeline, Literature Search Strategy, Tier 1: Core Domain (Target `HIGH` Relevance), Tier 2: Failure Modes, Criticism & Negative Results (Mandatory Contradiction Search), Tier 3: Transferable Methods (Target `MEDIUM` Relevance)
 
 ### Community 155 - "no_grad"
-Cohesion: 0.18
-Nodes (3): build_slamss_window_arrays(), SLAMSSMatchedDataset, SLAMSSSlidingWindowPredictor
+Cohesion: 0.12
+Nodes (4): build_slamss_window_arrays(), OfficialSLAMSSIFSWrapper, SLAMSSMatchedDataset, SLAMSSSlidingWindowPredictor
 
 ### Community 156 - "3. Results"
 Cohesion: 0.07
@@ -1168,20 +1178,20 @@ Cohesion: 0.25
 Nodes (7): 1. What Was Originally Reported, 2. What Was Independently Recomputed, 3. Discrepancies Found in the Previous Report, 4. Status of the Final Test Benchmark, 5. What Is Currently Supported, 6. What Is Proposed Next, Supervisor Executive Summary: EXP-012 Audit & Research State
 
 ### Community 160 - "01_verification_gate/verify_manuscript_numbers.py"
-Cohesion: 0.05
-Nodes (32): run_data_sanity_check(), _bootstrap_ci_mean_diff(), CheckRow, _extract_numeric_tokens(), _holm_bonferroni(), _load_subject_macro_f1(), _macro_f1_from_cm(), main() (+24 more)
+Cohesion: 0.08
+Nodes (24): _bootstrap_ci_mean_diff(), CheckRow, _extract_numeric_tokens(), _holm_bonferroni(), _load_subject_macro_f1(), _macro_f1_from_cm(), main(), _pages_l() (+16 more)
 
 ### Community 161 - "phan2023lseqsleepnet"
 Cohesion: 0.11
 Nodes (18): authors, doi, journal, title, year, approx_params, authors, doi (+10 more)
 
 ### Community 162 - "OfficialSLAMSSIFSWrapper"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (8): DEC-037 (2026-11-21): Stage 2 Final Model Freeze (`SleepStagingFinalModel_v1.0`) and Stage 3 (TSK-08 / EXP-021) Execution Launch Authorization, 4. Paired Zero-Shot Inference (`EXP-027` on `cuda:1`), OfficialSLAMSSCompositeLoss, OfficialSLAMSSIFSWrapper, DEC-037 (2026-11-21): Stage 2 Final Model Freeze (`SleepStagingFinalModel_v1.0`) and Stage 3 (TSK-08 / EXP-021) Execution Launch Authorization, test_stage3_composite_rcc_loss_masking_and_all_masked(), test_stage3_cuda_amp_fp32_loss_and_gradscaler(), test_stage3_official_slamss_params_batch_sizes_and_determinism()
 
 ### Community 163 - "EXP-029: Ultradian-Pyramidal-Coupler (`v5`) Lightweight Sleep Staging Architecture"
-Cohesion: 0.10
-Nodes (21): 1. Input Tensor Contract, `forward()` Interface, & Sub-Epoch Pre-Pooling Encoders, 2. Module 1: Sub-Epoch (`~0.23 Hz`) Pre-Pooling `ACC -> HR` Residual FiLM (`8,320` params), 3. Module 2: Mask-Aware 2-Scale Pyramidal `BiGRU` (`116,448` params), 4. Module 3: Training Objective (FP32 Safe) & Unified Post-Stitch Prior Calibration (`0` params), 5. Exact Parameter Breakdown & 6-Arm Ablation Matrix (`DEC-031` Compliant), Alternative A: `PhysioDecomp-MSNet` (DS-TCN + 1-Layer `BiGRU` + Post-Pooling `r_HR`), Alternative B: Custom `Diagonal-LRU` Coarse Branch (`UltradianSSM-Coupler` Initial Variant), Alternative C: `ProtoStage-HierNet` (Conformer-Lite + Shrinkage Cosine Prototype Head) (+13 more)
+Cohesion: 0.13
+Nodes (15): Alternative A: `PhysioDecomp-MSNet` (DS-TCN + 1-Layer `BiGRU` + Post-Pooling `r_HR`), Alternative B: Custom `Diagonal-LRU` Coarse Branch (`UltradianSSM-Coupler` Initial Variant), Alternative C: `ProtoStage-HierNet` (Conformer-Lite + Shrinkage Cosine Prototype Head), Alternatives Considered, Critical User Journeys (CUJs), CUJ 1: 5-Fold Nested CV & 6-Arm Ablation Execution on Dual RTX 3060 GPUs, CUJ 2: Zero-Shot External SleepAccel Validation & Post-Hoc Prior Calibration, CUJ 3: `W0-B` Dynamic INT8 Edge Profiling & `FT-2` / `GATE_tau` Safety Check (+7 more)
 
 ### Community 164 - "evaluate_dataset"
 Cohesion: 0.27
@@ -1200,16 +1210,16 @@ Cohesion: 0.14
 Nodes (14): 10. Outputs, 11. Compute, 12. Declared Deviations from the EXP-019 Design, 13. Amendments, 1. Purpose, 2. Disclosures, 3. Single Factor and Constants, 4. Arms (+6 more)
 
 ### Community 168 - "evaluate_outer_test"
-Cohesion: 0.21
-Nodes (4): evaluate_outer_test(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
+Cohesion: 0.20
+Nodes (5): evaluate_outer_test(), load_fold_data(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
 
 ### Community 169 - "LogitStitchingSlidingWindowPredictor"
-Cohesion: 0.09
-Nodes (21): DEC-043 — EXP-030 Single-Factor Capacity–Accuracy–Edge Pareto Sweep & `p1_100k` (`98,940` Params) Selection (2026-11-24), DEC-044 — EXP-031 Single-Factor Width Sweep & `P190` (`190,940` Params) Confirmatory Verdicts (2026-11-24), ScaledConventionalCNNBiGRU, ScaledModalityEncoder, DEC-043 — EXP-030 Single-Factor Capacity–Accuracy–Edge Pareto Sweep & `p1_100k` (`98,940` Params) Selection (2026-11-24), DEC-044 — EXP-031 Single-Factor Width Sweep & `P190` (`190,940` Params) Confirmatory Verdicts (2026-11-24), 10. Downstream use of the selected backbone, 11. Outputs (+13 more)
+Cohesion: 0.06
+Nodes (34): 4. Model 4: `p1_100k` (`ScaledConventionalCNNBiGRU`, 98,940 params), Exact Mathematical Equations (`p1_100k`, `d_enc=48`, `d_temp=76`, `head_hidden=48`), Layer-by-Layer Specification (`p1_100k`), Ready-to-Paste ChatGPT Diagram Prompt (`p1_100k`), DEC-043 — EXP-030 Single-Factor Capacity–Accuracy–Edge Pareto Sweep & `p1_100k` (`98,940` Params) Selection (2026-11-24), DEC-044 — EXP-031 Single-Factor Width Sweep & `P190` (`190,940` Params) Confirmatory Verdicts (2026-11-24), 1. Executive Summary, 2. Spec-to-Code Parity & Drift Audit (+26 more)
 
 ### Community 170 - "os"
-Cohesion: 0.05
-Nodes (14): SlidingWindowPredictor, reset_model_weights(), main(), main(), main(), run_exp027(), main(), main() (+6 more)
+Cohesion: 0.06
+Nodes (11): main(), run_exp027(), main(), run_exp028(), main(), run_elbow_selection(), select_elbow_from_scores(), main() (+3 more)
 
 ### Community 171 - "EXP-001: Baseline SleepChannelNet & Dataset Ingestion"
 Cohesion: 0.29
@@ -1323,6 +1333,10 @@ Nodes (5): 1. Benchmarking Objectives, 2. Standardized Measurement Environment (
 Cohesion: 0.14
 Nodes (14): canonical_version, doi, hardware_devices_unverified_in_readme, irb_institution, license, local_archive_version, name, official_readme_path (+6 more)
 
+### Community 200 - "evaluate_dataset"
+Cohesion: 0.27
+Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
+
 ### Community 201 - "quarantine_erratum_status"
 Cohesion: 0.20
 Nodes (10): note, status, note, status, note, status, quarantine_erratum_status, exp019_h_a_verdict_erratum (+2 more)
@@ -1335,13 +1349,13 @@ Nodes (15): Section 1: Dataset Descriptions & Exact Train / Validation / Test Sp
 Cohesion: 0.33
 Nodes (5): 1. Skeptical Architect (`egm-zoom-out`), 2. Inventive Problem-Solver (`egm-inventive-catalyst`), Consolidated Findings Matrix, Detailed Reviewer Observations, Stage 5 Initial Zoom Out Review Report
 
-### Community 204 - "Tensor"
-Cohesion: 0.06
-Nodes (13): AdaptiveCosineClassifierHead, bounded_margin(), BoundedMarginCrossModalSynergy, BoundedMarginSTE, build_candidate_omicron_model(), build_nas_iteration17_model(), DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization (+5 more)
+### Community 204 - "nas_iteration17_model.py"
+Cohesion: 0.26
+Nodes (5): bounded_margin(), build_candidate_omicron_model(), build_nas_iteration17_model(), PriorCalibratedBoundedMarginPyramidCNNBiGRU, run_candidate_omicron_verification()
 
-### Community 205 - "ScientificReviewer"
-Cohesion: 0.16
-Nodes (6): ExperimentDesignError, ReviewVerdict, ScientificReviewer, test_designer_rejects_multi_variable_convoluted_change(), test_reviewer_accepts_clean_proposal(), test_reviewer_rejects_unanchored_baseline()
+### Community 205 - "experiment_engine.py"
+Cohesion: 0.08
+Nodes (11): main(), ExperimentDecision, ExperimentDesignError, ExperimentSpecification, GovernanceBlockError, ResearchHypothesis, EvidenceCategory, ReviewVerdict (+3 more)
 
 ### Community 206 - "subject_analysis.md: Per-Subject Staging Performance, Reliability, and Covariate Analysis"
 Cohesion: 0.33
@@ -1352,12 +1366,12 @@ Cohesion: 0.16
 Nodes (7): get_adaptation_core(), test_cohort_census_and_bidslab49_exclusion(), test_state_neutralization_invariance(), test_target_masking_and_remapping(), test_temporal_disjointness(), test_ua2_anti_collapse_safeguard(), test_wearable_quality_heuristic()
 
 ### Community 208 - "SLAMSS_IFS"
-Cohesion: 0.18
-Nodes (14): run_10_steps(), 3.1 BIDSleep OOF (`N = 47`) — Subject-Mean Overall & Pooled Per-Stage F1 / Sensitivity / Specificity, 3.2 SleepAccel Zero-Shot (`n = 25` QC-Clean, Single-Model Mean & 15-Model Ensemble), 3.3 4×4 Confusion Matrices (Row-Normalized %; Rows = True [W, L, D, R], Cols = Pred [W, L, D, R]), 3.4 Bland–Altman Clinical Sleep-Summary Agreement (Menghini et al., SLEEP 2021), 4.1 BIDSleep (`N = 47`) Paired Statistical Table & Non-Inferiority Analysis, 4.2 Per-Model Subject-Level Distribution Quantiles (`N = 47`) & Worst-Case Subjects, 4.3 True Edge Profiling (Single `L = 1200` Forward Pass, `1 × 1200 × 30`) (+6 more)
+Cohesion: 0.15
+Nodes (18): run_10_steps(), 2.1 SleepAccel QC-Clean (`n = 25`) with Participant-Level 95% Bootstrap CIs (All 6 Models), 2.2 Complete SleepAccel All-Subject (`N = 31`) FP32 Table (All 6 Models), 2.3 Extended Bland–Altman Metrics: REM Latency & Stage Durations in Minutes (Menghini et al., SLEEP 2021), 2.4 BIDSleep Variance Decomposition (Subject vs. Fold vs. Seed SD), 2.5 Table 1 Stage-Swap Audit (`12.8% Wake / 24.1% REM`), 2.6 `SleepAccel n = 25` QC-Clean Exclusion Rule Provenance, 2. Missing Outputs from Advisor Review (+10 more)
 
-### Community 209 - "RCCLoss"
-Cohesion: 0.17
-Nodes (11): 1. Six-Lens Goldfish Review Synthesis, 2. Ranked Candidate Architectures, Alternatives Weighed, Analysis, EXP-029 / v5 Lightweight Full-Night Wearable Sleep Staging Architecture, Goals vs. Non-Goals, Key Decisions & Staging for Next Steps, Overview (+3 more)
+### Community 209 - "build_exp029_model"
+Cohesion: 0.20
+Nodes (9): build_exp029_model(), UltradianPyramidalCoupler, test_dynamic_int8_compatibility_and_360_50_kib_payload(), test_exact_parameter_counts(), test_forward_14_keys_and_multi_horizon(), test_fp32_loss_outside_autocast_and_cuda_amp_if_available(), test_pre_softmax_logit_stitching_and_damped_em_zero_deep(), test_seq_lens_padding_invariance_and_none_fallback() (+1 more)
 
 ### Community 210 - "Manuscript Unresolved Evidence & Open Verification Register"
 Cohesion: 0.40
@@ -1369,15 +1383,19 @@ Nodes (6): Interface, evaluate_validation_sweep(), run_exp008(), train_sweep_mod
 
 ### Community 212 - "torch"
 Cohesion: 0.05
-Nodes (19): ConventionalCNNBiGRU, build_exp014_model(), build_candidate_xi_model(), build_nas_iteration16_model(), TemporalBoutRefinedPyramidCNNBiGRU, AutonomicHomeostasisBoundedMarginPyramidCNNBiGRU, bounded_margin(), build_nas_iteration19_model() (+11 more)
+Nodes (14): ConventionalCNNBiGRU, build_nas_iteration7_model(), LocalUltradianAdaptiveNormCNNBiGRU, build_exp029_model(), ACCEncoder, HREncoder, TemporalConvBlock, test_exp019_dummy_forward_and_backward() (+6 more)
 
 ### Community 213 - "bidsleep_within_cohort_agreement_analysis.py"
 Cohesion: 0.44
 Nodes (6): analyze_bland_altman(), compute_sha256(), format_table(), main(), reconcile_with_manuscript(), verify_source_integrity()
 
 ### Community 214 - "RCCLoss"
-Cohesion: 0.04
-Nodes (24): ACCEncoder, AdaptiveReliabilityFusion, build_ablation_model(), compute_boundary_loss(), GradientReversalFunction, GradientReversalLayer, HREncoder, SleepAdaptiveNet (+16 more)
+Cohesion: 0.03
+Nodes (34): 1. Six-Lens Goldfish Review Synthesis, 2. Ranked Candidate Architectures, Alternatives Weighed, Analysis, EXP-029 / v5 Lightweight Full-Night Wearable Sleep Staging Architecture, Goals vs. Non-Goals, Key Decisions & Staging for Next Steps, Overview (+26 more)
+
+### Community 215 - "build_report_tables_and_md.py"
+Cohesion: 0.19
+Nodes (8): 1. Verification of the 4 Requested Fixes (Pre-Remediation), 2. Consolidated Findings & Remediation Traceability Matrix, 3. Final Post-Remediation Status, Consolidated EGM Review Report — `author_report_bundle/TECHNICAL_EXPERIMENTAL_REPORT.md`, build_all(), df_to_md(), file_url(), load_json()
 
 ### Community 216 - "Stage D Post-Execution EGM Drift Report"
 Cohesion: 0.50
@@ -1392,11 +1410,11 @@ Cohesion: 0.27
 Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 220 - "run_single_fold_seed"
-Cohesion: 0.14
-Nodes (11): 3. `./experiments/EXP-029/run_exp029_cv.py` & `./experiments/EXP-029/run_exp029_dual_gpu.sh` (Create), aggregate_completed_runs_to_csv(), compute_epoch_metrics(), evaluate_records_sliding(), main(), parse_fold_seed_pairs(), run_single_fold_seed(), set_deterministic_seed() (+3 more)
+Cohesion: 0.09
+Nodes (19): 1. `./exp029_models.py` (Create), 2. `./exp018_inference.py` (Modify — Backward-Compatible Extension), 3. `./experiments/EXP-029/run_exp029_cv.py` & `./experiments/EXP-029/run_exp029_dual_gpu.sh` (Create), 4. `./experiments/EXP-029/run_exp029_eval_sleepaccel_and_edge.py` (Create), 5. `./tests/test_exp029_contracts.py` (Create), Detailed Implementation Plan, Locked Training Protocol (`EXP-021` Parity), Target Files to Create/Modify (+11 more)
 
 ### Community 221 - "1. Consolidated Action Items (Deduplicated & Prioritized)"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (5): 1. Consolidated Action Items (Deduplicated & Prioritized), 2. Traceability Matrix, 🔴 Blockers (`0`), EXP-030 EGM Consolidated Review Report, 🟢 Nits (`6`)
 
 ### Community 223 - "AMENDMENT A1 to PREREG_EXP-031: Retrained W100 Control and Interleaved Latency Benchmark"
@@ -1412,28 +1430,28 @@ Cohesion: 0.53
 Nodes (8): build_full_v5_diagram(), build_official_slamss_diagram(), build_scaled_cnn_bigru_diagram(), draw_arrow(), draw_box(), main(), n_params(), save_fig()
 
 ### Community 341 - "evaluate_outer_test"
-Cohesion: 0.21
-Nodes (4): evaluate_outer_test(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
+Cohesion: 0.20
+Nodes (5): evaluate_outer_test(), load_fold_data(), run_full_5fold_cross_validation(), gpu_worker(), run_single_fold_seed()
 
 ### Community 344 - "compute_bh_fdr"
-Cohesion: 0.14
-Nodes (13): 1. Mandatory Prior-Access Disclosure, Terminology & Claim Boundaries, 3.1 Outcomes & Cohort Denominators ($N=46$ vs. $N=47$), 3.2 Subject-Level Feature Specifications (6 Primary Predictors), 3.3 Statistical Plan & Closed BH-FDR Multiplicity Control, 3.4 Mandatory Pre-Execution Unit Tests for EXP-019B, 3.5 Planned EXP-019B Artifacts, 3. Part 1: EXP-019B — Subject-Level Heterogeneity Closure (CPU-Only), 5. Key Audit Risks & Mitigations (+5 more)
+Cohesion: 0.13
+Nodes (14): 1. Mandatory Prior-Access Disclosure, Terminology & Claim Boundaries, 3.1 Outcomes & Cohort Denominators ($N=46$ vs. $N=47$), 3.2 Subject-Level Feature Specifications (6 Primary Predictors), 3.3 Statistical Plan & Closed BH-FDR Multiplicity Control, 3.4 Mandatory Pre-Execution Unit Tests for EXP-019B, 3.5 Planned EXP-019B Artifacts, 3. Part 1: EXP-019B — Subject-Level Heterogeneity Closure (CPU-Only), 5. Key Audit Risks & Mitigations (+6 more)
 
 ### Community 345 - "build_report_architectures.py"
 Cohesion: 0.07
-Nodes (31): 1. Verification of the 4 Requested Fixes (Pre-Remediation), 2. Consolidated Findings & Remediation Traceability Matrix, 3. Final Post-Remediation Status, Consolidated EGM Review Report — `author_report_bundle/TECHNICAL_EXPERIMENTAL_REPORT.md`, 3. Model 3: `full_v5` (`UltradianPyramidalCoupler`, 190,788 params), Exact Mathematical Equations (`full_v5`), Layer-by-Layer Specification (`full_v5`), Ready-to-Paste ChatGPT Diagram Prompt (`full_v5`) (+23 more)
+Nodes (21): 1. Baseline 1: `Model A` / `W100` (`ConventionalCNNBiGRU`, 163,940 params), 3. Model 3: `full_v5` (`UltradianPyramidalCoupler`, 190,788 params), 5. Model 5: `P190` (`ScaledConventionalCNNBiGRU`, 190,940 params), Code-Verified Model Equations, Layer Specs & Diagram Prompts, Exact Mathematical Equations (`full_v5`), Exact Mathematical Equations (`Model A / W100`, `d_enc=64`, `d_temp=96`, `head_hidden=64`), Exact Mathematical Equations (`P190`, `d_enc=72`, `d_temp=100`, `head_hidden=64`), Layer-by-Layer Specification (`full_v5`) (+13 more)
 
 ### Community 346 - "run_stage3_dual_gpu.sh"
 Cohesion: 0.33
 Nodes (5): MKL_NUM_THREADS, NUMEXPR_NUM_THREADS, OMP_NUM_THREADS, print_log_tail(), run_stage3_dual_gpu.sh script
 
-### Community 347 - "RandomCropSleepDataset"
-Cohesion: 0.12
-Nodes (10): aggregate_arm(), get_arm_tag(), main(), run_single_fold_seed(), validate_trainable_arm(), main(), MultiCropWrapperDataset, run_fold_seed() (+2 more)
+### Community 347 - "eval_arm_both_datasets"
+Cohesion: 0.09
+Nodes (7): eval_arm_both_datasets(), _load_arm_model_and_ckpt(), build_part2_model(), main(), ModalityMaskedWrapper, MultiCropWrapperDataset, run_fold_seed()
 
-### Community 349 - "Target Files to Create/Modify"
-Cohesion: 0.25
-Nodes (8): 1. `./exp029_models.py` (Create), 2. `./exp018_inference.py` (Modify — Backward-Compatible Extension), 4. `./experiments/EXP-029/run_exp029_eval_sleepaccel_and_edge.py` (Create), 5. `./tests/test_exp029_contracts.py` (Create), Detailed Implementation Plan, Locked Training Protocol (`EXP-021` Parity), Target Files to Create/Modify, Verification Plan
+### Community 349 - ".compute_night_metrics"
+Cohesion: 0.18
+Nodes (3): compute_bland_altman_stats(), compute_night_metrics_extended(), test_clinical_hypnogram_evaluator_parity_and_bland_altman()
 
 ### Community 350 - "subject_metrics"
 Cohesion: 0.14
@@ -1451,13 +1469,17 @@ Nodes (16): tolerance, ba_abs, ci_pp, coverage_pct, cv_max_pct, delta_pp, dz_abs
 Cohesion: 0.22
 Nodes (9): 1.1 The Apparent Contradiction, 1.2 Forensic Origin and Definitive Resolution, 1. Resolution of the $k=1, 2, 3, 4$ Learning Curve Discrepancy, 2. Master Task Classification, 3. Scientific Importance Ranking of Remaining Work, 5. Summary of Experimental Roadmaps & Approvals, 6. Project Governance & Immediate Next Steps, Decision Framework, Discrepancy Resolution, Task Classification, and Protocol Roadmap (v2, Revised) (+1 more)
 
-### Community 354 - "4. Model 4: `p1_100k` (`ScaledConventionalCNNBiGRU`, 98,940 params)"
-Cohesion: 0.14
-Nodes (13): 1. Baseline 1: `Model A` / `W100` (`ConventionalCNNBiGRU`, 163,940 params), 4. Model 4: `p1_100k` (`ScaledConventionalCNNBiGRU`, 98,940 params), 5. Model 5: `P190` (`ScaledConventionalCNNBiGRU`, 190,940 params), Code-Verified Model Equations, Layer Specs & Diagram Prompts, Exact Mathematical Equations (`Model A / W100`, `d_enc=64`, `d_temp=96`, `head_hidden=64`), Exact Mathematical Equations (`P190`, `d_enc=72`, `d_temp=100`, `head_hidden=64`), Exact Mathematical Equations (`p1_100k`, `d_enc=48`, `d_temp=76`, `head_hidden=48`), Layer-by-Layer Specification (`Model A / W100`) (+5 more)
+### Community 355 - "evaluate_dataset"
+Cohesion: 0.27
+Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 356 - "subject_metrics"
 Cohesion: 0.14
 Nodes (14): subject_metrics, B, full_v5, Model_A, P190, p1_100k, SLAMSS_IFS, W050 (+6 more)
+
+### Community 357 - "evaluate_dataset"
+Cohesion: 0.27
+Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 358 - "EXP-030 Post-Execution EGM Drift Report"
 Cohesion: 0.40
@@ -1468,8 +1490,8 @@ Cohesion: 0.25
 Nodes (8): justified_reference_collisions, all_exact, delta_abs_pp, eval_mode, justification, model, qc_clean_exact, rounded_pct
 
 ### Community 360 - "adapt_supervised_ft"
-Cohesion: 0.09
-Nodes (18): 4.1 Frozen Backbone, Manifests & Exact Schedule Inheritance, 4.2 Experimental Arms & Strictly Nested Inner-Val Selection (Zero Cross-Fold Leakage), 4.3 W0-A Weight-Immutability & State-Reset Invariant (`restore_pristine_model()`), 4.4 Primary Comparison Family (Holm-Bonferroni) & Secondary Endpoints (Outer $N=46$), 4.5 Mandatory Pre-Flight Unit Tests (`experiments/EXP-020/test_exp020_preflight.py`), 4.6 Planned EXP-020 Artifacts & Compute Budget, 4. Part 2: EXP-020 — Regularized & Gated Adaptation Closure (`cuda:0`), 1.1 Detailed Arm-by-Arm Analysis (+10 more)
+Cohesion: 0.08
+Nodes (20): 4.1 Frozen Backbone, Manifests & Exact Schedule Inheritance, 4.2 Experimental Arms & Strictly Nested Inner-Val Selection (Zero Cross-Fold Leakage), 4.3 W0-A Weight-Immutability & State-Reset Invariant (`restore_pristine_model()`), 4.4 Primary Comparison Family (Holm-Bonferroni) & Secondary Endpoints (Outer $N=46$), 4.5 Mandatory Pre-Flight Unit Tests (`experiments/EXP-020/test_exp020_preflight.py`), 4.6 Planned EXP-020 Artifacts & Compute Budget, 4. Part 2: EXP-020 — Regularized & Gated Adaptation Closure (`cuda:0`), 1.1 Detailed Arm-by-Arm Analysis (+12 more)
 
 ### Community 361 - "references"
 Cohesion: 0.15
@@ -1487,13 +1509,17 @@ Nodes (3): 1. 47-Subject Unweighted Participant-Mean OOF Reference Summary (N = 
 Cohesion: 0.20
 Nodes (9): 1. Governance & Locked Research Direction, 2. Three Epistemic Layers (Strictly Separated), 3. Existing Infrastructure Reused vs. Created, 4. Evidence Hierarchy, Retrieval Depth & Relevance Scoring, 5. Repository Structure, Layer 1: `LOCKED` (Immutable Ground Truth of Our Project), Layer 2: `EXPLORATORY` (Hypothesis-Generating Only; Never Confirmatory), Layer 3: `FUTURE` (Evidence-Grounded Questions & Candidate Hypotheses) (+1 more)
 
-### Community 366 - "build_exp013_model"
-Cohesion: 0.11
-Nodes (6): build_exp013_model(), TestEXP013Models, compute_paired_bootstrap(), evaluate_model_on_test(), evaluate_validation_sweep_exp013(), run_exp013()
+### Community 365 - "UnbiasedHypersphericalBoundedMarginPyramidCNNBiGRU"
+Cohesion: 0.14
+Nodes (6): build_candidate_pi_model(), build_nas_iteration18_model(), UnbiasedHypersphericalBoundedMarginPyramidCNNBiGRU, Interface, evaluate_outer_test(), run_exp014_cv()
+
+### Community 366 - "evaluate_validation_sweep_exp013"
+Cohesion: 0.19
+Nodes (3): compute_paired_bootstrap(), evaluate_model_on_test(), evaluate_validation_sweep_exp013()
 
 ### Community 367 - "json"
-Cohesion: 0.08
-Nodes (15): run_elbow_selection(), select_elbow_from_scores(), load_subject_metrics(), main(), paired_comparison(), build_all(), df_to_md(), file_url() (+7 more)
+Cohesion: 0.11
+Nodes (13): run_exp014_preflight_audit(), load_subject_records(), load_data(), make_figure(), load_artifacts(), main(), run_consistency_check(), update_manuscript_md() (+5 more)
 
 ### Community 368 - "sleepaccel"
 Cohesion: 0.15
@@ -1520,8 +1546,8 @@ Cohesion: 0.22
 Nodes (9): 2. Quoted Code Lines by Dimension, Dimension 1: Optimizer, Dimension 2: Learning Rate & Schedule, Dimension 3: Batch Sizes & Gradient Accumulation, Dimension 4: Loss, Regularization & Precision (AMP), Dimension 5: Epoch Limits, Patience & Checkpoint Selection, Dimension 6: Actual Completed Extent (Cross-Checked Against Logs), Dimension 7: Gradient Clipping, Augmentation & Input Normalization (+1 more)
 
 ### Community 374 - "1. Blockers (Must Resolve Before Implementation)"
-Cohesion: 0.14
-Nodes (11): 1. Blockers (Must Resolve Before Implementation), 2. Majors (Should Resolve Before Coding), 3. Nits (Cleanup & Clarity), 4. Verified Exact Items, 5. Traceability Matrix, B1. `DampedEMCalibrator` Mechanics, Temperature Scaling $T$, & Source-Domain Tuning Incoherence, B2. Unspecified Training Loop, Optimizer, AMP FP32 Loss Boundary, & Manifest Verification, B3. Missing Holm-Bonferroni Multiplicity Control, Seed-Aggregation Unit, & Equivalence Framing (+3 more)
+Cohesion: 0.17
+Nodes (10): 1. Blockers (Must Resolve Before Implementation), 2. Majors (Should Resolve Before Coding), 3. Nits (Cleanup & Clarity), 4. Verified Exact Items, 5. Traceability Matrix, B1. `DampedEMCalibrator` Mechanics, Temperature Scaling $T$, & Source-Domain Tuning Incoherence, B3. Missing Holm-Bonferroni Multiplicity Control, Seed-Aggregation Unit, & Equivalence Framing, B4. Quantizable Weight Arithmetic Error (`132,356` vs. `140,644`) & Unreachable `~310–350 KiB` INT8 Payload Target (+2 more)
 
 ### Community 375 - "EXP-033 Final Report: Personalization and External Evaluation on Recipe-Consistent W100"
 Cohesion: 0.13
@@ -1550,6 +1576,10 @@ Nodes (13): sleepaccel, reference_psg, wearable, access_tier, canonical_version,
 ### Community 384 - "Research Project Guidelines"
 Cohesion: 0.22
 Nodes (9): Continuous Git synchronization (Claude & collaborator access), GPU and environment rules, graphify, Notebook workflow, Required context before work, Research integrity, Research Project Guidelines, Research scope (+1 more)
+
+### Community 385 - "CrossModalFiLMFusion"
+Cohesion: 0.17
+Nodes (3): build_nas_iteration2_model(), CrossModalFiLMCNNBiGRU, CrossModalFiLMFusion
 
 ### Community 386 - "EXP-014 Phase 1 Audit: Matched SLAMSS-IFS Availability & Horizon Evaluation Report"
 Cohesion: 0.25
@@ -1657,7 +1687,7 @@ Nodes (4): 1. Paired Convergence Results (`500ep - 100ep`, $N = 47$), 2. Per-Arm
 
 ### Community 418 - "Tensor"
 Cohesion: 0.07
-Nodes (8): CalibratedMultiStreamClassifierHead, ConjunctiveAutonomicDispersionModulationSynergy, DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention, MultiScaleLocalUltradianLatentNorm, TemporalBoutRefinement
+Nodes (11): build_candidate_xi_model(), build_nas_iteration16_model(), CalibratedMultiStreamClassifierHead, ConjunctiveAutonomicDispersionModulationSynergy, DualScaleAccelerometryDSLBS, DualScaleLocalBasalStandardization, DynamicCircadianPhaseGating, InterEpochSequenceAttention (+3 more)
 
 ### Community 419 - "Canonical Ground-Truth Summary (Recomputed Directly from Raw Artifacts)"
 Cohesion: 0.20
@@ -1672,8 +1702,8 @@ Cohesion: 0.17
 Nodes (12): legacy_model_a_locked_exp019, ci95_formatted, ci95_high_pp, ci95_low_pp, delta_mean_pp, delta_rounded_pp, n_subjects, source_metrics (+4 more)
 
 ### Community 422 - "DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU"
-Cohesion: 0.18
-Nodes (11): DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU, DEC-028 (2026-11-16): Confirmatory Execution of EXP-019 (Multi-Night Within-Person Adaptation Hypothesis H-A), DEC-029 (2026-11-17): Formal Adoption of Research Direction v4, Prior Art Re-alignment, and EXP-019 Governance Reconciliation, DEC-031 (2026-11-17): Parameter-Count Governance Reformulation — Adoption of Lightweight-First Principle and Removal of Arbitrary Numerical Ceiling, DEC-032 (2026-11-19): Phase B Sleep-Summary Agreement Ratification, Finding Reconciliations (FIND-B-01 to FIND-B-06), and Methodological Boundary Resolution, DEC-033 (2026-11-19): Phase D Governance Framework, Task Decoupling, and Preregistration Formalization, DEC-034 (2026-11-19): User Strategy Authorization: Deferral of TSK-08 (SLAMSS-IFS Benchmark) Until Final Model Freeze; Execution Prioritization for TSK-06 and TSK-07, DEC-035 (2026-11-19): Stage 1 Execution Results: Calibration-Depth Learning Curve (TSK-06 / EXP-019-K) (+3 more)
+Cohesion: 0.17
+Nodes (12): DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU, DEC-028 (2026-11-16): Confirmatory Execution of EXP-019 (Multi-Night Within-Person Adaptation Hypothesis H-A), DEC-029 (2026-11-17): Formal Adoption of Research Direction v4, Prior Art Re-alignment, and EXP-019 Governance Reconciliation, DEC-030 (2026-11-17): Phase A2 S3 Forensic Diagnosis Ratification & Invalidation of Unsupervised Adaptation Negative Claim, DEC-031 (2026-11-17): Parameter-Count Governance Reformulation — Adoption of Lightweight-First Principle and Removal of Arbitrary Numerical Ceiling, DEC-032 (2026-11-19): Phase B Sleep-Summary Agreement Ratification, Finding Reconciliations (FIND-B-01 to FIND-B-06), and Methodological Boundary Resolution, DEC-033 (2026-11-19): Phase D Governance Framework, Task Decoupling, and Preregistration Formalization, DEC-034 (2026-11-19): User Strategy Authorization: Deferral of TSK-08 (SLAMSS-IFS Benchmark) Until Final Model Freeze; Execution Prioritization for TSK-06 and TSK-07 (+4 more)
 
 ### Community 423 - "EXP-029 Post-Execution `/egm-drift` Audit Report"
 Cohesion: 0.22
@@ -1695,13 +1725,13 @@ Nodes (5): name, retrieval_date, url, version, dreamt_v2_2_0
 Cohesion: 0.40
 Nodes (5): simons_sleep_project, accession, name, retrieval_date, url
 
-### Community 428 - "test_exp019b_features.py"
+### Community 428 - "Target Files to Create / Modify"
 Cohesion: 0.18
-Nodes (7): compute_subject_window_features(), load_usable_nights_by_subject(), run_exp019b_audit(), spearman_with_bootstrap(), test_cohort_subject_id_sets(), test_raw_hr_features_physiological_bounds_and_no_nans(), test_synthetic_spearman_bh_fdr_and_bootstrap()
+Nodes (11): 10. `HANDOFF.md` (`Modify`), 1. `experiments/EXP-019-EXPLORATORY/` (`Directory Migration / Pre-Execution Cleanup`), 2. `experiments/EXP-018/regenerate_modelA_checkpoints.py` (`Create`), 3. `experiments/EXP-019/exp019_adaptation_core.py` (`Create`), 4. `experiments/EXP-019/run_exp019_stage_d.py` (`Create`), 5. `PREREG_EXP-019_H-A.md` (`Modify`), 6. `experiments/EXP-019/run_exp019_stage_c.py` (`Create`), 7. `tests/test_exp019_invariants.py` (`Create`) (+3 more)
 
-### Community 429 - "DecisionEngine"
-Cohesion: 0.19
-Nodes (4): 3. What Was Changed and Why, DecisionEngine, ExperimentDecision, test_decision_engine_rules()
+### Community 429 - "evaluate_model_sleepaccel"
+Cohesion: 0.33
+Nodes (6): build_model_by_name(), evaluate_model_sleepaccel(), get_checkpoint_path(), load_weights_into_model(), make_predictor(), compute_variance_decomp_and_extended_ba()
 
 ### Community 430 - "berry_2020_aasm"
 Cohesion: 0.50
@@ -1724,8 +1754,8 @@ Cohesion: 0.50
 Nodes (4): van_der_aar_2025, citation, doi, retrieval_date
 
 ### Community 435 - "EXP-034 Professor Audit & Supplementary Experiment Report"
-Cohesion: 0.15
-Nodes (12): 0. Verified Software, Hardware & BIDSleep Stage Distribution Audit, BIDSleep OOF (`N = 47`), BIDSleep Raw vs. Sensor-Valid Stage Distributions, EXP-034 Professor Audit & Supplementary Experiment Report, Paired Differences: `W100` vs. Frozen `Model A`, `p1_100k`, and `Official SLAMSS-IFS`, Part 1 — Task 1: `W100` Zero-Shot on SleepAccel (`n = 25` QC-Clean & `N = 31` All-Subject), Part 1 — Task 2: Dynamic INT8 Quantized Accuracy Across All Models & Both Datasets, Part 2 — Targeted Supplementary Training Runs (5-Fold CV × 3 Seeds + Zero-Shot SleepAccel) (+4 more)
+Cohesion: 0.11
+Nodes (17): 0. Verified Software, Hardware & BIDSleep Stage Distribution Audit, 4.1 BIDSleep (`N = 47`) Paired Statistical Table & Non-Inferiority Analysis, 4.2 Per-Model Subject-Level Distribution Quantiles (`N = 47`) & Worst-Case Subjects, 4.3 True Edge Profiling (Single `L = 1200` Forward Pass, `1 × 1200 × 30`), 4.4 Layer-Wise CPU Latency Breakdown (`full_v5` vs `p1_100k` & 4T INT8 `nn.GRU` Overhead), BIDSleep OOF (`N = 47`), BIDSleep Raw vs. Sensor-Valid Stage Distributions, EXP-034 Professor Audit & Supplementary Experiment Report (+9 more)
 
 ### Community 436 - "quarantine_erratum_status"
 Cohesion: 0.20
@@ -1736,12 +1766,12 @@ Cohesion: 0.20
 Nodes (9): 1. Parameters & Compression Ratios (Check A), 2. Participant-Mean Macro-F1 (`ddof=1`, `N=47`, Check D), 3. Paired Statistics (`seed=42`, 10,000 Bootstrap Resamples, Check E), 4. Raw Label Class Mixes (Check C), Canonical Ground-Truth Summary (Recomputed Directly from Raw Artifacts), Flagged Items Requiring Remediation (`FAIL`, `EXPECTED_FAIL`, `WARN`), Manuscript Verification Gate Summary (Checks A–J), Promoted Hard-Fail Gates (`EF-01`–`EF-10`) (+1 more)
 
 ### Community 438 - "generate_fig1_architecture.py"
-Cohesion: 0.04
-Nodes (12): count_params(), describe_modality_encoder(), extract_model_spec(), main(), AdaptiveReliabilityFusion, compute_boundary_loss(), GradientReversalFunction, GradientReversalLayer (+4 more)
+Cohesion: 0.06
+Nodes (7): AdaptiveReliabilityFusion, compute_boundary_loss(), GradientReversalFunction, GradientReversalLayer, SubjectDiscriminator, TransitionAwareModule, UncertaintyHead
 
 ### Community 439 - "SlidingWindowPredictor"
-Cohesion: 0.16
-Nodes (12): bootstrap_ci(), compute_clean_zs_cpu(), holm_bonferroni_adjust(), main(), pages_l_test(), pooled_macro_f1(), compute_metrics_safe(), generate_report_markdown() (+4 more)
+Cohesion: 0.20
+Nodes (7): bootstrap_ci(), compute_clean_zs_cpu(), holm_bonferroni_adjust(), main(), pages_l_test(), pooled_macro_f1(), compute_pages_l_exact_spec()
 
 ### Community 440 - "FinalModelConfig"
 Cohesion: 0.14
@@ -1751,9 +1781,9 @@ Nodes (9): FinalModelConfig, compute_subject_metrics(), write_freeze_report(), _
 Cohesion: 0.25
 Nodes (8): justified_reference_collisions, all_exact, delta_abs_pp, eval_mode, justification, model, qc_clean_exact, rounded_pct
 
-### Community 442 - "Code Discrepancy in `experiments/EXP-019/exp019_adaptation_core.py`"
-Cohesion: 0.40
-Nodes (5): 1. The Wearable Quality Filter, 2. The Silent Loop Termination, 3. Impact on Stage D Hyperparameter Tuning, 4. Root Cause Analysis, Code Discrepancy in `experiments/EXP-019/exp019_adaptation_core.py`
+### Community 442 - "evaluate_dataset"
+Cohesion: 0.27
+Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 443 - "target_documents"
 Cohesion: 0.25
@@ -1775,13 +1805,13 @@ Nodes (10): 1. Non-Deterministic Parameter Displacement Due to Unseeded PyTorch 
 Cohesion: 0.18
 Nodes (10): 1. Executive Summary & Root Cause Finding, 2. Evaluation of Candidate Hypotheses, 3. Detailed Code Line Citations (`run_tsk06_k_curve.py`), 4. Empirical Verification & Impact Analysis, 5. Recommended Erratum & Reconciliation Text for `DECISIONS.md`, A. Spot-Check of Fold First Subjects vs. Subsequent Subjects, B. Clean Recalculation (Zero-Shot Reset Invariant Enforced), Forensic Audit: TSK-06 Calibration-Depth Zero-Shot Baseline Discrepancy (+2 more)
 
-### Community 450 - "matplotlib_pyplot"
-Cohesion: 0.49
-Nodes (8): build_fig1_architectures(), build_fig2_dataset_splits(), build_fig3_confusion_matrices(), build_fig4_latency_memory(), draw_arrow(), draw_box(), main(), save_fig()
+### Community 450 - "evaluate_dataset"
+Cohesion: 0.27
+Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 451 - "PRE-REGISTRATION (PROPOSAL): EXP-034, 500-Epoch Convergence Audit on Compact CNN-BiGRU Widths"
-Cohesion: 0.20
-Nodes (9): 1. Purpose & Rationale, 2. Experimental Design: Single Factor, Arms, & Driver Dispatch, 3. Held Constants & Pre-Sweep Parity Gate, 4.1 Output Layout (`experiments/EXP-034/`), 4.2 Primary Per-Arm Convergence Endpoint (`Δ_500_vs_100`), 4.3 Diagnostic `H-SCALE` Sensitivity Check & Gating Rule, 4. Output Schema & Locked Endpoints / Decision Rules, 5. Compute & Dual-GPU Resource Estimate (+1 more)
+Cohesion: 0.14
+Nodes (15): 1. Purpose & Rationale, 2. Experimental Design: Single Factor, Arms, & Driver Dispatch, 3. Held Constants & Pre-Sweep Parity Gate, 4.1 Output Layout (`experiments/EXP-034/`), 4.2 Primary Per-Arm Convergence Endpoint (`Δ_500_vs_100`), 4.3 Diagnostic `H-SCALE` Sensitivity Check & Gating Rule, 4. Output Schema & Locked Endpoints / Decision Rules, 5. Compute & Dual-GPU Resource Estimate (+7 more)
 
 ### Community 452 - "Goldfish Review Report: Round 1 (EXP-018 Design Proposal)"
 Cohesion: 0.29
@@ -1807,9 +1837,9 @@ Nodes (8): justified_reference_collisions, all_exact, delta_abs_pp, eval_mode, j
 Cohesion: 0.27
 Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
-### Community 463 - "run_part2_classical_gbm.py"
-Cohesion: 0.27
-Nodes (3): compute_metrics(), extract_night_handcrafted_features(), main()
+### Community 463 - "test_exp027_exp028_preflight.py"
+Cohesion: 0.40
+Nodes (7): preprocess_sleepaccel_arrays(), _make_synthetic_sleepaccel(), test_1hz_aggregation_clipping_and_t_neg_trim_before_scale(), test_coverage_qc_60pct_gate(), test_meta_freq_formula_and_circadian_neutralization(), test_predictors_smoke_short_and_long_night(), test_preflight_unit_mismatch_aborts()
 
 ### Community 464 - "EXP-014: 75-Run 5-Fold Cross-Validation & Autonomous NAS Loop"
 Cohesion: 0.33
@@ -1839,9 +1869,9 @@ Nodes (5): name, retrieval_date, url, version, dreamt_v2_2_0
 Cohesion: 0.40
 Nodes (5): simons_sleep_project, accession, name, retrieval_date, url
 
-### Community 472 - "test_sliding_inference_full_night_coverage"
-Cohesion: 0.20
-Nodes (5): _create_mock_night(), test_circadian_neutralization(), test_random_crop_sampling_and_padding(), test_sliding_inference_full_night_coverage(), test_sliding_inference_short_night()
+### Community 472 - "build_reconciliation_docs.py"
+Cohesion: 0.42
+Nodes (7): build_edge_claim_md(), build_reconciliation_md(), build_reviewer_responses_md(), fmt_ba(), fmt_p(), load_json(), main()
 
 ### Community 473 - "01_verified_truth/facts.yaml"
 Cohesion: 0.29
@@ -1855,13 +1885,9 @@ Nodes (7): paper, citation, doi, journal, retrieval_date, year, paper
 Cohesion: 0.29
 Nodes (7): version_evidence, version_evidence, local_archive_dir, local_file, local_quote, physionet_quote, physionet_url
 
-### Community 476 - "Technical & Experimental Report (Code- & Artifact-Verified)"
-Cohesion: 0.12
-Nodes (15): Section 1: Dataset Descriptions & Exact Train / Validation / Test Splits, Section 2: Exact Layer-by-Layer Architecture Tables & Parameter Breakdowns, Section 3: Master Performance Comparison Across All Models & Experiments, Section 4: Inference Time, Memory Footprint & Dynamic INT8 Quantization Difference, Section 5: Direct Responses to Supervisor Questions & Methodological Critiques, Table 1: BIDSleep 5-Fold Subject-Disjoint Splits ([table1_dataset_splits.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table1_dataset_splits.csv)), Table 2: Submodule Parameter & Tensor Shape Breakdown ([table2_architecture_layer_breakdown.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table2_architecture_layer_breakdown.csv)), Table 3: BIDSleep 5-Fold OOF Performance (`N = 47`, 3-Seed Participant Means, `ddof = 1`) ([table3_bidsleep_master_comparison.csv](file:///home/rj2826/ai-research/sleep/02.%20A%20Multi-Night%20Instantaneous%20Heart%20Rate%20and%20Accelerometry%20Dataset%20with%20EEG%20Sleep%20Stage%20Labels/author_report_bundle/tables/table3_bidsleep_master_comparison.csv)) (+7 more)
-
-### Community 477 - "raw_materials/experimental_log.md"
-Cohesion: 0.22
-Nodes (8): 1. Post-Execution Drift Axis Verification, 1. Post-Execution Drift Axis Verification, 2. 6-Point Capacity–Accuracy–Edge Pareto Grid (`N = 47`, 5-Fold × 3-Seed CV), 2. Single-Factor Width Sweep Table (`N = 47`, 5-Fold × 3-Seed CV), 3. Confirmatory Verdicts & Section 10 Downstream Summary (`P190`), 3. Downstream Pillar Summary (`CNN-BiGRU-Star = p1_100k`), EXP-030 Post-Execution EGM Drift Report, EXP-031 Post-Execution EGM Drift Report
+### Community 476 - "main"
+Cohesion: 0.27
+Nodes (7): audit_participant_avg_and_qc(), compute_ba_clean(), flash_overhead_breakdown(), main(), make_ba_figure(), profile_layerwise_with_slamss(), standardized_ni_analysis()
 
 ### Community 478 - "Stage D Pre-Execution Drift Report (DEC-037 Gate)"
 Cohesion: 0.25
@@ -1871,9 +1897,9 @@ Nodes (7): AXIS 2: BIDSleep vs. SleepAccel Distribution & QC Audit, AXIS 3: Chec
 Cohesion: 0.33
 Nodes (5): `01_verified_truth/`, `02_current_drafts/`, `03_experiment_summaries/`, `04_figures_and_tables/`, Paper Reference Pack (`paper_reference_pack/`)
 
-### Community 480 - "profile_official_slamss_ifs_hw.py"
-Cohesion: 0.46
-Nodes (6): build_official_slamss_ifs(), compute_loss(), count_parameters(), load_real_bidsleep_batch(), main(), profile_batch_size()
+### Community 481 - "evaluate_dataset"
+Cohesion: 0.27
+Nodes (3): evaluate_dataset(), load_fold1_data(), run_proxy_evaluation()
 
 ### Community 482 - "int8_profiles"
 Cohesion: 0.40
@@ -1891,25 +1917,21 @@ Nodes (5): name, retrieval_date, url, version, dreamt_v2_2_0
 Cohesion: 0.40
 Nodes (5): simons_sleep_project, accession, name, retrieval_date, url
 
-### Community 486 - "run_k_learning_curve"
-Cohesion: 0.32
-Nodes (4): bootstrap_ci(), evaluate_records(), pages_l_test(), run_k_learning_curve()
+### Community 486 - "exp019_adaptation_core.py"
+Cohesion: 0.06
+Nodes (23): SlidingWindowPredictor, reset_model_weights(), calculate_night_hypnogram_metrics_masked(), bootstrap_ci(), evaluate_records(), pages_l_test(), run_k_learning_curve(), bootstrap_ci() (+15 more)
 
-### Community 487 - "run_ua2_rerun"
-Cohesion: 0.32
-Nodes (4): bootstrap_ci(), evaluate_records(), execute_preflight_gate(), run_ua2_rerun()
+### Community 487 - "evaluate_p2_manifest"
+Cohesion: 0.39
+Nodes (5): aggregate_grid_point(), evaluate_p2_manifest(), get_run_tag(), main(), run_single_fold_seed()
 
 ### Community 488 - "Competing Hypotheses Database: Heterogeneous Adaptation Response"
 Cohesion: 0.25
 Nodes (7): Competing Hypotheses Database: Heterogeneous Adaptation Response, H-MECH-01: Calibration-Night Label / Prior Probability Shift, H-MECH-02: Regression to the Mean (RTM) / Baseline Ceiling Effect, H-MECH-03: Parameter Displacement / Optimization Instability, H-MECH-04: Physiological / Autonomic Drift (HR Volatility), H-MECH-05: Inter-Night Signal Magnitude / Normalization Mismatch, H-MECH-06: Unsupervised Adaptation Sensitivity under Small Calibration Batches
 
-### Community 489 - "test_recurrent_padding.py"
-Cohesion: 0.25
-Nodes (3): test_batch_collation_and_model_forward(), test_controlled_dataset_variable_length_padding(), test_recurrent_padding_invariance()
-
-### Community 490 - "EXP-031 Pre-Execution Drift & Readiness Report"
+### Community 490 - "Verification Plan"
 Cohesion: 0.29
-Nodes (6): 1. Executive Summary, 2. Spec-to-Code Parity & Drift Audit, 3. Section 5 CPU Profile & Parameter Verification (All 9 Plain Widths), 4. Integrity & Pre-Flight Execution Results, 5. Dual-GPU Launch Commands (105 Runs — For User Execution), EXP-031 Pre-Execution Drift & Readiness Report
+Nodes (7): 1. Static Analysis & Compilation Check, 2. Unit & Invariant Testing (`tests/test_exp019_invariants.py`), 3. Execution Smoke Test / Dry-Run, 4. Post-Execution Audit & Git Synchronization, Detailed Implementation Plan, Implementation Phase Sequence, Verification Plan
 
 ### Community 491 - "11. Final Decision & Next EGM Action"
 Cohesion: 0.29
@@ -1955,6 +1977,14 @@ Nodes (7): 1. Authoritative Research Direction, 2. Contribution Structure & Boun
 Cohesion: 0.33
 Nodes (5): EXP-008: Boundary Weight Sweep & GRL Disentanglement, Invariants, Overview, Side Effects, Verification
 
+### Community 504 - "Non-Functional Requirements"
+Cohesion: 0.33
+Nodes (6): 1. Reproducibility & Determinism, 2. Execution Budget & Resource Isolation, 3. Continuous Git Synchronization, Additional Resources, Future Improvements, Non-Functional Requirements
+
+### Community 505 - "Alternatives Considered"
+Cohesion: 0.33
+Nodes (6): Alternative A: Dynamic Per-Subject Neural Architecture Search (NAS), Alternative B: Generative Data Augmentation (Diffusion / GANs) for Calibration, Alternative C: Random Cross-Night Shuffled Partitioning, Alternative D: Immediate Re-expansion to 5-Class Staging for Primary H-A Claims, Alternative E: Intra-Night Splitting of Single-Night External PSG (Walch Dataset), Alternatives Considered
+
 ### Community 506 - "berry_2020_aasm"
 Cohesion: 0.50
 Nodes (4): citation, retrieval_date, url, berry_2020_aasm
@@ -1983,25 +2013,45 @@ Nodes (4): van_der_aar_2025, citation, doi, retrieval_date
 Cohesion: 0.50
 Nodes (3): Bundled Artifacts (87 files), Proof Bundle Manifest (`proof_bundle/`), Reproduction Commands
 
+### Community 516 - "Technical Plan (Architecture)"
+Cohesion: 0.33
+Nodes (6): 1. Input Tensor Contract, `forward()` Interface, & Sub-Epoch Pre-Pooling Encoders, 2. Module 1: Sub-Epoch (`~0.23 Hz`) Pre-Pooling `ACC -> HR` Residual FiLM (`8,320` params), 3. Module 2: Mask-Aware 2-Scale Pyramidal `BiGRU` (`116,448` params), 4. Module 3: Training Objective (FP32 Safe) & Unified Post-Stitch Prior Calibration (`0` params), 5. Exact Parameter Breakdown & 6-Arm Ablation Matrix (`DEC-031` Compliant), Technical Plan (Architecture)
+
+### Community 517 - "map_sleepaccel_labels"
+Cohesion: 0.33
+Nodes (3): map_sleepaccel_labels(), nearest_gap(), test_sleepaccel_4class_label_mapping()
+
+### Community 518 - "robust_scale"
+Cohesion: 0.40
+Nodes (4): 10. Formal Test-Access Log (EXP-001 through EXP-019), robust_scale(), Governance Summary & Leakage Status, Stage D Exploratory Closure & External Validation Summary (2026-11-23, Commit `945c7c1`)
+
+### Community 519 - "Edge Deployment Claim Governance & Pareto Boundary Specification"
+Cohesion: 0.40
+Nodes (4): 1. Memory Accounting Rules (Explicitly Discarding `tracemalloc`), 2. Host-CPU Latency & Energy Qualification, 3. Formal Pareto Non-Dominance Definition, Edge Deployment Claim Governance & Pareto Boundary Specification
+
+### Community 520 - "Explicit Methodological Responses"
+Cohesion: 0.40
+Nodes (4): A. Selection Bias & Role of External Zero-Shot `SleepAccel` Validation, B. Interpretation of the `pyramid_only` Finding (`66.92%` BIDSleep / `62.32%`–`63.96%` SleepAccel), Explicit Methodological Responses, Point-by-Point Advisor Critique Response Matrix (`EXP-034_professor_audit`)
+
 ## Knowledge Gaps
 - **3 isolated node(s):** `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `OMP_NUM_THREADS`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3731 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3749 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **156 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ConventionalCNNBiGRU` connect `torch` to `RandomCropSleepDataset`, `build_exp030_model`, `MaskedTemporalInstanceNorm`, `.__init__`, `.forward`, `typing`, `dataset_gate.py`, `🟡 Major Findings`, `Tensor`, `test_nas_iteration1_adversarial.py`, `evaluate_dataset`, `evaluate_dataset`, `.__init__`, `.__init__`, `.__init__`, `.__init__`, `.__init__`, `Tensor`, `build_exp031_model`, `.__init__`, `os`, `FinalSleepStagingSystem`, `run_exp018_execution.py`, `generate_fig1_architecture.py`, `SlidingWindowPredictor`, `run_part1_eval.py`, `numpy`, `Tensor`, `evaluate_outer_test`, `audit_calibration_stage_coverage`, `test_exp019_invariants.py`, `train_single_model`, `RCCLoss`, `test_sliding_inference_full_night_coverage`, `build_report_architectures.py`, `evaluate_model_on_epochs`, `generate_individual_model_diagrams.py`, `run_k_learning_curve`, `run_ua2_rerun`, `adapt_supervised_ft`, `test_recurrent_padding.py`, `Tensor`, `build_exp013_model`, `run_phase_a3_extraction`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `ConventionalCNNBiGRU` connect `torch` to `build_exp030_model`, `MaskedTemporalInstanceNorm`, `.__init__`, `.forward`, `typing`, `🟡 Major Findings`, `Tensor`, `generate_fig1_architecture.py`, `test_nas_iteration1_adversarial.py`, `evaluate_dataset`, `evaluate_dataset`, `.__init__`, `build_report_architectures.py`, `.__init__`, `.__init__`, `.__init__`, `.__init__`, `Tensor`, `.__init__`, `os`, `evaluate_model_sleepaccel`, `FinalSleepStagingSystem`, `run_exp018_execution.py`, `build_exp013_model`, `SlidingWindowPredictor`, `numpy`, `nas_iteration17_model.py`, `InterEpochSkipAttentionCNNBiGRU`, `audit_calibration_stage_coverage`, `build_exp029_model`, `test_exp019_invariants.py`, `test_exp027_exp028_preflight.py`, `train_single_model`, `RCCLoss`, `.__init__`, `evaluate_model_on_epochs`, `generate_individual_model_diagrams.py`, `exp019_adaptation_core.py`, `adapt_supervised_ft`, `Tensor`, `UnbiasedHypersphericalBoundedMarginPyramidCNNBiGRU`, `run_phase_a3_extraction`?**
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **What connects `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `OMP_NUM_THREADS` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `RandomCropSleepDataset` be split into smaller, more focused modules?**
-  _Cohesion score 0.10333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `RCCLoss` connect `RCCLoss` to `Decisions`, `typing`, `🔴 Blockers (Must Fix Before Submission)`, `test_nas_iteration1_adversarial.py`, `EXP-029: Ultradian-Pyramidal-Coupler (`v5`) Lightweight Sleep Staging Architecture`, `Decisions`, `EXP-029 Post-Execution `/egm-drift` Audit Report`, `os`, `Comprehension Audit Findings (Stage 6 Naive Peer-Reviewer & TRIPOD+AI Biostatistician Assessment)`, `Technical & Experimental Report (Code- & Artifact-Verified)`, `RCCLoss`, `torch`, `build_report_architectures.py`, `eval_exp029_downstream.py`, `Technical & Experimental Report (Code- & Artifact-Verified)`, `Target Files to Create/Modify`, `Experiments`, `DampedEMCalibrator`, `1. Blockers (Must Resolve Before Implementation)`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **Should `ExperimentStateMachine` be split into smaller, more focused modules?**
-  _Cohesion score 0.12802275960170698 - nodes in this community are weakly interconnected._
-- **Why does `OfficialSLAMSSIFSWrapper` connect `OfficialSLAMSSIFSWrapper` to `01_verification_gate/verify_manuscript_numbers.py`, `generate_individual_model_diagrams.py`, `load_all_records_by_subject`, `build_exp031_model`, `CNN`, `numpy`, `EXP-027 & EXP-028: Strictly Zero-Shot External Validation on PhysioNet SleepAccel v1.0.0`, `os`, `Safety, Calibration Thresholds, and External Clinical PSG Generalisation of Lightweight Consumer-Smartwatch Sleep Staging: A Pre-Registered, Leakage-Free Study`, `run_single_fold_seed`, `LinearChainCRF4`, `FinalModelConfig`, `build_report_architectures.py`, `Comprehension Audit Findings (Stage 6 Naive Peer-Reviewer & TRIPOD+AI Biostatistician Assessment)`, `Stage D Pre-Execution Drift Report (DEC-037 Gate)`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Should `Safety, Calibration Thresholds, and External Clinical PSG Generalisation of Lightweight Consumer-Smartwatch Sleep Staging: A Pre-Registered, Leakage-Free Study` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
+- **Why does `RCCLoss` connect `RCCLoss` to `Technical Plan (Architecture)`, `EXP-029 Post-Execution `/egm-drift` Audit Report`, `LogitStitchingSlidingWindowPredictor`, `LogitStitchingSlidingWindowPredictor`, `os`, `Technical & Experimental Report (Code- & Artifact-Verified)`, `Experiments`, `typing`, `DampedEMCalibrator`, `🔴 Blockers (Must Fix Before Submission)`, `run_single_fold_seed`, `torch`, `1. Blockers (Must Resolve Before Implementation)`, `test_nas_iteration1_adversarial.py`, `eval_exp029_downstream.py`, `Comprehension Audit Findings (Stage 6 Naive Peer-Reviewer & TRIPOD+AI Biostatistician Assessment)`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Should `load_all_records_by_subject` be split into smaller, more focused modules?**
+  _Cohesion score 0.0625 - nodes in this community are weakly interconnected._
+- **Why does `Decisions` connect `Decisions` to `DampedEMCalibrator`, `DEC-027 — EXP-019 500-Epoch Extended Training Benchmark: Baseline vs MultiScaleConventionalCNNBiGRU`, `LogitStitchingSlidingWindowPredictor`, `CNN`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Should `SleepEvaluator` be split into smaller, more focused modules?**
+  _Cohesion score 0.09462365591397849 - nodes in this community are weakly interconnected._
