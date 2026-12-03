@@ -1,0 +1,374 @@
+{
+  "bidsleep_paired_table": [
+    {
+      "n_subjects": 47,
+      "mean_a": 66.67260339990642,
+      "sd_a": 7.57077991268108,
+      "mean_b": 67.36740139152316,
+      "sd_b": 6.726371347112166,
+      "mean_diff": -0.6947979916167313,
+      "sd_diff": 3.0350263454667226,
+      "ci95_low": -1.5657336258091057,
+      "ci95_high": 0.15416922562209917,
+      "wilcoxon_p": 0.14982058792072905,
+      "cohens_dz": -0.2289265108536928,
+      "wins": 17,
+      "losses": 30,
+      "ties": 0,
+      "pair": "p1_100k_vs_SLAMSS_IFS",
+      "model_a": "p1_100k",
+      "model_b": "SLAMSS_IFS",
+      "non_inferiority_neg1_5pp": {
+        "margin_pp": -1.5,
+        "ci95_low_exceeds_margin": false,
+        "wilcoxon_one_sided_p": 0.03381949068764101,
+        "non_inferior_at_alpha_025": false
+      },
+      "non_inferiority_neg2_0pp": {
+        "margin_pp": -2.0,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 0.0013725527176049468,
+        "non_inferior_at_alpha_025": true
+      },
+      "holm_adjusted_p": 0.2996411758414581
+    },
+    {
+      "n_subjects": 47,
+      "mean_a": 66.67795115080214,
+      "sd_a": 7.107566941634499,
+      "mean_b": 67.36740139152316,
+      "sd_b": 6.726371347112166,
+      "mean_diff": -0.6894502407210167,
+      "sd_diff": 2.6984671282993093,
+      "ci95_low": -1.4414045358249228,
+      "ci95_high": 0.09015692430959134,
+      "wilcoxon_p": 0.04776878513753502,
+      "cohens_dz": -0.2554969943827102,
+      "wins": 15,
+      "losses": 32,
+      "ties": 0,
+      "pair": "W100_vs_SLAMSS_IFS",
+      "model_a": "W100",
+      "model_b": "SLAMSS_IFS",
+      "non_inferiority_neg1_5pp": {
+        "margin_pp": -1.5,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 0.033013983442373274,
+        "non_inferior_at_alpha_025": false
+      },
+      "non_inferiority_neg2_0pp": {
+        "margin_pp": -2.0,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 0.0008985760863780001,
+        "non_inferior_at_alpha_025": true
+      },
+      "holm_adjusted_p": 0.14330635541260506
+    },
+    {
+      "n_subjects": 47,
+      "mean_a": 66.67795115080214,
+      "sd_a": 7.107566941634499,
+      "mean_b": 64.79074784213319,
+      "sd_b": 7.448850491102475,
+      "mean_diff": 1.887203308668966,
+      "sd_diff": 2.3278698454749023,
+      "ci95_low": 1.2250012714353933,
+      "ci95_high": 2.5623515789200937,
+      "wilcoxon_p": 2.120756406043256e-06,
+      "cohens_dz": 0.8106996670528901,
+      "wins": 36,
+      "losses": 11,
+      "ties": 0,
+      "pair": "W100_vs_ModelA",
+      "model_a": "W100",
+      "model_b": "ModelA",
+      "non_inferiority_neg1_5pp": {
+        "margin_pp": -1.5,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 4.547473508864641e-12,
+        "non_inferior_at_alpha_025": true
+      },
+      "non_inferiority_neg2_0pp": {
+        "margin_pp": -2.0,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 2.3447910280083306e-13,
+        "non_inferior_at_alpha_025": true
+      },
+      "holm_adjusted_p": 8.483025624173024e-06
+    },
+    {
+      "n_subjects": 47,
+      "mean_a": 66.73936981988798,
+      "sd_a": 6.811816104886874,
+      "mean_b": 66.59521604169021,
+      "sd_b": 6.848872449580769,
+      "mean_diff": 0.1441537781977786,
+      "sd_diff": 1.6793762860871897,
+      "ci95_low": -0.33923691385097304,
+      "ci95_high": 0.6062493202272652,
+      "wilcoxon_p": 0.40365414628793417,
+      "cohens_dz": 0.08583768830846433,
+      "wins": 26,
+      "losses": 21,
+      "ties": 0,
+      "pair": "full_v5_vs_P190",
+      "model_a": "full_v5",
+      "model_b": "P190",
+      "non_inferiority_neg1_5pp": {
+        "margin_pp": -1.5,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 7.650626798749727e-09,
+        "non_inferior_at_alpha_025": true
+      },
+      "non_inferiority_neg2_0pp": {
+        "margin_pp": -2.0,
+        "ci95_low_exceeds_margin": true,
+        "wilcoxon_one_sided_p": 3.6278891002439195e-10,
+        "non_inferior_at_alpha_025": true
+      },
+      "holm_adjusted_p": 0.40365414628793417
+    }
+  ],
+  "subject_level_distributions_N47": {
+    "p1_100k": {
+      "n_subjects": 47,
+      "mean_pct": 66.67260339990645,
+      "sd_pct": 7.570779912681081,
+      "min_pct": 40.69388065720177,
+      "p10_pct": 59.3954488991082,
+      "p25_pct": 63.54252877485429,
+      "median_pct": 67.20444431292933,
+      "p75_pct": 72.30420533192876,
+      "p90_pct": 75.06364336988398,
+      "max_pct": 77.80559909502647,
+      "worst_3_subjects": [
+        {
+          "subject_id": "Bidslab47",
+          "macro_f1_pct": 40.69388065720177
+        },
+        {
+          "subject_id": "Bidslab15",
+          "macro_f1_pct": 43.85333240024893
+        },
+        {
+          "subject_id": "Bidslab34",
+          "macro_f1_pct": 53.8811732935138
+        }
+      ],
+      "best_3_subjects": [
+        {
+          "subject_id": "Bidslab16",
+          "macro_f1_pct": 77.80559909502647
+        },
+        {
+          "subject_id": "Bidslab56",
+          "macro_f1_pct": 77.62994347057376
+        },
+        {
+          "subject_id": "Bidslab66",
+          "macro_f1_pct": 76.00106139630766
+        }
+      ]
+    },
+    "W100": {
+      "n_subjects": 47,
+      "mean_pct": 66.67795115080214,
+      "sd_pct": 7.107566941634499,
+      "min_pct": 42.73658594024989,
+      "p10_pct": 60.679862483652784,
+      "p25_pct": 64.2719126191307,
+      "median_pct": 67.01338005530154,
+      "p75_pct": 70.60088073605219,
+      "p90_pct": 74.08451058373018,
+      "max_pct": 78.1890468373584,
+      "worst_3_subjects": [
+        {
+          "subject_id": "Bidslab47",
+          "macro_f1_pct": 42.73658594024989
+        },
+        {
+          "subject_id": "Bidslab15",
+          "macro_f1_pct": 43.42334343524467
+        },
+        {
+          "subject_id": "Bidslab34",
+          "macro_f1_pct": 56.476799178185864
+        }
+      ],
+      "best_3_subjects": [
+        {
+          "subject_id": "Bidslab66",
+          "macro_f1_pct": 78.1890468373584
+        },
+        {
+          "subject_id": "Bidslab56",
+          "macro_f1_pct": 77.96378615386666
+        },
+        {
+          "subject_id": "Bidslab16",
+          "macro_f1_pct": 77.00973369138194
+        }
+      ]
+    },
+    "ModelA": {
+      "n_subjects": 47,
+      "mean_pct": 64.79074784213319,
+      "sd_pct": 7.4488504911024735,
+      "min_pct": 42.57469939459585,
+      "p10_pct": 55.21774600133773,
+      "p25_pct": 62.457421933029124,
+      "median_pct": 66.02176160457341,
+      "p75_pct": 70.29591027555632,
+      "p90_pct": 73.11556021694086,
+      "max_pct": 75.79032669325301,
+      "worst_3_subjects": [
+        {
+          "subject_id": "Bidslab15",
+          "macro_f1_pct": 42.57469939459585
+        },
+        {
+          "subject_id": "Bidslab47",
+          "macro_f1_pct": 44.357777000327374
+        },
+        {
+          "subject_id": "Bidslab65",
+          "macro_f1_pct": 50.31924668272977
+        }
+      ],
+      "best_3_subjects": [
+        {
+          "subject_id": "Bidslab16",
+          "macro_f1_pct": 75.79032669325301
+        },
+        {
+          "subject_id": "Bidslab56",
+          "macro_f1_pct": 75.17835140365356
+        },
+        {
+          "subject_id": "Bidslab66",
+          "macro_f1_pct": 74.85368873128948
+        }
+      ]
+    },
+    "full_v5": {
+      "n_subjects": 47,
+      "mean_pct": 66.739369819888,
+      "sd_pct": 6.811816104886875,
+      "min_pct": 44.6208621547946,
+      "p10_pct": 59.3710742495405,
+      "p25_pct": 63.89674960274479,
+      "median_pct": 67.17946325034772,
+      "p75_pct": 70.84988265882474,
+      "p90_pct": 74.20373650761208,
+      "max_pct": 77.27288506886282,
+      "worst_3_subjects": [
+        {
+          "subject_id": "Bidslab15",
+          "macro_f1_pct": 44.6208621547946
+        },
+        {
+          "subject_id": "Bidslab47",
+          "macro_f1_pct": 46.6089132799991
+        },
+        {
+          "subject_id": "Bidslab34",
+          "macro_f1_pct": 54.99518812872659
+        }
+      ],
+      "best_3_subjects": [
+        {
+          "subject_id": "Bidslab66",
+          "macro_f1_pct": 77.27288506886282
+        },
+        {
+          "subject_id": "Bidslab56",
+          "macro_f1_pct": 76.95490546490686
+        },
+        {
+          "subject_id": "Bidslab06",
+          "macro_f1_pct": 74.61687072563062
+        }
+      ]
+    },
+    "P190": {
+      "n_subjects": 47,
+      "mean_pct": 66.59521604169021,
+      "sd_pct": 6.848872449580769,
+      "min_pct": 44.512721022659996,
+      "p10_pct": 59.58432924189133,
+      "p25_pct": 63.58684361111208,
+      "median_pct": 67.1396504278483,
+      "p75_pct": 70.84262669563086,
+      "p90_pct": 74.37786030194097,
+      "max_pct": 77.75318217870257,
+      "worst_3_subjects": [
+        {
+          "subject_id": "Bidslab15",
+          "macro_f1_pct": 44.512721022659996
+        },
+        {
+          "subject_id": "Bidslab47",
+          "macro_f1_pct": 45.208917901544204
+        },
+        {
+          "subject_id": "Bidslab34",
+          "macro_f1_pct": 55.83396572190672
+        }
+      ],
+      "best_3_subjects": [
+        {
+          "subject_id": "Bidslab66",
+          "macro_f1_pct": 77.75318217870257
+        },
+        {
+          "subject_id": "Bidslab56",
+          "macro_f1_pct": 77.19117403031007
+        },
+        {
+          "subject_id": "Bidslab16",
+          "macro_f1_pct": 76.44240161653127
+        }
+      ]
+    },
+    "SLAMSS_IFS": {
+      "n_subjects": 47,
+      "mean_pct": 67.36740139152316,
+      "sd_pct": 6.726371347112166,
+      "min_pct": 43.97539727925097,
+      "p10_pct": 61.171384162716336,
+      "p25_pct": 64.20331735924577,
+      "median_pct": 68.36798236819553,
+      "p75_pct": 72.45715748551582,
+      "p90_pct": 74.14092093509174,
+      "max_pct": 76.23228354551223,
+      "worst_3_subjects": [
+        {
+          "subject_id": "Bidslab15",
+          "macro_f1_pct": 43.97539727925097
+        },
+        {
+          "subject_id": "Bidslab47",
+          "macro_f1_pct": 48.94940903671665
+        },
+        {
+          "subject_id": "Bidslab44",
+          "macro_f1_pct": 54.65979112994215
+        }
+      ],
+      "best_3_subjects": [
+        {
+          "subject_id": "Bidslab56",
+          "macro_f1_pct": 76.23228354551223
+        },
+        {
+          "subject_id": "Bidslab42",
+          "macro_f1_pct": 74.69895600422018
+        },
+        {
+          "subject_id": "Bidslab60",
+          "macro_f1_pct": 74.51569400911117
+        }
+      ]
+    }
+  }
+}

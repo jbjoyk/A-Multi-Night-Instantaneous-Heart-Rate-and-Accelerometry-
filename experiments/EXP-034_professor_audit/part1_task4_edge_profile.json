@@ -1,0 +1,422 @@
+{
+  "environment_verification": {
+    "python_version": "3.14.7",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_device_count": 2,
+    "gpu_names": [
+      "NVIDIA GeForce RTX 3060",
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "os_platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu_processor": "x86_64"
+  },
+  "edge_ram_and_flash_profiles": {
+    "p1_100k": {
+      "fp32": {
+        "model": "p1_100k",
+        "precision": "fp32",
+        "n_params": 98940,
+        "fp32_weight_kib": 386.484375,
+        "theoretical_all_int8_kib": 96.62109375,
+        "empirical_inmem_weight_kib": 386.484375,
+        "serialized_state_dict_kib": 406.2900390625,
+        "tracemalloc_peak_kib": 6.2509765625,
+        "ru_maxrss_before_mib": 617.06640625,
+        "ru_maxrss_after_mib": 648.73046875,
+        "ru_maxrss_delta_mib": 31.6640625,
+        "analytic_max_single_tensor_kib": 3375.0,
+        "analytic_peak_concurrent_act_kib": 6750.0,
+        "analytic_sum_all_activations_mib": 68.31723022460938
+      },
+      "int8": {
+        "model": "p1_100k",
+        "precision": "int8",
+        "n_params": 98940,
+        "fp32_weight_kib": 386.484375,
+        "theoretical_all_int8_kib": 96.62109375,
+        "empirical_inmem_weight_kib": 117.0,
+        "serialized_state_dict_kib": 210.0107421875,
+        "tracemalloc_peak_kib": 150.6884765625,
+        "ru_maxrss_before_mib": 622.52734375,
+        "ru_maxrss_after_mib": 652.55078125,
+        "ru_maxrss_delta_mib": 30.0234375,
+        "analytic_max_single_tensor_kib": 3375.0,
+        "analytic_peak_concurrent_act_kib": 6750.0,
+        "analytic_sum_all_activations_mib": 67.218017578125
+      }
+    },
+    "W100": {
+      "fp32": {
+        "model": "W100",
+        "precision": "fp32",
+        "n_params": 163940,
+        "fp32_weight_kib": 640.390625,
+        "theoretical_all_int8_kib": 160.09765625,
+        "empirical_inmem_weight_kib": 640.390625,
+        "serialized_state_dict_kib": 660.6025390625,
+        "tracemalloc_peak_kib": 6.2509765625,
+        "ru_maxrss_before_mib": 617.75,
+        "ru_maxrss_after_mib": 655.02734375,
+        "ru_maxrss_delta_mib": 37.27734375,
+        "analytic_max_single_tensor_kib": 4500.0,
+        "analytic_peak_concurrent_act_kib": 9000.0,
+        "analytic_sum_all_activations_mib": 90.98583984375
+      },
+      "int8": {
+        "model": "W100",
+        "precision": "int8",
+        "n_params": 163940,
+        "fp32_weight_kib": 640.390625,
+        "theoretical_all_int8_kib": 160.09765625,
+        "empirical_inmem_weight_kib": 204.90625,
+        "serialized_state_dict_kib": 339.1982421875,
+        "tracemalloc_peak_kib": 150.74609375,
+        "ru_maxrss_before_mib": 623.48828125,
+        "ru_maxrss_after_mib": 659.40625,
+        "ru_maxrss_delta_mib": 35.91796875,
+        "analytic_max_single_tensor_kib": 4500.0,
+        "analytic_peak_concurrent_act_kib": 9000.0,
+        "analytic_sum_all_activations_mib": 89.5751953125
+      }
+    },
+    "full_v5": {
+      "fp32": {
+        "model": "full_v5",
+        "precision": "fp32",
+        "n_params": 190788,
+        "fp32_weight_kib": 745.265625,
+        "theoretical_all_int8_kib": 186.31640625,
+        "empirical_inmem_weight_kib": 745.265625,
+        "serialized_state_dict_kib": 766.9658203125,
+        "tracemalloc_peak_kib": 8.654296875,
+        "ru_maxrss_before_mib": 617.64453125,
+        "ru_maxrss_after_mib": 656.9375,
+        "ru_maxrss_delta_mib": 39.29296875,
+        "analytic_max_single_tensor_kib": 4500.0,
+        "analytic_peak_concurrent_act_kib": 9000.0,
+        "analytic_sum_all_activations_mib": 95.74658203125
+      },
+      "int8": {
+        "model": "full_v5",
+        "precision": "int8",
+        "n_params": 190788,
+        "fp32_weight_kib": 745.265625,
+        "theoretical_all_int8_kib": 186.31640625,
+        "empirical_inmem_weight_kib": 255.78125,
+        "serialized_state_dict_kib": 392.3056640625,
+        "tracemalloc_peak_kib": 151.49609375,
+        "ru_maxrss_before_mib": 623.53125,
+        "ru_maxrss_after_mib": 657.23046875,
+        "ru_maxrss_delta_mib": 33.69921875,
+        "analytic_max_single_tensor_kib": 4500.0,
+        "analytic_peak_concurrent_act_kib": 9000.0,
+        "analytic_sum_all_activations_mib": 93.78662109375
+      }
+    },
+    "P190": {
+      "fp32": {
+        "model": "P190",
+        "precision": "fp32",
+        "n_params": 190940,
+        "fp32_weight_kib": 745.859375,
+        "theoretical_all_int8_kib": 186.46484375,
+        "empirical_inmem_weight_kib": 745.859375,
+        "serialized_state_dict_kib": 765.2900390625,
+        "tracemalloc_peak_kib": 6.2509765625,
+        "ru_maxrss_before_mib": 617.9921875,
+        "ru_maxrss_after_mib": 658.43359375,
+        "ru_maxrss_delta_mib": 40.44140625,
+        "analytic_max_single_tensor_kib": 5062.5,
+        "analytic_peak_concurrent_act_kib": 10125.0,
+        "analytic_sum_all_activations_mib": 102.11868286132812
+      },
+      "int8": {
+        "model": "P190",
+        "precision": "int8",
+        "n_params": 190940,
+        "fp32_weight_kib": 745.859375,
+        "theoretical_all_int8_kib": 186.46484375,
+        "empirical_inmem_weight_kib": 257.875,
+        "serialized_state_dict_kib": 404.0107421875,
+        "tracemalloc_peak_kib": 150.794921875,
+        "ru_maxrss_before_mib": 623.16015625,
+        "ru_maxrss_after_mib": 657.92578125,
+        "ru_maxrss_delta_mib": 34.765625,
+        "analytic_max_single_tensor_kib": 5062.5,
+        "analytic_peak_concurrent_act_kib": 10125.0,
+        "analytic_sum_all_activations_mib": 100.616455078125
+      }
+    },
+    "Official_SLAMSS_IFS": {
+      "fp32": {
+        "model": "Official_SLAMSS_IFS",
+        "precision": "fp32",
+        "n_params": 5465768,
+        "fp32_weight_kib": 21350.65625,
+        "theoretical_all_int8_kib": 5337.6640625,
+        "empirical_inmem_weight_kib": 21350.65625,
+        "serialized_state_dict_kib": 21375.115234375,
+        "tracemalloc_peak_kib": 206.25390625,
+        "ru_maxrss_before_mib": 658.84375,
+        "ru_maxrss_after_mib": 831.0703125,
+        "ru_maxrss_delta_mib": 172.2265625,
+        "analytic_max_single_tensor_kib": 18001.5,
+        "analytic_peak_concurrent_act_kib": 36001.5,
+        "analytic_sum_all_activations_mib": 619.3564453125
+      },
+      "int8": {
+        "model": "Official_SLAMSS_IFS",
+        "precision": "int8",
+        "n_params": 5465768,
+        "fp32_weight_kib": 21350.65625,
+        "theoretical_all_int8_kib": 5337.6640625,
+        "empirical_inmem_weight_kib": 19536.67578125,
+        "serialized_state_dict_kib": 20005.654296875,
+        "tracemalloc_peak_kib": 9.46484375,
+        "ru_maxrss_before_mib": 675.125,
+        "ru_maxrss_after_mib": 806.64453125,
+        "ru_maxrss_delta_mib": 131.51953125,
+        "analytic_max_single_tensor_kib": 18000.0,
+        "analytic_peak_concurrent_act_kib": 36000.0,
+        "analytic_sum_all_activations_mib": 63.134765625
+      }
+    }
+  },
+  "layerwise_cpu_latency_breakdown": {
+    "threads_1": {
+      "p1_100k": {
+        "fp32": {
+          "cnn_median_ms": 24.443724999969163,
+          "gru_median_ms": 32.85288249992391,
+          "head_median_ms": 0.2397389999941879,
+          "total_median_ms": 57.521434000022964,
+          "gru_share_pct": 57.1141576545376
+        },
+        "int8": {
+          "cnn_median_ms": 24.584368500086384,
+          "gru_median_ms": 29.886659999988296,
+          "head_median_ms": 0.2624795000656377,
+          "total_median_ms": 54.73470450010609,
+          "gru_share_pct": 54.60276121510872
+        }
+      },
+      "W100": {
+        "fp32": {
+          "cnn_median_ms": 44.65375749998657,
+          "gru_median_ms": 34.15479650004727,
+          "head_median_ms": 0.2984005000143952,
+          "total_median_ms": 79.14732699987326,
+          "gru_share_pct": 43.153442819492774
+        },
+        "int8": {
+          "cnn_median_ms": 46.218512999871564,
+          "gru_median_ms": 30.161913999904755,
+          "head_median_ms": 0.2985900000567199,
+          "total_median_ms": 76.95980899995902,
+          "gru_share_pct": 39.1917734618089
+        }
+      },
+      "full_v5": {
+        "fp32": {
+          "cnn_median_ms": 28.861502500035385,
+          "gru_median_ms": 22.601458500048466,
+          "head_median_ms": 0.29837000010957127,
+          "total_median_ms": 51.79061149988229,
+          "gru_share_pct": 43.64006881845725
+        },
+        "int8": {
+          "cnn_median_ms": 28.154967499972372,
+          "gru_median_ms": 19.66166199986219,
+          "head_median_ms": 0.27443449994279945,
+          "total_median_ms": 48.09432399997604,
+          "gru_share_pct": 40.8814603566774
+        }
+      },
+      "P190": {
+        "fp32": {
+          "cnn_median_ms": 31.844973999909598,
+          "gru_median_ms": 34.82342849997622,
+          "head_median_ms": 0.31752049994793197,
+          "total_median_ms": 67.01529299994036,
+          "gru_share_pct": 51.96340557670502
+        },
+        "int8": {
+          "cnn_median_ms": 31.846038999901793,
+          "gru_median_ms": 30.646725000110564,
+          "head_median_ms": 0.3050149999808127,
+          "total_median_ms": 62.79267699983393,
+          "gru_share_pct": 48.80620872429379
+        }
+      }
+    },
+    "threads_4": {
+      "p1_100k": {
+        "fp32": {
+          "cnn_median_ms": 4.818268000008175,
+          "gru_median_ms": 33.43846699999631,
+          "head_median_ms": 0.1568730000371943,
+          "total_median_ms": 38.37501150007938,
+          "gru_share_pct": 87.13604424568612
+        },
+        "int8": {
+          "cnn_median_ms": 4.665019999947617,
+          "gru_median_ms": 34.0223140000262,
+          "head_median_ms": 0.14667250002275978,
+          "total_median_ms": 38.831410999932814,
+          "gru_share_pct": 87.61544616569577
+        }
+      },
+      "W100": {
+        "fp32": {
+          "cnn_median_ms": 10.971956000048522,
+          "gru_median_ms": 34.58877549985573,
+          "head_median_ms": 0.22015300010025385,
+          "total_median_ms": 45.75015950001671,
+          "gru_share_pct": 75.60361729414976
+        },
+        "int8": {
+          "cnn_median_ms": 10.821666999959234,
+          "gru_median_ms": 34.68671349992292,
+          "head_median_ms": 0.17898299995522393,
+          "total_median_ms": 45.710249500075406,
+          "gru_share_pct": 75.88388573522377
+        }
+      },
+      "full_v5": {
+        "fp32": {
+          "cnn_median_ms": 12.43669299992689,
+          "gru_median_ms": 22.430415500025447,
+          "head_median_ms": 0.19370299992260698,
+          "total_median_ms": 35.05057049994775,
+          "gru_share_pct": 63.994437694127924
+        },
+        "int8": {
+          "cnn_median_ms": 12.053664999939429,
+          "gru_median_ms": 22.20829100008359,
+          "head_median_ms": 0.15383750007913477,
+          "total_median_ms": 34.45791850003843,
+          "gru_share_pct": 64.45047166751765
+        }
+      },
+      "P190": {
+        "fp32": {
+          "cnn_median_ms": 11.903537499961203,
+          "gru_median_ms": 35.129001000086646,
+          "head_median_ms": 0.23345849990619172,
+          "total_median_ms": 47.19772700013891,
+          "gru_share_pct": 74.4294338580823
+        },
+        "int8": {
+          "cnn_median_ms": 11.793723500090891,
+          "gru_median_ms": 34.68054500001472,
+          "head_median_ms": 0.18475199999556935,
+          "total_median_ms": 46.63805200004845,
+          "gru_share_pct": 74.36104964242223
+        }
+      }
+    }
+  },
+  "energy_and_rapl": {
+    "rapl_path": "/sys/class/powercap/intel-rapl:0/energy_uj",
+    "rapl_exists": true,
+    "rapl_readable": false,
+    "rapl_error": "PermissionError: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'",
+    "analytical_tdp_bounds": {
+      "p1_100k": {
+        "latency_1t_int8_ms": 47.07472199879703,
+        "latency_4t_int8_ms": 41.01953099961975,
+        "tdp_65w_upper_bound_1t_mj_per_night": 3059.856929921807,
+        "tdp_65w_upper_bound_4t_mj_per_night": 2666.2695149752835,
+        "note": "Analytical upper bound (65W package TDP * latency); direct RAPL MSR energy_uj unreadable without root (CVE-2020-8694)."
+      },
+      "W100": {
+        "latency_1t_int8_ms": 53.62941400107957,
+        "latency_4t_int8_ms": 43.38451849980629,
+        "tdp_65w_upper_bound_1t_mj_per_night": 3485.911910070172,
+        "tdp_65w_upper_bound_4t_mj_per_night": 2819.993702487409,
+        "note": "Analytical upper bound (65W package TDP * latency); direct RAPL MSR energy_uj unreadable without root (CVE-2020-8694)."
+      },
+      "full_v5": {
+        "latency_1t_int8_ms": 43.73461100021814,
+        "latency_4t_int8_ms": 31.525409001005755,
+        "tdp_65w_upper_bound_1t_mj_per_night": 2842.749715014179,
+        "tdp_65w_upper_bound_4t_mj_per_night": 2049.151585065374,
+        "note": "Analytical upper bound (65W package TDP * latency); direct RAPL MSR energy_uj unreadable without root (CVE-2020-8694)."
+      },
+      "P190": {
+        "latency_1t_int8_ms": 59.41445350072172,
+        "latency_4t_int8_ms": 46.4633085002788,
+        "tdp_65w_upper_bound_1t_mj_per_night": 3861.939477546912,
+        "tdp_65w_upper_bound_4t_mj_per_night": 3020.115052518122,
+        "note": "Analytical upper bound (65W package TDP * latency); direct RAPL MSR energy_uj unreadable without root (CVE-2020-8694)."
+      },
+      "Official_SLAMSS_IFS": {
+        "latency_1t_int8_ms": 3292.751240999678,
+        "latency_4t_int8_ms": 3186.5214899999046,
+        "tdp_65w_upper_bound_1t_mj_per_night": 214028.83066497906,
+        "tdp_65w_upper_bound_4t_mj_per_night": 207123.8968499938,
+        "note": "Analytical upper bound (65W package TDP * latency); direct RAPL MSR energy_uj unreadable without root (CVE-2020-8694)."
+      }
+    }
+  },
+  "bidsleep_stage_distributions": {
+    "n_raw_nights": 253,
+    "n_usable_nights": 246,
+    "raw_all_253_nights": {
+      "total_epochs": 218277,
+      "counts": {
+        "Wake": 23850,
+        "Light": 96295,
+        "Deep": 39908,
+        "REM": 55861
+      },
+      "unknown_or_other": 2363,
+      "total_known_epochs": 215914,
+      "pct_of_known": {
+        "Wake": 11.046064636846152,
+        "Light": 44.59877543836898,
+        "Deep": 18.483285011624996,
+        "REM": 25.87187491315987
+      },
+      "n1_count": 15414,
+      "n2_count": 80881
+    },
+    "raw_usable_246_nights": {
+      "total_epochs": 211841,
+      "counts": {
+        "Wake": 23168,
+        "Light": 93439,
+        "Deep": 38840,
+        "REM": 54035
+      },
+      "unknown_or_other": 2359,
+      "total_known_epochs": 209482,
+      "pct_of_known": {
+        "Wake": 11.05966145062583,
+        "Light": 44.60478704614239,
+        "Deep": 18.540972494056767,
+        "REM": 25.79457900917501
+      },
+      "n1_count": 14942,
+      "n2_count": 78497
+    },
+    "sensor_valid_cache_246_nights": {
+      "total_epochs": 211841,
+      "valid_epochs": 203338,
+      "invalid_or_masked_epochs": 8503,
+      "counts": {
+        "Wake": 22021,
+        "Light": 89885,
+        "Deep": 38444,
+        "REM": 52988
+      },
+      "pct_of_valid": {
+        "Wake": 10.829751448327416,
+        "Light": 44.2047231702879,
+        "Deep": 18.906451327346584,
+        "REM": 26.059074054038106
+      }
+    }
+  }
+}

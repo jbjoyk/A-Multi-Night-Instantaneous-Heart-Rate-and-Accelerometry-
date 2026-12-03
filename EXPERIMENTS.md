@@ -1054,3 +1054,20 @@ As required by `RESEARCH_DIRECTION_v4_FULL.md` (DEC-029) Section 6 and Section 1
 - **Preprocessing Leakage:** ZERO. Normalization (`robust_scale`) was strictly per-night local scaling.
 - **Model-Selection Leakage & Repeated Test Access:** Test partition was accessed for multi-architecture selection in EXP-001, for post-hoc ablation and personalization tests on Oct 28 (TA-03B), and for final evaluation in EXP-004.
 - **Cohort Rotation:** Cohort Alpha (7 subjects) and Cohort Beta (11 subjects) are disjoint. Switching to Cohort Beta in EXP-005 rotated Cohort Alpha into training, and Cohort Beta had been training data in EXP-001/004. Consequently, under v4 Section 6, both fixed test splits are formally **spent**. Authoritative evidence rests on 5-fold nested cross-validation (EXP-014, EXP-018, EXP-019) and external validation.
+
+
+## EXP-034_professor_audit — Comprehensive Advisor Review Audit & Supplementary Suite
+
+- Date: 2026-12-03
+- Research question: Close all major and minor gaps from advisor manuscript review across zero-shot SleepAccel transfer (`W100`), Dynamic INT8 accuracy on both datasets, complete per-stage metrics / 4×4 confusion matrices / Bland–Altman sleep summaries across all 6 models, full BIDSleep paired statistics + non-inferiority + subject quantiles, true edge RAM/Flash/layer-wise latency/RAPL/stage-distribution profiling, lower-bound capacity breakpoint (`~10k`, `~25k`, `~50k`), component/modality/context ablations on `W100`, and a classical feature-based GBDT baseline.
+- Dataset and split: BIDSleep (`N=47`, 246 usable nights, `203,338` sensor-valid epochs) on locked 5-fold CV (`review_package/fold_manifests.csv`, SHA-256 `36d84020`) + PhysioNet SleepAccel v1.0.0 (`n=25` QC-clean, `N=31` all) strictly zero-shot (`em_off`).
+- Hardware / Environment: Python `3.14.7`, PyTorch `2.14.1+cu130`, dual `NVIDIA GeForce RTX 3060` (`12 GiB` each), `AMD Ryzen 7 7700 8-Core Processor`.
+- Artifacts: `experiments/EXP-034_professor_audit/exp034_full_audit_summary.json`, `experiments/EXP-034_professor_audit/EXP034_PROFESSOR_AUDIT_REPORT.md`.
+- Key verified results:
+  - `W100` SleepAccel zero-shot: `61.23% ± 8.10%` single / `62.93% ± 8.53%` ensemble (`n=25`); `61.58% ± 10.48%` / `63.43% ± 10.60%` (`N=31`); parity vs. `SLAMSS-IFS` (`+0.14 pp`, `p=0.9578`).
+  - Dynamic INT8 accuracy deltas (`INT8 − FP32`): BIDSleep within `[-0.0118, +0.0232] pp` across `p1_100k`, `W100`, `full_v5`, `P190`; SleepAccel within `[-0.0699, +0.0514] pp`.
+  - Non-inferiority vs. `SLAMSS-IFS` (`N=47`): `p1_100k` (`-0.69 pp`, `[-1.57, +0.15]`, Holm `p=0.2996`) and `W100` (`-0.69 pp`, `[-1.44, +0.09]`, Holm `p=0.1433`) both PASS at `Δ = -2.0 pp` (`p=0.0014` / `0.0009`) and fail at `Δ = -1.5 pp` (`p=0.0338` / `0.0330`).
+  - Capacity breakpoint (`ScaledConventionalCNNBiGRU`): `W_10k` (`10,124` params) `62.75%` (`-3.92 pp` vs. `p1_100k`), `W_25k` (`25,060`) `64.89%` (`-1.78 pp`), `W050` (`43,108`) `65.61%` (`-1.06 pp`), `W_50k` (`50,388`) `65.84%` (`-0.83 pp`), `p1_100k` (`98,940`) `66.67%`, `W100` (`163,940`) `66.68%`.
+  - `W100` ablations (`BIDSleep` / `SleepAccel n=25 single/ens`): `film_only` `66.67%` (`-0.01 pp`) / `61.39%/62.97%`; `pyramid_only` `66.92%` (`+0.24 pp`) / `62.32%/63.96%`; `IHR only` `65.25%` (`-1.43 pp`) / `59.46%/60.29%`; `ACC only` `58.54%` (`-8.14 pp`, zero cardiac leakage) / `49.24%/50.07%`; `no metadata` `66.64%` (`-0.04 pp`) / `61.20%/62.92%`; `L=60` `58.22%` (`-8.46 pp`) / `55.37%/57.07%`; `L=600` `63.49%` (`-3.19 pp`) / `58.82%/60.24%`.
+  - Classical 57-feature `HistGradientBoostingClassifier`: BIDSleep `50.08% ± 5.35%` (`-16.60 pp` vs. `W100`, `0/47` wins, `p=1.42e-14`), SleepAccel `45.67% / 46.20%` (`n=25`).
+- Verified: YES (`scripts/verify_manuscript_numbers.py`: `PASS=83, FAIL=0, EXPECTED_FAIL=0, WARN=0`).
