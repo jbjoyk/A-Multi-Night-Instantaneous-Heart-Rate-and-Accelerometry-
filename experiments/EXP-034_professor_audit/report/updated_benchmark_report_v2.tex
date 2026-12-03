@@ -1,0 +1,314 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{subtext}{HTML}{4D4D4D}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\title{\textbf{Compact Wearable-Scale Sleep-Stage Classification: Dataset, Model Architectures, Reconciled Performance, Clinical Agreement, and Host-CPU Compute Profiling}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-1.2cm}
+
+\noindent\textbf{Audit Provenance:} Reconciled under \texttt{EXP-034\_professor\_audit} (commits \texttt{4afdf2b}, \texttt{de39bb8}; verification gate \texttt{83/83 PASS}).\\
+\textbf{Environment (Verified):} Python \texttt{3.14.7}, \texttt{torch.\_\_version\_\_ == "2.14.1+cu130"} (CUDA \texttt{True}, 2$\times$ RTX 3060), AMD Ryzen 7 7700 8-Core CPU (Linux \texttt{7.0.0-44-generic}).
+
+\vspace{0.25cm}
+\noindent\fbox{\parbox{0.98\textwidth}{\small
+\textbf{Executive Decisions Following Advisor Review:}
+(1) \textbf{External Recipe Claim Formally Dropped:} Because \texttt{W100} zero-shot on SleepAccel ($61.23\%$ single / $62.93\%$ ensemble on $n=25$) does not outperform frozen \texttt{Model A} ($60.51\% / 62.94\%$, ensemble $p=0.8949$), we formally drop the external recipe-superiority claim and frame the manuscript around \textbf{parameter compression, full-night temporal context, and cross-modality PSG transfer}, retaining the $+1.89$~pp BIDSleep recipe gain strictly as an in-cohort stabilization finding.
+(2) \textbf{Non-Inferiority \& INT8 Validated:} Under a standardized post-hoc/exploratory one-sided $\alpha=0.025$ bootstrap-CI rule, \texttt{W100} passes non-inferiority vs.\ \texttt{SLAMSS-IFS} at both $-1.50$~pp and $-2.00$~pp, while \texttt{p1\_100k} ($98,940$ params) passes at $-2.00$~pp and fails at $-1.50$~pp; Dynamic INT8 preserves Macro-F1 within $0.02$~pp (BIDSleep) and $0.07$~pp (SleepAccel).
+(3) \textbf{Hardware Scope Qualified:} Bare-metal 512~KB SRAM MCU deployment is explicitly disclaimed; validated target hardware is a smartwatch application processor (SoC) or paired smartphone.
+}}
+
+\section{Dataset Description, Provenance, and Audit Errata}
+
+\noindent\textbf{Audit Errata \& Provenance Fixes:} (a) Native Apple Watch IHR ($\approx 0.20$~Hz) linear-interpolated to 1~Hz provides \textbf{$\approx 6$ native samples per 30-s epoch} (not 30 independent samples). (b) The earlier $610,014$ pooled epoch count equals $203,338 \text{ valid epochs} \times 3 \text{ seeds}$. (c) \textit{BIDSleep stage-distribution erratum:} The earlier draft's $12.8\%$ Wake / $24.1\%$ REM participant-averaged row was a confirmed $+2.0 / -2.0$~pp transcription error; verified raw participant-averaged \texttt{labels.mat} ($253$ nights, $N=47$) is $10.97\%$ Wake, $44.51\%$ Light, $18.55\%$ Deep, $25.97\%$ REM, matching the sensor-valid cache ($10.83\% / 44.20\% / 18.91\% / 26.06\%$). (d) \textit{SleepAccel stage-distribution fix:} Verified QC-clean ($n=25$, $22,633$ masked epochs) is \textbf{8.24\% Wake, 57.74\% Light, 11.08\% Deep, 22.94\% REM}. (e) The SleepAccel $n=25$ QC rule ($\ge 600$ epochs, $\ge 60\%$ usable sensor coverage) was locked at git commit \texttt{c4947de9} (95~min prior to inference \texttt{bfdfae43}).
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{L{3.1cm} Y Y}
+\toprule
+\textbf{Attribute} & \textbf{Primary: BIDSleep v1.0.1 (Internal 5-Fold CV)} & \textbf{External: PhysioNet SleepAccel v1.0.0 (Zero-Shot)} \\
+\midrule
+\textbf{Source / Citation} & Song et al., \textit{IEEE TBME} 2025/2026 (\texttt{10.1109/TBME.2025.3612158}; PhysioNet \texttt{10.13026/rees-1092}) & Walch et al., \textit{SLEEP} 2019 (\texttt{10.13026/hmhs-py35}) \\
+\textbf{Population \& Cohort} & \textbf{47} healthy adults (\texttt{Bidslab00}--\texttt{Bidslab68}) & \textbf{31} healthy adults ($n = 25$ pre-locked QC-clean primary; $N = 31$ all-subject sensitivity) \\
+\textbf{Recording Structure} & \textbf{Multi-night} home recordings: 3--7 nights/subject (253 recorded; \textbf{246 usable nights} after $\ge 60\%$ QC; \textbf{203,338} valid 30-s epochs; $610,014$ across 3 seeds) & \textbf{Single-night} in-lab overnight recordings ($\approx 8$~h sleep opportunity; \textbf{22,633} valid epochs in $n=25$ QC-clean) \\
+\textbf{Wearable Sensors} & Apple Watch: HealthKit IHR ($\approx 0.20$~Hz $\approx 6$ native samples/epoch, interpolated to 1~Hz) + 3-axis ACC & Apple Watch: PPG-derived IHR ($\approx 0.20$~Hz, resampled to 1~Hz) + 3-axis ACC ($g$) \\
+\textbf{Ground-Truth Reference} & 5-channel dry-sensor \textbf{Dreem 2 EEG} headband (expert-reviewed 30-s AASM epochs) & Gold-standard \textbf{in-lab clinical PSG} (30-s AASM epochs: Wake, Light, Deep, REM) \\
+\textbf{4-Class Distribution} & \textbf{Sensor-valid cache:} Wake 10.83\%, Light 44.20\%, Deep 18.91\%, REM 26.06\% \newline \textbf{Raw participant-avg ($N=47$):} 10.97\% / 44.51\% / 18.55\% / 25.97\% & \textbf{QC-clean ($n=25$, 22,633 ep.):} Wake 8.24\%, Light 57.74\%, Deep 11.08\%, REM 22.94\% \\
+\textbf{Nested CV \& Selection Bias Disclosure} & Subject-disjoint \textbf{5-fold nested CV} (3 seeds: \texttt{42, 123, 2024}; $L=1200$, stride 600). Inner loop (5 inner-val subjects/fold) selected early-stopping checkpoints and \texttt{GATE\_tau}. \textbf{Concession:} Because \texttt{p1\_100k} and the recipe were selected across sequential BIDSleep OOF runs (\texttt{EXP-018}--\texttt{EXP-031}), BIDSleep OOF carries mild post-selection optimism. & \textbf{100\% Zero-Shot (\texttt{em\_off}):} All 15 trained checkpoints evaluated directly with zero retraining, zero threshold tuning, and zero domain adaptation. \textbf{SleepAccel is therefore our only strictly unbiased external performance estimate.} \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of internal development (BIDSleep v1.0.1) and external zero-shot validation (PhysioNet SleepAccel v1.0.0) cohorts.}
+\end{table}
+
+\section{Model Descriptions and Verified Architectures}
+
+All neural models map full-night 1~Hz resampled IHR $\mathbf{X}_{\text{IHR}} \in \mathbb{R}^{1 \times 1200 \times 30}$, 3-axis ACC magnitude $\mathbf{X}_{\text{ACC}} \in \mathbb{R}^{1 \times 1200 \times 30}$, and circadian-neutralized epoch metadata $\mathbf{X}_{\text{meta}} \in \mathbb{R}^{1 \times 1200 \times 5}$ to 4-class stage logits $\hat{\mathbf{Y}} \in \mathbb{R}^{1 \times 1200 \times 4}$ over $L = 1200$ thirty-second epochs (10~h context).
+
+\subsection{Baseline 1 (Model A) \& Recipe Control (W100) --- 163,940 Parameters}
+Dual-stream 1D-CNN (\texttt{d\_enc=64}, $29,568$ params each for IHR and ACC) + metadata projection ($96$ params) $\rightarrow$ $144$-d concatenation $\rightarrow$ 2-layer BiGRU (\texttt{hidden=48/dir} $\rightarrow 96$, $97,920$ params) + $\text{LayerNorm}(96)$ ($192$ params) $\rightarrow$ 2-layer MLP head ($6,596$ params). Evaluated both as frozen \textbf{Model A} (older fixed-step recipe) and retrained \textbf{W100} (\texttt{EXP-031-A1} recipe).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../../../author_report_bundle/separate_model_diagrams/model1_modelA_W100.png}
+\caption{Architecture diagram of Baseline 1 (\texttt{Model A}) and Recipe Control (\texttt{W100}), totaling 163,940 parameters.}
+\end{figure}
+
+\subsection{Baseline 2: Official SLAMSS-IFS --- 5,465,768 Parameters}
+Published server-scale benchmark (Song et al., \textit{IEEE TBME} 2025/2026) comprising a multi-branch \texttt{cnn} feature extractor ($5,166,272$ params, dominated by \texttt{cnn3} at $4,637,696$ params = $84.9\%$) + Seq2Seq \texttt{GRU} encoder-decoder ($299,496$ params) with Bahdanau additive attention (\texttt{teacher\_forcing\_ratio = 0.0} at inference).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../../../author_report_bundle/separate_model_diagrams/model2_official_slamss_ifs.png}
+\caption{Architecture diagram of Baseline 2 (\texttt{Official SLAMSS-IFS}), totaling 5,465,768 parameters.}
+\end{figure}
+
+\subsection{Architectural Ablation Variant (full\_v5) --- 190,788 Parameters}
+Dual-stream pre-pool 1D-CNNs ($29,568 \times 2$) with sub-epoch \textbf{FiLM} motion-to-HR modulation ($8,320$ params) + metadata ($96$ params) $\rightarrow$ 2-scale \textbf{Ultradian BiGRU Pyramid} (30-s fine BiGRU $55,872$ params + $4\times$ mask-pooled 2-min coarse BiGRU $42,048$ params + fusion $18,720$ params) $\rightarrow$ classifier head ($6,596$ params). Decoupled into \texttt{film\_only} ($172,260$ params) and \texttt{pyramid\_only} ($182,468$ params) in Section~5.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../../../author_report_bundle/separate_model_diagrams/model3_full_v5.png}
+\caption{Architecture diagram of \texttt{full\_v5}, totaling 190,788 parameters.}
+\end{figure}
+
+\subsection{Selected Compact Pareto Model (p1\_100k) --- 98,940 Parameters}
+Compact dual-stream 1D-CNN (\texttt{d\_enc=48}, $16,800$ params each) + metadata projection ($96$ params) $\rightarrow$ $112$-d concatenation $\rightarrow$ 2-layer BiGRU (\texttt{hidden=38/dir} $\rightarrow 76$, $61,104$ params) + $\text{LayerNorm}(76)$ ($152$ params) $\rightarrow$ 2-layer MLP head ($3,988$ params). Achieves \textbf{55.24$\times$} parameter compression vs.\ \texttt{Official SLAMSS-IFS}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../../../author_report_bundle/separate_model_diagrams/model4_p1_100k.png}
+\caption{Architecture diagram of \texttt{p1\_100k}, totaling 98,940 parameters.}
+\end{figure}
+
+\subsection{Parameter-Matched Plain Control (P190) \& Classical Baseline (GBDT)}
+\textbf{P190} ($190,940$ params) is a plain dual-stream CNN-BiGRU (\texttt{d\_enc=72}, \texttt{BiGRU hidden=50/dir} $\rightarrow 100$) matched to \texttt{full\_v5} ($+0.08\%$). \textbf{Classical GBDT} is a \texttt{HistGradientBoostingClassifier} trained on 57 handcrafted 30-s epoch and 5-min/15-min rolling context features on identical 5-fold splits.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../../../author_report_bundle/separate_model_diagrams/model5_P190.png}
+\caption{Architecture diagram of \texttt{P190}, totaling 190,940 parameters.}
+\end{figure}
+
+\section{Classification Performance, Paired Statistics, and INT8 Validation}
+
+All $\pm$ values denote \textbf{participant-level SD ($\text{ddof}=1$)} after averaging across the 3 seeds within each subject first; the subject ($N=47$ on BIDSleep; $n=25$ or $N=31$ on SleepAccel) is the sole unit of analysis for all statistical tests.
+
+\noindent\textbf{Published SleepAccel Baselines \& \texttt{SLAMSS-IFS} Reproduction Note:} Neither Walch et al.\ (\textit{SLEEP} 2019, which evaluated 2-class Sleep/Wake and 3-class Wake/NREM/REM rather than 4-class Light vs.\ Deep) nor Song et al.\ (\textit{IEEE TBME} 2025/2026, which reported BIDSleep overall accuracy, weighted F1, and MCC rather than 4-class zero-shot SleepAccel Macro-F1) published directly comparable 4-class zero-shot SleepAccel Macro-F1. Our \texttt{SLAMSS-IFS} scores are generated by executing Song et al.'s official \texttt{SLAMSS\_IFS\_Model.py} architecture ($5,465,768$ params) under our strictly matched 5-fold $\times$ 3-seed protocol.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{L{1.85cm} r C C C C C C}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{BIDSleep F1 ($N=47$)} & \textbf{BIDSleep Acc / $\kappa$} & \textbf{SleepAccel $n=25$ Single [95\% CI]} & \textbf{SleepAccel $n=25$ Ens [95\% CI]} & \textbf{$n=25$ Ens Acc / $\kappa$} & \textbf{SleepAccel $N=31$ Ens [95\% CI]} \\
+\midrule
+\texttt{p1\_100k} & 98,940 & 66.67 $\pm$ 7.57\% & 67.89\% / 0.530 & 60.88\% [57.57, 64.04] & 62.51\% [59.06, 65.81] & 67.52\% / 0.503 & 62.51\% [58.01, 66.44] \\
+\texttt{Model A} & 163,940 & 64.79 $\pm$ 7.45\% & 66.18\% / 0.508 & 60.51\% [57.22, 63.63] & 62.94\% [59.36, 66.34] & 68.04\% / 0.512 & 62.94\% [59.30, 66.31] \\
+\texttt{W100} & 163,940 & 66.68 $\pm$ 7.11\% & 67.97\% / 0.531 & 61.23\% [58.07, 64.28] & 62.93\% [59.59, 66.15] & 67.94\% / 0.505 & 63.43\% [59.61, 67.09] \\
+\texttt{full\_v5} & 190,788 & 66.74 $\pm$ 6.81\% & 68.17\% / 0.530 & 61.78\% [58.35, 65.04] & 63.51\% [59.94, 67.00] & 69.30\% / 0.521 & 64.21\% [60.31, 67.86] \\
+\texttt{P190} & 190,940 & 66.60 $\pm$ 6.85\% & 67.92\% / 0.529 & 61.52\% [58.28, 64.57] & 63.42\% [60.08, 66.62] & 68.65\% / 0.517 & 63.94\% [59.58, 67.83] \\
+\texttt{SLAMSS-IFS} & 5,465,768 & 67.37 $\pm$ 6.73\% & 68.75\% / 0.538 & 61.08\% [57.98, 63.92] & 62.79\% [59.58, 65.80] & 69.23\% / 0.520 & 63.60\% [60.44, 66.64] \\
+\texttt{GBDT} (57f) & Classical & 50.08 $\pm$ 5.35\% & 50.97\% / 0.315 & 45.67 $\pm$ 9.55\% & 46.20 $\pm$ 10.32\% & --- & 46.49 $\pm$ 11.38\% \\
+\bottomrule
+\end{tabularx}
+\caption{Reconciled 4-class Macro-F1, Accuracy, and Cohen's $\kappa$ across BIDSleep 5-fold CV ($N=47$) and zero-shot SleepAccel ($n=25$ QC-clean and $N=31$ all-subject sensitivity).}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{3.2cm} r C r C C C}
+\toprule
+\textbf{BIDSleep Paired Test ($N=47$)} & \textbf{Mean $\Delta$ (pp)} & \textbf{95\% Boot CI (pp)} & \textbf{Holm $p$ (2s)} & \textbf{Boot 1s $p$ ($-1.5 / -2.0$)} & \textbf{NI ($-1.50$ pp)} & \textbf{NI ($-2.00$ pp)} \\
+\midrule
+\texttt{p1\_100k} vs.\ \texttt{SLAMSS-IFS} & $-0.69$ & $[-1.57, +0.15]$ & 0.2996 & 0.0351 / 0.0021 & \textbf{FAIL} & \textbf{PASS} \\
+\texttt{W100} vs.\ \texttt{SLAMSS-IFS} & $-0.69$ & $[-1.44, +0.09]$ & 0.1433 & 0.0175 / 0.0005 & \textbf{PASS} & \textbf{PASS} \\
+\texttt{W100} vs.\ \texttt{Model A} & $+1.89$ & $[+1.23, +2.56]$ & $8.48\times 10^{-6}$ & $<0.0001$ / $<0.0001$ & \textbf{PASS} & \textbf{PASS} \\
+\texttt{full\_v5} vs.\ \texttt{P190} & $+0.14$ & $[-0.34, +0.61]$ & 0.4037 & $<0.0001$ / $<0.0001$ & \textbf{PASS} & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\caption{Standardized paired subject-level comparisons and post-hoc/exploratory one-sided non-inferiority ($\alpha=0.025$, 10,000-resample bootstrap CI) on BIDSleep ($N=47$). Note: on \texttt{W100 vs.\ SLAMSS-IFS} at $-1.50$~pp, rank-based Wilcoxon 1-sided $p=0.0330$ (borderline at $\alpha=0.025$, PASS at $\alpha=0.05$).}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Variance Decomposition \& Left Tail:} Across all six deep models on BIDSleep, seed SD is minimal ($0.18\text{--}0.65$~pp), fold SD is moderate ($2.91\text{--}3.89$~pp), and subject SD dominates ($6.73\text{--}7.57$~pp). Worst-case subjects are consistently \texttt{Bidslab47} ($40.7\text{--}48.9\%$), \texttt{Bidslab15} ($42.6\text{--}44.6\%$), and \texttt{Bidslab34} ($53.9\text{--}56.5\%$).
+\item \textbf{Dynamic INT8 Accuracy Validation:} Quantizing \texttt{nn.Linear} and \texttt{nn.GRU} across all 15 checkpoints preserves Macro-F1 with negligible drift on BIDSleep (\texttt{p1\_100k}: $-0.0110$~pp, $p=0.6787$; \texttt{W100}: $+0.0027$~pp, $p=0.8298$; \texttt{full\_v5}: $-0.0118$~pp; \texttt{P190}: $+0.0232$~pp) and SleepAccel ($n=25$ ensemble $\Delta \in [-0.0330, +0.0486]$~pp; $N=31$ ensemble $\Delta \in [-0.0539, +0.0514]$~pp; $|\Delta\kappa| \le 0.0011$).
+\end{itemize}
+
+\section{Per-Stage Metrics, Confusion Matrices, and Clinical Agreement}
+
+\subsection{Dreem 2 Surrogate Reference vs.\ In-Lab PSG Scoring Shift}
+BIDSleep ground-truth labels derive from an ambulatory 5-channel dry-EEG Dreem 2 headband rather than full 10--20 in-lab polysomnography (PSG). Because Dreem 2 acts as a surrogate reference with inherent inter-scorer disagreement relative to clinical PSG, it caps achievable ceiling agreement during training. Moreover, home Dreem 2 recordings exhibit substantially lower Light-sleep prevalence ($44.2\%$ vs.\ $57.7\%$ in SleepAccel in-lab PSG) and higher Deep/REM prevalence ($18.9\% / 26.1\%$ vs.\ $11.1\% / 22.9\%$). Under strictly zero-shot transfer without threshold recalibration, this systematic label-prior and scoring shift directly drives both the $\approx 6$~pp external Macro-F1 drop and the uniform $-58.5$ to $-76.7$~min Light-duration under-estimation (and compensatory Deep/REM over-estimation) observed across every compact and server-scale architecture.
+
+\subsection{Per-Stage Metrics and \texorpdfstring{4$\times$4}{4x4} Row-Normalized Confusion Matrices}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{3.5cm} C C C C}
+\toprule
+\textbf{Cohort \& Model} & \textbf{Wake F1 / Sens / Spec} & \textbf{Light F1 / Sens / Spec} & \textbf{Deep F1 / Sens / Spec} & \textbf{REM F1 / Sens / Spec} \\
+\midrule
+BIDSleep \texttt{p1\_100k} & 65.9 / 61.1 / 97.0 & 68.5 / 68.8 / 74.6 & 69.4 / 68.8 / 93.1 & 67.2 / 69.1 / 87.1 \\
+BIDSleep \texttt{W100} & 65.5 / 60.6 / 97.0 & 68.8 / 69.4 / 74.4 & 69.6 / 68.4 / 93.4 & 67.3 / 69.3 / 87.1 \\
+BIDSleep \texttt{SLAMSS-IFS} & 65.4 / 58.4 / 97.5 & 69.8 / 72.8 / 71.7 & 71.8 / 71.9 / 93.4 & 66.5 / 64.7 / 89.5 \\
+SleepAccel ($n=25$ Ens) \texttt{p1\_100k} & 59.2 / 49.2 / 98.5 & 69.8 / 59.5 / 84.8 & 57.6 / 79.7 / 87.9 & 71.4 / 88.9 / 82.1 \\
+SleepAccel ($n=25$ Ens) \texttt{W100} & 59.0 / 48.6 / 98.5 & 70.2 / 60.3 / 84.2 & 59.7 / 77.8 / 89.7 & 70.8 / 89.9 / 80.9 \\
+SleepAccel ($n=25$ Ens) \texttt{SLAMSS-IFS} & 54.2 / 42.8 / 98.6 & 72.9 / 64.7 / 82.4 & 58.5 / 81.5 / 87.9 & 72.6 / 84.8 / 85.5 \\
+\bottomrule
+\end{tabularx}
+\caption{Pooled per-stage F1, sensitivity, and specificity (\%) on BIDSleep ($N=47$) and zero-shot SleepAccel ($n=25$ ensemble).}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{3.7cm} C C C C}
+\toprule
+\textbf{Row-Norm 4$\times$4 CM (Pred [W, L, D, R] \%)} & \textbf{True Wake} & \textbf{True Light} & \textbf{True Deep} & \textbf{True REM} \\
+\midrule
+BIDSleep \texttt{p1\_100k} & [61.1, 23.4, 5.3, 10.1] & [4.3, 68.8, 9.2, 17.7] & [2.2, 25.5, 68.9, 3.5] & [1.3, 26.0, 3.6, 69.1] \\
+BIDSleep \texttt{W100} & [60.6, 24.3, 5.2, 9.9] & [4.3, 69.4, 8.7, 17.6] & [2.1, 26.0, 68.4, 3.5] & [1.4, 25.8, 3.5, 69.3] \\
+BIDSleep \texttt{SLAMSS-IFS} & [58.4, 28.2, 5.8, 7.7] & [3.7, 72.8, 8.9, 14.6] & [1.4, 24.2, 71.9, 2.5] & [1.0, 31.3, 3.0, 64.7] \\
+SleepAccel ($n=25$ Ens) \texttt{p1\_100k} & [49.2, 27.9, 6.4, 16.5] & [2.3, 59.5, 17.3, 20.9] & [0.1, 16.8, 79.7, 3.4] & [0.3, 9.8, 1.0, 88.9] \\
+SleepAccel ($n=25$ Ens) \texttt{W100} & [48.6, 29.4, 4.5, 17.5] & [2.2, 60.3, 14.9, 22.6] & [0.1, 19.4, 77.8, 2.6] & [0.2, 9.1, 0.8, 90.0] \\
+SleepAccel ($n=25$ Ens) \texttt{SLAMSS-IFS} & [42.8, 32.6, 6.8, 17.8] & [2.0, 64.7, 17.0, 16.3] & [0.1, 15.7, 81.5, 2.8] & [0.4, 13.1, 1.7, 84.8] \\
+\bottomrule
+\end{tabularx}
+\caption{Row-normalized 4$\times$4 confusion matrices (\%) on BIDSleep ($N=47$) and zero-shot SleepAccel ($n=25$ ensemble).}
+\end{table}
+
+\subsection{Bland--Altman Clinical Sleep-Summary Agreement (Menghini et al., \textit{SLEEP} 2021)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{2.35cm} C C C C C C}
+\toprule
+\textbf{Cohort \& Model} & \textbf{TST (min)} & \textbf{SOL (min)} & \textbf{WASO (min)} & \textbf{SE (\%)} & \textbf{REM Lat (min)} & \textbf{Light Dur (min)} \\
+\midrule
+BIDSleep \texttt{p1\_100k} & $+6.5$ [$-22.5, +35.4$] & $+1.0$ [$-22.2, +24.2$] & $-6.8$ [$-23.6, +9.9$] & $+1.5$ [$-5.6, +8.7$] & $+2.4$ [$-48.8, +53.6$] & $+1.1$ [$-55.3, +57.6$] \\
+BIDSleep \texttt{W100} & $+6.6$ [$-23.0, +36.1$] & $+0.8$ [$-20.9, +22.4$] & $-6.8$ [$-23.9, +10.3$] & $+1.6$ [$-5.7, +8.8$] & $+1.2$ [$-44.3, +46.6$] & $+3.1$ [$-54.9, +61.1$] \\
+BIDSleep \texttt{SLAMSS-IFS} & $+9.7$ [$-18.7, +38.0$] & $-2.6$ [$-29.2, +24.0$] & $-6.2$ [$-26.0, +13.6$] & $+2.3$ [$-4.5, +9.1$] & $+7.1$ [$-51.3, +65.4$] & $+15.7$ [$-52.7, +84.2$] \\
+SleepAccel \texttt{p1\_100k} & $+12.7$ [$-19.8, +45.1$] & $+3.4$ [$-7.1, +13.8$] & $-15.1$ [$-43.9, +13.7$] & $+2.8$ [$-4.6, +10.2$] & $-12.8$ [$-116.9, +91.3$] & $-76.7$ [$-145.2, -8.2$] \\
+SleepAccel \texttt{W100} & $+13.1$ [$-20.8, +47.0$] & $+3.4$ [$-6.3, +13.0$] & $-15.6$ [$-44.8, +13.6$] & $+2.9$ [$-4.8, +10.6$] & $-17.9$ [$-105.2, +69.4$] & $-73.6$ [$-141.5, -5.8$] \\
+SleepAccel \texttt{SLAMSS-IFS} & $+15.7$ [$-19.8, +51.3$] & $+0.4$ [$-15.5, +16.2$] & $-15.2$ [$-44.7, +14.4$] & $+3.5$ [$-4.6, +11.6$] & $-19.6$ [$-130.7, +91.6$] & $-58.5$ [$-140.8, +23.8$] \\
+\bottomrule
+\end{tabularx}
+\caption{Bland--Altman clinical sleep-summary agreement reported as Bias [95\% Limits of Agreement] on BIDSleep ($N=47$) and zero-shot SleepAccel ($n=25$ ensemble).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig_ba_bidsleep_core6.png}
+\caption{Bland--Altman agreement on BIDSleep ($N=47$) for TST, SOL, WASO, SE, Deep\%, and REM\% comparing \texttt{W100} and \texttt{p1\_100k}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig_ba_bidsleep_remlat_durations.png}
+\caption{Bland--Altman agreement on BIDSleep ($N=47$) for REM latency and absolute stage durations in minutes.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig_ba_sleepaccel_core6.png}
+\caption{Zero-shot Bland--Altman agreement against clinical PSG on SleepAccel ($n=25$ ensemble) for TST, SOL, WASO, SE, Deep\%, and REM\%.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig_ba_sleepaccel_remlat_durations.png}
+\caption{Zero-shot Bland--Altman agreement on SleepAccel ($n=25$ ensemble) for REM latency and stage durations in minutes.}
+\end{figure}
+
+\section{Capacity Breakpoint Sweep, Pareto Frontier, and Controlled Ablations}
+
+\noindent\textbf{Formal Pareto Frontier \& Explicit Concession:} We define Pareto non-dominance strictly on two axes over identical $N=47$ BIDSleep subjects: \textbf{maximize BIDSleep OOF Macro-F1} and \textbf{minimize parameter count / Flash size}. On this plane, \texttt{p1\_100k} ($98,940$ params) sits at the empirical capacity knee: reducing capacity below $98.9\text{k}$ degrades Macro-F1 monotonically ($-0.83$ to $-3.92$~pp, $p \le 0.0007$), whereas expanding $55.24\times$ to \texttt{SLAMSS-IFS} adds only $+0.69$~pp ($p_{\text{Holm}}=0.2996$). \textbf{We explicitly concede} that on the 2-axis \textit{F1 + Latency} plane, \texttt{full\_v5} ($66.74\%$, $32.08$~ms 4T FP32) dominates \texttt{p1\_100k} ($66.67\%$, $38.39$~ms); thus \texttt{p1\_100k} wins strictly on model size ($98.9\text{k}$ vs.\ $190.8\text{k}$ params).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{2.75cm} L{2.55cm} r C r C C}
+\toprule
+\textbf{Category} & \textbf{Variant} & \textbf{Params} & \textbf{BIDSleep F1 ($N=47$)} & \textbf{$\Delta$ vs.\ Anchor} & \textbf{Wilcoxon $p$} & \textbf{SleepAccel $n=25$ (S/E)} \\
+\midrule
+Capacity (vs.\ \texttt{p1\_100k}) & \texttt{W\_10k} & 10,124 & 62.75 $\pm$ 7.76\% & $-3.92$ pp & $1.41\times 10^{-10}$ & 56.28\% / 57.26\% \\
+Capacity (vs.\ \texttt{p1\_100k}) & \texttt{W\_25k} & 25,060 & 64.89 $\pm$ 7.60\% & $-1.78$ pp & $4.42\times 10^{-7}$ & 59.25\% / 60.73\% \\
+Capacity (vs.\ \texttt{p1\_100k}) & \texttt{W050} / \texttt{W\_50k} & 43.1k / 50.4k & 65.61\% / 65.84\% & $-1.06 / -0.83$ & $5.4\times 10^{-5}$ / 0.0007 & 59.8\% / 61.1--61.2\% \\
+Component (vs.\ \texttt{W100}) & \texttt{film\_only} & 172,260 & 66.67 $\pm$ 7.02\% & $-0.01$ pp & 0.7892 & 61.39\% / 62.97\% \\
+Component (vs.\ \texttt{W100}) & \texttt{pyramid\_only} & 182,468 & 66.92 $\pm$ 7.05\% & $+0.24$ pp & 0.2321 & 62.32\% / 63.96\% \\
+Modality (vs.\ \texttt{W100}) & \texttt{IHR only} / \texttt{ACC only} & 163,940 & 65.25\% / 58.54\% & $-1.43 / -8.14$ & 0.0019 / $2.4\times 10^{-12}$ & 59.5/60.3\% $|$ 49.2/50.1\% \\
+Modality (vs.\ \texttt{W100}) & \texttt{no metadata} & 163,940 & 66.64 $\pm$ 7.04\% & $-0.04$ pp & 0.8627 & 61.20\% / 62.92\% \\
+Context (vs.\ $L=1200$) & $L=60$ / $L=600$ & 163,940 & 58.22\% / 63.49\% & $-8.46 / -3.19$ & $1.4\times 10^{-14}$ / $2.1\times 10^{-10}$ & 55.4/57.1\% $|$ 58.8/60.2\% \\
+\bottomrule
+\end{tabularx}
+\caption{Lower-bound capacity sweep and component, modality, and context ablations on \texttt{W100}.}
+\end{table}
+
+\section{Qualified Wearable-Scale Footprint and Host-CPU Compute Profiling}
+
+\noindent\textbf{Memory \& Hardware Qualification:} Python \texttt{tracemalloc} is explicitly discarded (Python-heap-only). Raw mixed-INT8 weight bytes are separated from \texttt{torch.save()} ZIP/pickle archive overhead ($+28.0\text{--}31.8$~KiB, pushing \texttt{P190} to $404.01$~KiB on disk). Because the bidirectional GRU buffers a full 10-hour sequence ($L=1200$), \textbf{bare-metal 512~KB SRAM MCU deployment is not claimed}; the validated target is a \textbf{smartwatch application processor (SoC) or paired smartphone}. Direct Linux RAPL energy reads returned \texttt{PermissionError} (CVE-2020-8694), so energy is strictly qualified as an analytical 65~W host-CPU TDP upper bound.
+
+\noindent\textbf{Latency Anomalies Mechanistically Resolved:} (1) \texttt{full\_v5} ($847.7$ MMACs) runs faster than \texttt{p1\_100k} ($456.1$ MMACs) because sequential GRU recurrence dominates wall time ($64\text{--}87\%$) and \texttt{full\_v5}'s $4\times$ downsampled coarse GRU cuts sequential recurrent steps by $37.5\%$ ($1,500$ vs.\ $2,400$). (2) \textbf{INT8 4-thread regression:} At 1 thread, INT8 is consistently faster than FP32 across all models (e.g., \texttt{p1\_100k}: $47.01 \rightarrow 46.01$~ms; \texttt{W100}: $55.75 \rightarrow 51.74$~ms); however, at 4 threads, PyTorch's eager \texttt{quantize\_dynamic} performs per-timestep dynamic input quantization/dequantization and OpenMP thread-barrier synchronization across $1,200$ tiny ($38\times 38$ to $48\times 48$) GRU gate matmuls, where sync overhead slightly outweighs INT8 SIMD compute gains (\texttt{p1\_100k}: $38.39 \rightarrow 40.90$~ms).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{2.05cm} R R R R R R}
+\toprule
+\textbf{Model} & \textbf{Raw INT8 / \texttt{.pt} (KiB)} & \textbf{Batched Act Peak (MiB)} & \textbf{OS RSS $\Delta$ (MiB)} & \textbf{1T FP32 / INT8 (ms)} & \textbf{4T FP32 / INT8 (ms)} & \textbf{65W TDP Bound (4T)} \\
+\midrule
+\texttt{p1\_100k} & 182.00 / 210.01 & 6.59 & 30.02 & 47.01 / 46.01 & 38.39 / 40.90 & $\le 2,666$~mJ/night \\
+\texttt{W100} & 309.91 / 339.20 & 8.79 & 35.92 & 55.75 / 51.74 & 41.84 / 42.33 & $\le 2,820$~mJ/night \\
+\texttt{full\_v5} & 360.50 / 392.31 & 8.79 & 33.70 & 46.84 / 44.54 & 32.08 / 33.71 & $\le 2,049$~mJ/night \\
+\texttt{P190} & 375.16 / 404.01 & 9.89 & 34.77 & 63.40 / 59.46 & 44.73 / 45.32 & $\le 3,020$~mJ/night \\
+\texttt{SLAMSS-IFS} & 19,960.5 / 20,005.7 & 35.16 & 131.52 & 3,698.3 / 3,287.9 & 3,230.8 / 3,397.8 & $\le 207,124$~mJ/night \\
+\bottomrule
+\end{tabularx}
+\caption{Reconciled raw mixed-INT8 weight bytes vs.\ \texttt{torch.save()} archive overhead, batched $L=1200$ concurrent activation peak, isolated OS \texttt{ru\_maxrss} delta, warm-boosted Ryzen 7 7700 latency (FP32 vs.\ INT8), and 65~W host-CPU TDP upper bounds.}
+\end{table}
+
+\end{document}
