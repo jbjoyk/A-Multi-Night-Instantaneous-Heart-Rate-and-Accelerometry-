@@ -168,3 +168,18 @@ Publication-ready Bland–Altman figures (`PNG` 300 DPI + `SVG`) are saved in `e
   - Subject `5132496`: short recording (465 < 600 epochs)
   - Subject `759667`: short recording (475 < 600 epochs)
   - Subject `7749105`: low usable signal (12.4% < 60%; motion cov 13.6%)
+
+
+### 2.7 Full 5-Model FP32 vs. Dynamic INT8 Comparison (`p1_100k`, `W100`, `full_v5`, `P190`, `SLAMSS-IFS`)
+
+All five architectures were evaluated across all 15 checkpoints (`5 folds × 3 seeds: 42, 123, 2024`) under PyTorch Dynamic INT8 (`torch.ao.quantization.quantize_dynamic(..., {nn.Linear, nn.GRU}, dtype=torch.qint8)`, `fbgemm` backend; `run_part1_eval.py` for compact models, `run_slamss_int8_eval.py` for `Official SLAMSS-IFS` with `0.00e+00` FP32 parity gate). Deltas are paired subject-level `INT8 − FP32` with 10,000-resample participant bootstrap 95% CIs (`seed=42`) and two-sided Wilcoxon `p`.
+
+| Model | BIDSleep FP32 F1 | BIDSleep INT8 F1 | BIDSleep $\Delta$F1 (pp) [95% CI] ($p$) | BIDSleep $\Delta$Acc (pp) | BIDSleep $\Delta\kappa$ | SA $n=25$ Single $\Delta$F1 (pp) ($p$) | SA $n=25$ Ens $\Delta$F1 (pp) ($p$) | SA $N=31$ Single $\Delta$F1 (pp) ($p$) | SA $N=31$ Ens $\Delta$F1 (pp) ($p$) |
+|---|---:|---:|---|---:|---:|---|---|---|---|
+| `p1_100k` | 66.67% | 66.66% | -0.0110 [-0.0478, +0.0246] (p=0.6787) | -0.0150 | -0.00014 | -0.0341 (p=0.0588) | -0.0102 (p=0.9176) | -0.0235 (p=0.2094) | -0.0283 (p=0.4997) |
+| `W100` | 66.68% | 66.68% | +0.0027 [-0.0312, +0.0359] (p=0.8298) | +0.0033 | +0.00002 | -0.0699 (p=0.0010) | -0.0330 (p=0.3341) | -0.0623 (p=0.0006) | -0.0149 (p=0.5755) |
+| `full_v5` | 66.74% | 66.73% | -0.0118 [-0.0471, +0.0228] (p=0.8958) | -0.0100 | -0.00018 | +0.0219 (p=0.1730) | +0.0486 (p=0.0352) | +0.0171 (p=0.3570) | +0.0514 (p=0.0400) |
+| `P190` | 66.60% | 66.62% | +0.0232 [+0.0008, +0.0467] (p=0.0817) | +0.0091 | +0.00033 | -0.0514 (p=0.0004) | -0.0195 (p=0.4204) | -0.0569 (p=0.0003) | -0.0539 (p=0.0830) |
+| `SLAMSS_IFS` | 67.37% | 67.39% | +0.0177 [-0.0065, +0.0425] (p=0.1070) | +0.0152 | -0.00009 | +0.0266 (p=0.0851) | +0.0323 (p=0.4654) | +0.0425 (p=0.0167) | +0.0003 (p=0.8476) |
+
+> **Note:** For `Official SLAMSS-IFS`, Dynamic INT8 also preserves SleepAccel Cohen's $\kappa$ within $|\Delta\kappa| \le 0.0007$ (`n=25` Single/Ens: `+0.00033` / `+0.00054`, `p = 0.1409` / `0.2735`; `N=31` Single/Ens: `+0.00069` / `+0.00004`, `p = 0.0187` / `0.7366`). However, because `quantize_dynamic` leaves `91.3%` (`4.99M` `Conv1d`/Norm parameters) in FP32, `SLAMSS-IFS` compresses by only `-6.5%` (`21,350.66 KiB` FP32 → `19,960.51 KiB` mixed FP32/INT8).
