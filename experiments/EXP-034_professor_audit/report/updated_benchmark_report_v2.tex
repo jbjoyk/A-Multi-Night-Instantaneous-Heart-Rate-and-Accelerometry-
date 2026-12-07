@@ -361,4 +361,48 @@ Context (vs.\ $L=1200$) & \texttt{W100} ($L=600$) & 163,940 & 63.49 $\pm$ 7.78\%
 \item \textbf{Code and Artifact Availability:} {\raggedright All evaluation scripts, fold splits, and serialized metrics are archived under \path{experiments/EXP-034_professor_audit/} (\path{run_part1_eval.py}, \path{run_part1_edge_profile.py}, \path{run_part2_train.py}, \path{run_part2_classical_gbm.py}, \path{run_reconciliation_pass.py}, \path{run_slamss_int8_eval.py}) using locked 5-fold splits (\path{review_package/fold_manifests.csv}) and pinned runtime dependencies (\path{report/environment_lock.txt}), serialized to \path{exp034_full_audit_summary.json}, \path{reconciliation_metrics.json}, and \path{slamss_int8_eval.json} with full 6-model per-stage/CM/Bland--Altman and 5-model FP32-vs-INT8 tables in Supplementary Material~S1 (\path{audit/reconciliation.md}), and verified against \path{scripts/verify_manuscript_numbers.py} (\texttt{83/83 PASS}).\par}
 \end{itemize}
 
+\FloatBarrier
+\section{Point-by-Point Resolution of Review Critiques}\label{sec:review_map}
+
+Table~\ref{tab:review_map} maps every major gap, methodological expectation, and minor correction raised during review directly to the section, table, figure, or supplement in this report where it is resolved or formally qualified.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{L{3.4cm} L{2.7cm} Y}
+\toprule
+\textbf{Review Critique / Gap} & \textbf{Where Fixed} & \textbf{Resolution / Quantitative Outcome} \\
+\midrule
+\multicolumn{3}{l}{\textit{Major Gaps}} \\
+1. Missing paired stats \& NI test for \texttt{p1\_100k} vs.\ \texttt{SLAMSS-IFS} & Exec.\ Summary (2); \S\ref{sec:perf}, Table~\ref{tab:paired_ni} & Reports $\Delta=-0.69$~pp $[-1.57, +0.15]$, Holm $p=0.2996$; exploratory NI fails at $-1.50$~pp ($p_{\text{boot}}=0.0351$) and passes at $-2.00$~pp ($p_{\text{boot}}=0.0021$, $p_{\text{Wilcoxon}}=0.0014$). \\
+2. Missing \texttt{W100} SleepAccel \& recipe non-transfer & Exec.\ Summary (1); \S\ref{sec:perf}, Table~\ref{tab:main_perf} & \texttt{W100} scores $61.23\% / 62.93\%$ ($n=25$ S/E) vs.\ \texttt{Model A} $60.51\% / 62.94\%$ ($p=0.8949$); external recipe claim formally dropped. \\
+3. Missing INT8 accuracy validation & Exec.\ Summary (2); \S\ref{sec:perf}; Supp.\ S1 \S2.7 & Evaluated all 15 ckpts of all 5 models (incl.\ \texttt{SLAMSS-IFS}): BIDSleep $|\Delta\text{F1}| \le 0.03$~pp, SleepAccel $\le 0.07$~pp ($|\Delta\kappa| \le 0.0012$). \\
+4. Macro-F1 only (missing per-stage, CMs, $\kappa$, Acc, Bland--Altman) & \S\ref{sec:perf} Table~\ref{tab:main_perf}; \S\ref{sec:clinical} Tables~\ref{tab:perstage}--\ref{tab:ba}, Figs.~\ref{fig:ba1}--\ref{fig:ba4}; Supp.\ S1 & Added Acc, $\kappa$, per-stage F1/Sens/Spec, $4\times 4$ CMs, and Menghini et al.\ (2021) Bland--Altman agreement (TST, SOL, WASO, SE, REM Lat, stage durations) on both datasets. \\
+5. Missing external CIs ($n=25$) \& $N=31$ sensitivity & \S\ref{sec:perf}, Table~\ref{tab:main_perf}; Supp.\ S1 \S2.1--2.2 & Added 10,000-resample participant bootstrap 95\% CIs on $n=25$ (Single/Ens) and $N=31$ (Ens), plus full $N=31$ metrics in Supp.\ S1. \\
+6. Edge claim lacks target hardware, peak RAM, energy \& offline relevance & Exec.\ Summary (3); \S\ref{sec:edge}, Table~\ref{tab:edge} & Disclaimed 512~KiB MCU; qualified as x86\_64-profiled SoC/phone tier (offline 10~h BiGRU); added activation RAM ($6.59\text{--}9.89$~MiB), OS \texttt{ru\_maxrss} ($30\text{--}36$~MiB), and CVE-2020-8694 RAPL block note. \\
+7. Selection bias unaddressed & \S\ref{sec:data}, Table~\ref{tab:cohorts} & Disclosed inner-val early stopping vs.\ multi-round BIDSleep OOF selection optimism; established zero-shot (\texttt{em\_off}) SleepAccel as sole unbiased estimate. \\
+\addlinespace[3pt]
+\multicolumn{3}{l}{\textit{Expected Methodological Additions}} \\
+8. No capacity size sweep ($10\text{k}, 25\text{k}, 50\text{k}$) & \S\ref{sec:ablations}, Table~\ref{tab:ablations} & Added \texttt{W\_10k} ($62.75\%$), \texttt{W\_25k} ($64.89\%$), \texttt{W050} ($65.61\%$), and \texttt{W\_50k} ($65.84\%$), locating the $98.9\text{k}$ (\texttt{p1\_100k}) capacity knee. \\
+9. Pareto axes undefined & \S\ref{sec:ablations} & Defined 2-axis \textit{F1 + Size} (\texttt{p1\_100k} wins on size) vs.\ \textit{F1 + Latency} (\texttt{full\_v5}/\texttt{pyramid\_only} dominate \texttt{p1\_100k}). \\
+10. Incomplete ablations (FiLM, pyramid, modality, context) & \S\ref{sec:ablations}, Table~\ref{tab:ablations} & Evaluated \texttt{film\_only} ($-0.01$~pp), \texttt{pyramid\_only} ($+0.24$~pp; $63.96\%$ SA), \texttt{IHR only} ($-1.43$~pp), \texttt{ACC only} ($-8.14$~pp), \texttt{no metadata} ($-0.04$~pp), and $L=60/600$ ($-8.46 / -3.19$~pp). \\
+11. Classical baseline \& published SleepAccel comparison & \S\ref{sec:models}; \S\ref{sec:perf}, Table~\ref{tab:main_perf} & Added 57-feature \texttt{GBDT} ($50.08\%$ BIDSleep, $45.67\%/46.20\%$ SA); explained Walch et al.\ / Song et al.\ metric mismatch and \texttt{SLAMSS-IFS} reproduction. \\
+12. Unexplained latency anomalies & \S\ref{sec:edge} & Explained $37.5\%$ GRU step reduction in \texttt{full\_v5} ($1{,}500$ vs.\ $2{,}400$ steps) and 4T INT8 OpenMP barrier-sync overhead on tiny GRU matmuls. \\
+13. Dreem 2 surrogate \& Light-stage shift ($44\%$ vs.\ $58\%$) & \S\ref{sec:clinical} (\S4.1) & Discussed Dreem 2 inter-scorer ceiling and $44.2\% \rightarrow 57.7\%$ Light-prior shift driving the $\approx 6$~pp drop and $-58.5$ to $-77.2$~min Light bias. \\
+14. Subject-level spread \& $\pm$ SD definition & \S\ref{sec:perf} & Defined $\pm$ as between-participant SD ($\text{ddof}=1$, $6.73\text{--}7.57$~pp) after seed-averaging; reported fold/seed SDs and worst subjects (\texttt{Bidslab47/15/34}). \\
+\addlinespace[3pt]
+\multicolumn{3}{l}{\textit{Minor \& Data-Hygiene Fixes}} \\
+15. BIDSleep Wake/REM 2.0~pp swap error & \S\ref{sec:data}, Table~\ref{tab:cohorts} & Corrected raw participant-avg ($10.97\% / 44.51\% / 18.55\% / 25.97\%$) matching sensor-valid cache ($10.83\% / 44.20\% / 18.91\% / 26.06\%$). \\
+16. $610{,}014$ epochs clarification & \S\ref{sec:data}, Table~\ref{tab:cohorts} & Explicitly noted as $203{,}338\text{ valid epochs} \times 3\text{ seeds}$. \\
+17. Unit of Wilcoxon test & \S\ref{sec:perf} & Explicitly specified as participant ($N=47$ BIDSleep, $n=25 / N=31$ SA), not 141 subject-seed pairs. \\
+18. Verify PyTorch version & Page~1; \path{environment_lock.txt} & Verified \texttt{PyTorch 2.14.1+cu130} with full \texttt{uv pip freeze} lockfile. \\
+19. $0.20$~Hz HR sampling rate & \S\ref{sec:data}, Table~\ref{tab:cohorts} & Explicitly noted as $\approx 6$ native samples per 30-s epoch interpolated to 1~Hz. \\
+\bottomrule
+\end{tabularx}
+\caption{Point-by-point mapping of review critiques to their exact resolutions in this report and Supplementary Material~S1 (\texttt{audit/reconciliation.md}).}
+\label{tab:review_map}
+\end{table}
+
 \end{document}
