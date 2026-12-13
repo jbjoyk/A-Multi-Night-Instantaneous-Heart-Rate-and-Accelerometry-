@@ -1,0 +1,639 @@
+{
+  "subject": "7749105",
+  "original_len": 960,
+  "active_prefix_len": 135,
+  "zero_tail_len": 825,
+  "n_valid_labels": 119,
+  "true_stage_counts_W_L_D_R": [
+    38,
+    68,
+    13,
+    0
+  ],
+  "models": {
+    "Compact-BiGRU": {
+      "original_960ep_with_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 21.43,
+        "macro_f1_present_classes_pct": 28.57,
+        "accuracy_pct": 25.21,
+        "kappa": 0.1775,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          32,
+          1,
+          0,
+          86
+        ],
+        "per_stage_f1_pct": [
+          85.71,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            30,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            66
+          ],
+          [
+            0,
+            1,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "truncated_135ep_no_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 39.54,
+        "macro_f1_present_classes_pct": 52.72,
+        "accuracy_pct": 58.82,
+        "kappa": 0.4189,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          37,
+          40,
+          0,
+          42
+        ],
+        "per_stage_f1_pct": [
+          93.33,
+          64.81,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            35,
+            0,
+            31
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "Baseline-BiGRU": {
+      "original_960ep_with_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 35.57,
+        "macro_f1_present_classes_pct": 47.42,
+        "accuracy_pct": 47.06,
+        "kappa": 0.3328,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          34,
+          24,
+          0,
+          61
+        ],
+        "per_stage_f1_pct": [
+          94.44,
+          47.83,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            34,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            22,
+            0,
+            46
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "truncated_135ep_no_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 41.38,
+        "macro_f1_present_classes_pct": 55.18,
+        "accuracy_pct": 62.18,
+        "kappa": 0.4557,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          35,
+          44,
+          0,
+          40
+        ],
+        "per_stage_f1_pct": [
+          95.89,
+          69.64,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            39,
+            0,
+            29
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "Pyramid-Only-BiGRU": {
+      "original_960ep_with_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 38.3,
+        "macro_f1_present_classes_pct": 51.07,
+        "accuracy_pct": 48.74,
+        "kappa": 0.3362,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          38,
+          26,
+          1,
+          54
+        ],
+        "per_stage_f1_pct": [
+          92.11,
+          46.81,
+          14.29,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            22,
+            0,
+            43
+          ],
+          [
+            0,
+            1,
+            1,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "truncated_135ep_no_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 45.02,
+        "macro_f1_present_classes_pct": 60.03,
+        "accuracy_pct": 65.55,
+        "kappa": 0.4905,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          38,
+          46,
+          1,
+          34
+        ],
+        "per_stage_f1_pct": [
+          92.11,
+          73.68,
+          14.29,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            42,
+            0,
+            23
+          ],
+          [
+            0,
+            1,
+            1,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "Parameter-Matched-BiGRU": {
+      "original_960ep_with_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 26.75,
+        "macro_f1_present_classes_pct": 35.67,
+        "accuracy_pct": 33.61,
+        "kappa": 0.2239,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          36,
+          10,
+          0,
+          73
+        ],
+        "per_stage_f1_pct": [
+          86.49,
+          20.51,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            32,
+            0,
+            0,
+            6
+          ],
+          [
+            4,
+            8,
+            0,
+            56
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "truncated_135ep_no_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 41.64,
+        "macro_f1_present_classes_pct": 55.52,
+        "accuracy_pct": 65.55,
+        "kappa": 0.4955,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          43,
+          42,
+          0,
+          34
+        ],
+        "per_stage_f1_pct": [
+          93.83,
+          72.73,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            38,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            40,
+            0,
+            23
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "Legacy-BiGRU": {
+      "original_960ep_with_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 37.1,
+        "macro_f1_present_classes_pct": 49.47,
+        "accuracy_pct": 51.26,
+        "kappa": 0.3563,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          35,
+          31,
+          0,
+          53
+        ],
+        "per_stage_f1_pct": [
+          95.89,
+          52.53,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            26,
+            0,
+            42
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "truncated_135ep_no_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 41.15,
+        "macro_f1_present_classes_pct": 54.87,
+        "accuracy_pct": 62.18,
+        "kappa": 0.4503,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          34,
+          46,
+          0,
+          39
+        ],
+        "per_stage_f1_pct": [
+          94.44,
+          70.18,
+          0.0,
+          0.0
+        ],
+        "cm": [
+          [
+            34,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            28
+          ],
+          [
+            0,
+            2,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "SLAMSS-IFS": {
+      "original_960ep_with_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 50.32,
+        "macro_f1_present_classes_pct": 67.09,
+        "accuracy_pct": 68.91,
+        "kappa": 0.5418,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          41,
+          36,
+          42,
+          0
+        ],
+        "per_stage_f1_pct": [
+          88.61,
+          65.38,
+          47.27,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            2,
+            1,
+            0
+          ],
+          [
+            6,
+            34,
+            28,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "truncated_135ep_no_zero_tail": {
+        "n_valid": 119,
+        "macro_f1_4class_pct": 50.32,
+        "macro_f1_present_classes_pct": 67.09,
+        "accuracy_pct": 68.91,
+        "kappa": 0.5418,
+        "true_counts": [
+          38,
+          68,
+          13,
+          0
+        ],
+        "pred_counts": [
+          41,
+          36,
+          42,
+          0
+        ],
+        "per_stage_f1_pct": [
+          88.61,
+          65.38,
+          47.27,
+          0.0
+        ],
+        "cm": [
+          [
+            35,
+            2,
+            1,
+            0
+          ],
+          [
+            6,
+            34,
+            28,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}
