@@ -1,0 +1,445 @@
+{
+  "manifest_sha256": "36d840207e937081655438a9aa4170a682cfb90e9bac3fb63c8ec0d9b15adfcf",
+  "bidsleep_nights_per_subject": {
+    "n_subjects": 47,
+    "total_usable_nights": 246,
+    "min": 2,
+    "median": 5.0,
+    "mean": 5.234,
+    "max": 7,
+    "distribution": {
+      "2": 1,
+      "3": 4,
+      "4": 9,
+      "5": 10,
+      "6": 15,
+      "7": 8
+    }
+  },
+  "sleepaccel_verification": {
+    "n_hr_files": 31,
+    "n_motion_files": 31,
+    "n_label_files": 31,
+    "ids_identical_across_modalities": true,
+    "n_unique_ids": 31,
+    "one_night_per_participant_verified": true,
+    "raw_hr_median_dt_sec_median_across_subjects": 5.0,
+    "raw_hr_median_dt_sec_range": [
+      5.0,
+      7.0
+    ],
+    "raw_hr_implied_median_hz": 0.2,
+    "qc_pass_count": 25,
+    "qc_fail_count": 6,
+    "excluded_6_records": [
+      {
+        "subject_id": 3509524,
+        "n_epochs": 417,
+        "usable_frac": 1.0,
+        "qc_pass": false,
+        "raw_hr_median": 90.0,
+        "raw_mag_median": 0.9933711231446034,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 4018081,
+        "n_epochs": 510,
+        "usable_frac": 0.9725490196078432,
+        "qc_pass": false,
+        "raw_hr_median": 63.0,
+        "raw_mag_median": 0.9950519187184635,
+        "cov_hr_mean": 0.9983006535947712,
+        "cov_mo_mean": 0.974313725490196
+      },
+      {
+        "subject_id": 46343,
+        "n_epochs": 567,
+        "usable_frac": 0.9770723104056436,
+        "qc_pass": false,
+        "raw_hr_median": 82.0,
+        "raw_mag_median": 0.9996399701167727,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 5132496,
+        "n_epochs": 465,
+        "usable_frac": 1.0,
+        "qc_pass": false,
+        "raw_hr_median": 82.0,
+        "raw_mag_median": 0.9955551783002172,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 759667,
+        "n_epochs": 475,
+        "usable_frac": 0.9557894736842104,
+        "qc_pass": false,
+        "raw_hr_median": 64.0,
+        "raw_mag_median": 0.9923937953588092,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.9567719298245616
+      },
+      {
+        "subject_id": 7749105,
+        "n_epochs": 960,
+        "usable_frac": 0.1239583333333333,
+        "qc_pass": false,
+        "raw_hr_median": 71.0,
+        "raw_mag_median": 0.9958950036492102,
+        "cov_hr_mean": 0.7972916666666666,
+        "cov_mo_mean": 0.1364583333333333
+      }
+    ],
+    "git_qc_commit": "c4947de9502de1d413674daa8d3dc580ec107821 2026-11-22 23:14:01 +0600 docs(prereg): lock EGM-resolved external validation spec for EXP-027 and EXP-028",
+    "git_inference_commit": "bfdfae4386d69412372a54e238e6ccaf68fb29ca 2026-11-23 00:49:00 +0600 Stage D complete: EXP-019B, EXP-020, EXP-027/EXP-028 results & DEC-040/DEC-041 governance sync"
+  },
+  "training_hyperparameter_source_grep": {
+    "EXP-029_cv": [
+      "L13: - Adam(lr=1e-4, betas=(0.9, 0.999)), B=4, val_B=16, max_epochs=100,",
+      "L14: min_epochs=40, patience=25, grad_clip=1.0, random_crop=True, L=1200.",
+      "L307: batch_size=args.micro_batch_size,",
+      "L316: optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, betas=(0.9, 0.999))",
+      "L319: max_epochs = 2 if args.smoke else args.max_epochs",
+      "L320: min_epochs = 1 if args.smoke else args.min_epochs",
+      "L321: patience = args.patience",
+      "L329: for epoch in range(1, max_epochs + 1):",
+      "L390: f\"[{run_tag} F{fold} S{seed}] Ep {epoch:03d}/{max_epochs} | \"",
+      "L394: if epoch >= min_epochs and epochs_no_improve >= patience:",
+      "L518: parser.add_argument(\"--patience\", type=int, default=25)"
+    ],
+    "EXP-034_part2": [
+      "L6: Uses the exact EXP-031 training recipe (Adam lr=1e-4, wd=0.0, max_epochs=100,",
+      "L7: min_epochs=40, patience=25, grad_clip=1.0, FP32 CE + 0.01*RCCLoss outside autocast,",
+      "L72: \"context_len\": 1200, \"crops_per_night\": 1, \"batch_size\": 4, \"mask_mode\": \"none\",",
+      "L76: \"context_len\": 1200, \"crops_per_night\": 1, \"batch_size\": 4, \"mask_mode\": \"none\",",
+      "L80: \"context_len\": 1200, \"crops_per_night\": 1, \"batch_size\": 4, \"mask_mode\": \"none\",",
+      "L84: \"context_len\": 1200, \"crops_per_night\": 1, \"batch_size\": 4, \"mask_mode\": \"ihr_only\",",
+      "L88: \"context_len\": 1200, \"crops_per_night\": 1, \"batch_size\": 4, \"mask_mode\": \"acc_only\",",
+      "L92: \"context_len\": 1200, \"crops_per_night\": 1, \"batch_size\": 4, \"mask_mode\": \"no_meta\",",
+      "L96: \"context_len\": 60, \"crops_per_night\": 20, \"batch_size\": 80, \"mask_mode\": \"none\",",
+      "L100: \"context_len\": 600, \"crops_per_night\": 2, \"batch_size\": 8, \"mask_mode\": \"none\",",
+      "L233: batch_size=cfg[\"batch_size\"],",
+      "L243: optimizer = torch.optim.Adam(model.parameters(), lr=1e-4, betas=(0.9, 0.999), weight_decay=0.0)",
+      "L246: max_epochs = 100",
+      "L247: min_epochs = 40",
+      "L248: patience = 25",
+      "L254: for epoch in range(1, max_epochs + 1):",
+      "L302: if epoch >= min_epochs and epochs_no_improve >= patience:"
+    ]
+  },
+  "independent_stat_recheck": [
+    {
+      "pair": "Compact-BiGRU - SLAMSS-IFS",
+      "recomp_mean": -0.694798,
+      "csv_mean": -0.694798,
+      "recomp_ci95": [
+        -1.565734,
+        0.154169
+      ],
+      "csv_ci95": [
+        -1.565734,
+        0.154169
+      ],
+      "recomp_wil_p": 0.14982058792072905,
+      "csv_wil_p": 0.149820587920729,
+      "exact_match": true
+    },
+    {
+      "pair": "Baseline-BiGRU - SLAMSS-IFS",
+      "recomp_mean": -0.68945,
+      "csv_mean": -0.68945,
+      "recomp_ci95": [
+        -1.441405,
+        0.090157
+      ],
+      "csv_ci95": [
+        -1.441405,
+        0.090157
+      ],
+      "recomp_wil_p": 0.04776878513753502,
+      "csv_wil_p": 0.047768785137535,
+      "exact_match": true
+    },
+    {
+      "pair": "Pyramid-Only-BiGRU - SLAMSS-IFS",
+      "recomp_mean": -0.444949,
+      "csv_mean": -0.444949,
+      "recomp_ci95": [
+        -1.297463,
+        0.460501
+      ],
+      "csv_ci95": [
+        -1.297463,
+        0.460501
+      ],
+      "recomp_wil_p": 0.20050109437600838,
+      "csv_wil_p": 0.2005010943760083,
+      "exact_match": true
+    },
+    {
+      "pair": "Baseline-BiGRU - Legacy-BiGRU",
+      "recomp_mean": 1.887203,
+      "csv_mean": 1.887203,
+      "recomp_ci95": [
+        1.225001,
+        2.562352
+      ],
+      "csv_ci95": [
+        1.225001,
+        2.562352
+      ],
+      "recomp_wil_p": 2.120756406043256e-06,
+      "csv_wil_p": 2.120756406043256e-06,
+      "exact_match": true
+    },
+    {
+      "pair": "Pyramid-BiGRU - Parameter-Matched-BiGRU",
+      "recomp_mean": 0.144154,
+      "csv_mean": 0.144154,
+      "recomp_ci95": [
+        -0.339237,
+        0.606249
+      ],
+      "csv_ci95": [
+        -0.339237,
+        0.606249
+      ],
+      "recomp_wil_p": 0.40365414628793417,
+      "csv_wil_p": 0.4036541462879341,
+      "exact_match": true
+    }
+  ],
+  "fold1_rerun_parity": {
+    "Compact-BiGRU": {
+      "fold1_n_subjects": 10,
+      "fp32_max_abs_diff_vs_saved_json": 0.0,
+      "fp32_bit_exact_match": true,
+      "quantized_operators_live": {
+        "torch.nn.modules.conv.Conv1d": 8,
+        "torch.nn.modules.normalization.GroupNorm": 6,
+        "torch.nn.modules.activation.GELU": 8,
+        "torch.nn.modules.pooling.MaxPool1d": 4,
+        "torch.nn.modules.linear.Identity": 2,
+        "torch.nn.modules.pooling.AdaptiveAvgPool1d": 2,
+        "torch.nn.modules.dropout.Dropout": 3,
+        "torch.ao.nn.quantized.modules.linear.LinearPackedParams": 5,
+        "torch.nn.modules.normalization.LayerNorm": 4,
+        "torch.ao.nn.quantized.dynamic.modules.rnn.PackedParameter": 4,
+        "torch.nn.modules.loss.CrossEntropyLoss": 1,
+        "test_rccloss_audit.RCCLoss": 1
+      },
+      "int8_max_abs_diff_vs_saved_json": 0.0,
+      "int8_bit_exact_match": true
+    },
+    "SLAMSS-IFS": {
+      "fold1_n_subjects": 10,
+      "fp32_max_abs_diff_vs_saved_json": 0.0,
+      "fp32_bit_exact_match": true,
+      "quantized_operators_live": {
+        "torch.ao.nn.quantized.dynamic.modules.rnn.PackedParameter": 12,
+        "torch.nn.modules.conv.Conv1d": 11,
+        "torch.nn.modules.activation.LeakyReLU": 8,
+        "torch.nn.modules.pooling.MaxPool1d": 2,
+        "torch.nn.modules.dropout.Dropout": 4,
+        "torch.ao.nn.quantized.modules.linear.LinearPackedParams": 4
+      },
+      "int8_live_smoke_subjects_executed": [
+        "Bidslab08"
+      ]
+    }
+  },
+  "repeated_night_clustering_audit": {
+    "compact_vs_slamss_concat_participant_level": {
+      "mean_diff_pp": -0.6948,
+      "ci95_pp": [
+        -1.57,
+        0.15
+      ],
+      "wilcoxon_p": 0.1498
+    },
+    "compact_vs_slamss_mean_of_nights_per_participant": {
+      "compact_mean": 65.41,
+      "slamss_mean": 66.16,
+      "mean_diff_pp": -0.754,
+      "ci95_pp": [
+        -1.58,
+        0.04
+      ],
+      "wilcoxon_p": 0.1142
+    },
+    "compact_vs_slamss_two_stage_cluster_bootstrap": {
+      "ci95_pp": [
+        -1.75,
+        0.25
+      ]
+    },
+    "bland_altman_2007_repeated_measures_shrinkage_Compact_BiGRU": {
+      "tst_min": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": 6.4498644986449865,
+        "bias_part_avg": 6.454525498142517,
+        "sd_part_avg": 14.762332070641557,
+        "loa_part_avg": [
+          -22.48,
+          35.39
+        ],
+        "sd_ba2007_repeated": 23.86489812692304,
+        "loa_ba2007_repeated": [
+          -40.33,
+          53.23
+        ],
+        "loa_shrinkage_pct": 38.1
+      },
+      "sol_min": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": 1.071815718157182,
+        "bias_part_avg": 1.1165484633569742,
+        "sd_part_avg": 12.125281111653397,
+        "loa_part_avg": [
+          -22.65,
+          24.88
+        ],
+        "sd_ba2007_repeated": 17.800080694674826,
+        "loa_ba2007_repeated": [
+          -33.82,
+          35.96
+        ],
+        "loa_shrinkage_pct": 31.9
+      },
+      "waso_min": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": -7.521680216802169,
+        "bias_part_avg": -7.5710739614994935,
+        "sd_part_avg": 9.268907031328785,
+        "loa_part_avg": [
+          -25.74,
+          10.6
+        ],
+        "sd_ba2007_repeated": 17.51720424116885,
+        "loa_ba2007_repeated": [
+          -41.86,
+          26.81
+        ],
+        "loa_shrinkage_pct": 47.1
+      },
+      "se_pct": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": 1.5287920065312872,
+        "bias_part_avg": 1.549556506402237,
+        "sd_part_avg": 3.6339929636904156,
+        "loa_part_avg": [
+          -5.57,
+          8.67
+        ],
+        "sd_ba2007_repeated": 5.912895127474069,
+        "loa_ba2007_repeated": [
+          -10.06,
+          13.12
+        ],
+        "loa_shrinkage_pct": 38.5
+      },
+      "rem_lat_min": {
+        "n_subjects": 47,
+        "n_nights": 245,
+        "bias_night_level": 3.5054421768707478,
+        "bias_part_avg": 2.462985477879095,
+        "sd_part_avg": 26.96902765938,
+        "loa_part_avg": [
+          -50.4,
+          55.32
+        ],
+        "sd_ba2007_repeated": 50.293801231275594,
+        "loa_ba2007_repeated": [
+          -95.07,
+          102.08
+        ],
+        "loa_shrinkage_pct": 46.4
+      },
+      "light_dur_min": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": 1.5331978319783188,
+        "bias_part_avg": 1.147931442080379,
+        "sd_part_avg": 28.81713619431646,
+        "loa_part_avg": [
+          -55.33,
+          57.63
+        ],
+        "sd_ba2007_repeated": 41.87561402681236,
+        "loa_ba2007_repeated": [
+          -80.54,
+          83.61
+        ],
+        "loa_shrinkage_pct": 31.2
+      },
+      "deep_dur_min": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": -1.3333333333333335,
+        "bias_part_avg": -0.7639986491050326,
+        "sd_part_avg": 24.99216094326765,
+        "loa_part_avg": [
+          -49.75,
+          48.22
+        ],
+        "sd_ba2007_repeated": 33.297017223681564,
+        "loa_ba2007_repeated": [
+          -66.6,
+          63.93
+        ],
+        "loa_shrinkage_pct": 24.9
+      },
+      "rem_dur_min": {
+        "n_subjects": 47,
+        "n_nights": 246,
+        "bias_night_level": 6.25,
+        "bias_part_avg": 6.070592705167175,
+        "sd_part_avg": 32.03300049205453,
+        "loa_part_avg": [
+          -56.71,
+          68.86
+        ],
+        "sd_ba2007_repeated": 44.228634266646914,
+        "loa_ba2007_repeated": [
+          -80.44,
+          92.94
+        ],
+        "loa_shrinkage_pct": 27.6
+      }
+    }
+  },
+  "latency_rerun_check": {
+    "Compact-BiGRU": {
+      "CPU_4T_fp32": {
+        "rerun_median_ms": 38.31,
+        "saved_csv_median_ms": 45.36,
+        "rel_diff_pct": -15.5
+      },
+      "CPU_4T_int8": {
+        "rerun_median_ms": 40.54,
+        "saved_csv_median_ms": 46.98,
+        "rel_diff_pct": -13.7
+      }
+    },
+    "Pyramid-Only-BiGRU": {
+      "CPU_4T_fp32": {
+        "rerun_median_ms": 30.44,
+        "saved_csv_median_ms": 29.91,
+        "rel_diff_pct": 1.8
+      },
+      "CPU_4T_int8": {
+        "rerun_median_ms": 30.89,
+        "saved_csv_median_ms": 30.23,
+        "rel_diff_pct": 2.2
+      }
+    }
+  },
+  "elapsed_sec": 113.9
+}
