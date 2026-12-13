@@ -1,0 +1,23 @@
+# Source-of-Truth Hierarchy & Discrepancy Reconciliation Ledger
+
+This audit enforces a strict 5-tier **Source-of-Truth Hierarchy**:
+
+1. **Tier 1 (Highest):** Original datasets (`BIDSleep v1.0.0`, `SleepAccel v1.0.0`) and their official documentation (`README.md`, `SHA256SUMS.txt`).
+2. **Tier 2:** Executed model implementations, data loaders, and training/evaluation source code.
+3. **Tier 3:** Saved model checkpoints (`*.pt`), prediction arrays, and run logs (`run_results/*.json`).
+4. **Tier 4:** Independent statistical & clinical recalculations (`FINAL_AUDIT_V3/scripts/`).
+5. **Tier 5 (Lowest):** Prior reports, PDFs, and manuscript drafts.
+
+Whenever lower tiers disagreed with higher tiers, the discrepancy was investigated and logged below rather than silently overwritten.
+
+| ID | Discrepancy / Finding | Prior Report / Draft Claim | Independently Verified Truth (Tier 1–4) | Root Cause & Disposition |
+|---|---|---|---|---|
+| **SOT-01** | BIDSleep dataset release version | Reports wrote `BIDSleep v1.0.1` | On-disk PhysioNet release folder is `...-1.0.0` (`v1.0.0`, DOI `10.13026/rees-1092`) | Naming drift in earlier summaries. Corrected to `v1.0.0` in `FINAL_AUDIT_V3`. |
+| **SOT-02** | BIDSleep raw stage mix copy error | Earlier PDF Table 1 listed `12.8% Wake / 24.1% REM` | Raw `expert_label` (253 nights, $N=47$ participant-avg): **`10.97% Wake, 44.51% Light, 18.55% Deep, 25.97% REM`**; cache (246 nights, pooled): **`10.83% / 44.20% / 18.91% / 26.06%`** | Confirmed `+2.0 / -2.0 pp` transcription error in earlier draft (note: code `5` in `labels.mat` is `Unknown`, not REM). Resolved. |
+| **SOT-03** | BIDSleep epoch count ambiguity | Some summaries cited `610,014` epochs without qualification | Exactly **`203,338`** unique valid 30-s epochs across 246 usable nights; `610,014 = 203,338 × 3 seeds` | Repeated seed evaluations are not independent dataset epochs. Clarified explicitly. |
+| **SOT-04** | GBDT training split discrepancy | Prior report implied GBDT used identical split structure to neural models | `run_part2_classical_gbm.py` L172 fits `HistGradientBoostingClassifier` on **`inner_train + inner_val`** (37–38 subjects) with random 15% epoch-level `validation_fraction` early stopping (outer test still strictly disjoint) | Protocol asymmetry favors GBDT (5 extra training subjects) yet GBDT still trails neural models by `-16.6 pp`. Disclosed transparently in `PIPELINE_AUDIT.md` & `BASELINE_AUDIT.md`. |
+| **SOT-05** | `SLAMSS-IFS` paper text vs. official repo | Song et al. paper text describes ~666k params with BiLSTM | Official `BIDSLabUMass/SLAMSS-IFS` repo (`SLAMSS_IFS_Model.py`) has **`5,465,768` params** (dominated by `cnn3` 4.64M) and uses **GRU** units throughout | Prioritized official repository code with `teacher_forcing_ratio=0.0` and circadian neutralization (`DEC-011`). Documented as a faithful repo-code adaptation, not an exact paper-text reproduction. |
+| **SOT-06** | `requirements.txt` vs. active `.venv` | `requirements.txt` lists unpinned packages including `torch-geometric` & `optuna` | Active `.venv` runs Python `3.14.7`, PyTorch `2.14.1+cu130`, CUDA `13.0`, and does **not** match unpinned `requirements.txt`; exact freeze is in `environment_lock.txt` | Documented exact environment drift and generated verified reproduction lockfile in `10_REPRODUCIBILITY/`. |
+| **SOT-07** | Non-inferiority margin provenance | Prior report tested `-1.50 pp` and `-2.00 pp` margins | Neither margin was prospectively preregistered prior to inspecting `EXP-021`/`EXP-030` results; `Baseline-BiGRU` vs. `SLAMSS-IFS` at `-1.50 pp` is test-sensitive (`p_boot=0.0175` vs. `p_Wilcoxon=0.0330`) | Explicitly classified as **post-hoc / exploratory** only; confirmatory non-inferiority is NOT claimed. |
+| **SOT-08** | Edge hardware & energy claims | Early drafts claimed 512 KiB MCU readiness and estimated TDP energy | Desktop Ryzen 7 7700 host CPU is NOT wearable edge hardware; full-night bidirectional GRU requires offline 10 h buffering; Linux RAPL is blocked (`PermissionError`, CVE-2020-8694) | MCU claim withdrawn; energy marked unmeasured (no TDP fabrication); profiled strictly as host-CPU compute bounds. |
+| **SOT-09** | `Pyramid-Only-BiGRU` post-hoc standing | `Pyramid-Only-BiGRU` achieves highest SleepAccel ensemble (`63.96%`) and BIDSleep (`66.92%`) among compact models | Discovered via post-hoc component decoupling after viewing multi-experiment BIDSleep/SleepAccel outputs; `+0.24 pp` BIDSleep gain vs. `Baseline-BiGRU` is non-significant | Explicitly labeled **exploratory** (subject to external winner's-curse risk across 18 evaluated models); not promoted retroactively as a confirmatory winner. |

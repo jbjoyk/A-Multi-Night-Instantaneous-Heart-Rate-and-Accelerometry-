@@ -1,0 +1,364 @@
+{
+  "environment": {
+    "python_version": "3.14.7 (main, Sep 24 2026, 17:58:18) [Clang 22.1.3 ]",
+    "python_short": "3.14.7",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "kernel": "7.0.0-44-generic",
+    "torch_version": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true,
+    "cudnn_version": 92400,
+    "gpu_count": 2,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060",
+        "total_mem_mib": 11902.8
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 3060",
+        "total_mem_mib": 11911.8
+      }
+    ],
+    "nvidia_smi": "0, NVIDIA GeForce RTX 3060, 12288 MiB, 595.112.07\n1, NVIDIA GeForce RTX 3060, 12288 MiB, 595.112.07",
+    "cpu_model": "AMD Ryzen 7 7700 8-Core Processor",
+    "cpu_logical_count": 16,
+    "ram_total_gib": 30.23,
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit_learn": "1.9.1",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2"
+    },
+    "rapl_check": "ERROR: Command '['bash', '-c', 'cat /sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj 2>&1']' returned non-zero exit status 1.",
+    "requirements_txt": "numpy\npandas\nscipy\nscikit-learn\ntqdm\ntorch\ntorch-geometric\nmatplotlib\nipykernel\npytest\noptuna"
+  },
+  "git": {
+    "branch": "main",
+    "head_commit": "1d87d13cb090e5442e9d6f9b8b3e29c071a97831",
+    "remote_url": "https://github.com/jbjoyk/A-Multi-Night-Instantaneous-Heart-Rate-and-Accelerometry-.git",
+    "total_commits": 126,
+    "recent_commits": [
+      "1d87d13 | 2026-12-07 09:44:30 +0600 | EXP-034: scrub internal model names and audit labels from formal report v2",
+      "abeb0d5 | 2026-12-07 09:32:47 +0600 | EXP-034: add Section 8 point-by-point review critique resolution table to report v2",
+      "7537451 | 2026-12-07 08:55:51 +0600 | EXP-034: formalize report v2 for external readers (add Abstract, self-contained protocol, remove internal audit jargon)",
+      "6269702 | 2026-12-04 10:34:17 +0600 | EXP-034: evaluate Official SLAMSS-IFS Dynamic INT8 (15 ckpts) and update report v2 + Supp S1",
+      "afde9b6 | 2026-12-04 09:47:24 +0600 | EXP-034: final polish on advisor report v2 (env lock, NI primary/sensitivity, Supp S1, SLAMSS-IFS INT8 note, GBDT footnote, FloatBarrier)",
+      "8415613 | 2026-12-04 01:43:47 +0600 | EXP-034: Fix final path line-wrap in Section 7 for zero overfull boxes",
+      "3fd684d | 2026-12-04 01:42:56 +0600 | EXP-034: Resolve EGM review findings (ACT-01..19), recompile clean PDF (83/83 PASS)",
+      "6e2c01b | 2026-12-04 01:29:23 +0600 | EXP-034: Add full 5-stage EGM Goldfish review and consolidated report for updated_benchmark_report_v2.tex",
+      "499205c | 2026-12-04 00:47:52 +0600 | EXP-034: Add verified updated_benchmark_report_v2 LaTeX and compiled PDF (83/83 PASS)",
+      "de39bb8 | 2026-12-03 23:23:15 +0600 | EXP-034: Evaluation-only reconciliation pass, BA plots, edge claim & reviewer responses (83/83 PASS)",
+      "4afdf2b | 2026-12-03 22:19:36 +0600 | EXP-034: Complete professor audit and supplementary experiment suite (Parts 1-2, 83/83 gate verified)",
+      "b1fb8e2 | 2026-12-03 00:40:46 +0600 | chore: add self-contained proof_bundle with SHA-256 manifest and remove staged scratch clutter",
+      "038e9bd | 2026-12-02 23:37:58 +0600 | chore: organize paper_reference_pack and archive LaTeX scratch files for author-led writing workflow",
+      "0256126 | 2026-11-28 22:05:46 +0600 | manuscript: assemble final IEEE J-BHI submission package, supplement, TRIPOD+AI checklist, and cover letter",
+      "3bc71dc | 2026-11-28 21:37:20 +0600 | feat(exp-034): complete 500-epoch compact convergence audit (60/60 runs)",
+      "c7d2d19 | 2026-11-28 17:16:58 +0600 | docs(prereg): lock EGM-resolved EXP-034 500-epoch compact convergence test",
+      "4294e77 | 2026-11-28 13:23:56 +0600 | audit: fix Addendum(v) param counts, validation subject counts, personalization framing, and EF-11 citation gate",
+      "ee69eab | 2026-11-28 07:27:57 +0600 | docs(EXP-031): reconcile recipe comparison table with code line citations and logs",
+      "aa70fc9 | 2026-11-27 17:39:03 +0600 | EXP-031/EXP-033: reconciliation tables, distribution statistics, addendum, and gate verification checks",
+      "296cc26 | 2026-11-27 09:10:50 +0600 | EXP-033 advisor audit fixes: medians/W-L-T, Holm p, CI error bars, claim rules, and SleepAccel N=31 verification",
+      "d58dc8c | 2026-11-26 23:47:44 +0600 | EXP-033 (DEC-046): ratify W100 personalization & SleepAccel eval; sync EXP-032/033 manuscripts & verifier",
+      "c1b7843 | 2026-11-26 22:44:31 +0600 | docs(prereg): lock EXP-033 W100 personalization and SleepAccel evaluation",
+      "906d594 | 2026-11-26 21:49:49 +0600 | EXP-032: complete <=1.5M high-accuracy benchmark, post-execution audit, and DEC-045 ratification",
+      "c103bd8 | 2026-11-26 12:40:54 +0600 | Patch EF-01..EF-07 across manuscripts, promote checks to HARD_FAIL, and recompile JBHI PDF",
+      "fbac9d9 | 2026-11-26 12:09:44 +0600 | Add read-only manuscript verification gate (Checks A-J) and facts/claim registries"
+    ],
+    "status_short": [
+      "M graphify-out/.graphify_build_state.json",
+      " M graphify-out/.graphify_labels.json.sig",
+      " M graphify-out/.graphify_labels.pending.json",
+      " M graphify-out/.graphify_partition_cache.json",
+      " M graphify-out/GRAPH_REPORT.md",
+      " M graphify-out/graph.html",
+      " M graphify-out/graph.json",
+      " M graphify-out/manifest.json",
+      "?? FINAL_AUDIT_V3/",
+      "?? author_report_bundle/MODEL_EQUATIONS_AND_SPECS_FOR_DIAGRAMS.md",
+      "?? author_report_bundle/separate_model_diagrams/",
+      "?? author_report_bundle/tables/table2b_exact_math_and_layers.csv",
+      "?? experiments/EXP-029/smoke_out/",
+      "?? experiments/EXP-030/run_results/",
+      "?? experiments/EXP-030/smoke_out/",
+      "?? experiments/EXP-031/run_results/",
+      "?? experiments/EXP-031/smoke_out/",
+      "?? experiments/EXP-034_professor_audit/report/updated_benchmark_report_v2.aux",
+      "?? experiments/EXP-034_professor_audit/report/updated_benchmark_report_v2.log",
+      "?? experiments/EXP-034_professor_audit/report/updated_benchmark_report_v2.out",
+      "?? figures/fig1_model_a_architecture.pdf",
+      "?? figures/fig1_model_a_architecture.png",
+      "?? paper_orchestra_out/latex_writeup/",
+      "?? paper_orchestra_out/raw_materials/",
+      "?? research_knowledge/updates/MANUSCRIPT_DRAFT_v2.0.pdf",
+      "?? scripts/audit_reviewer_items.py",
+      "?? scripts/generate_fig1_architecture.py",
+      "?? scripts/render_separate_arch_diagrams.py"
+    ]
+  },
+  "datasets": {
+    "bidsleep_raw_subject_dirs": 0,
+    "bidsleep_raw_subject_ids": [],
+    "bidsleep_cache_dir": "/home/rj2826/ai-research/sleep/sleepchannelnet_v8_preprocessing_audit_work_REAL/cache/prep_57738d534b",
+    "bidsleep_cache_npz_count": 246,
+    "sleepaccel_raw_dir_exists": true,
+    "sleepaccel_raw_hr_files": 31,
+    "sleepaccel_raw_motion_files": 31,
+    "sleepaccel_raw_label_files": 31,
+    "sleepaccel_prep_dir": "/home/rj2826/ai-research/sleep/02. A Multi-Night Instantaneous Heart Rate and Accelerometry Dataset with EEG Sleep Stage Labels/experiments/EXP-027/cache/preprocessed",
+    "sleepaccel_prep_npz_count": 31,
+    "fold_manifest_csv": "/home/rj2826/ai-research/sleep/02. A Multi-Night Instantaneous Heart Rate and Accelerometry Dataset with EEG Sleep Stage Labels/review_package/fold_manifests.csv",
+    "fold_manifest_sha256": "36d840207e937081655438a9aa4170a682cfb90e9bac3fb63c8ec0d9b15adfcf"
+  },
+  "file_counts": {
+    "python_files": 237,
+    "notebooks": 6,
+    "checkpoints_pt": 735,
+    "markdown_files": 549,
+    "csv_files": 229,
+    "json_files": 1119
+  },
+  "notebooks_list": [
+    "experiments/EXP-001/sleepchannelnet_protocol_patch_v2.ipynb",
+    "experiments/EXP-001/sleepchannelnet_protocol_patch_v2_UPDATED.ipynb",
+    "experiments/EXP-005/official_slamss_ifs/SLAMSS_IFS_Testing.ipynb",
+    "experiments/EXP-005/official_slamss_ifs/SLAMSS_IFS_Training_Example.ipynb",
+    "sleepchannelnet_protocol_patch_v2.ipynb",
+    "sleepchannelnet_protocol_patch_v2_UPDATED.ipynb"
+  ],
+  "checkpoints_by_dir": {
+    "experiments/EXP-005": 2,
+    "experiments/EXP-010/checkpoints_exp010": 10,
+    "experiments/EXP-011/checkpoints_exp011/seed_123": 10,
+    "experiments/EXP-011/checkpoints_exp011/seed_2024": 10,
+    "experiments/EXP-011/checkpoints_exp011/seed_42": 10,
+    "experiments/EXP-012": 3,
+    "experiments/EXP-013/EXP013_OUTPUTS/checkpoints": 12,
+    "experiments/EXP-014": 17,
+    "experiments/EXP-014/EXP014_RESULTS/checkpoints": 75,
+    "experiments/EXP-017/checkpoints": 6,
+    "experiments/EXP-018/checkpoints": 15,
+    "experiments/EXP-018/phase1_results/checkpoints": 18,
+    "experiments/EXP-019-EXPLORATORY/checkpoints": 16,
+    "experiments/EXP-021/checkpoints": 15,
+    "experiments/EXP-029/checkpoints/cnn_bigru_200k": 15,
+    "experiments/EXP-029/checkpoints/film_only": 15,
+    "experiments/EXP-029/checkpoints/full_v5": 15,
+    "experiments/EXP-029/checkpoints/full_v5_ce": 15,
+    "experiments/EXP-029/checkpoints/pyramid_only": 15,
+    "experiments/EXP-029/smoke_out/checkpoints/full_v5": 2,
+    "experiments/EXP-030/checkpoints/p1_100k": 15,
+    "experiments/EXP-030/checkpoints/p3_268k": 15,
+    "experiments/EXP-030/checkpoints/p4_404k": 15,
+    "experiments/EXP-030/checkpoints/p5_666k": 15,
+    "experiments/EXP-030/checkpoints/p6_1051k": 15,
+    "experiments/EXP-030/smoke_out/checkpoints/p1_100k": 1,
+    "experiments/EXP-030/smoke_out/checkpoints/p6_1051k": 1,
+    "experiments/EXP-031/checkpoints/P190": 15,
+    "experiments/EXP-031/checkpoints/W050": 15,
+    "experiments/EXP-031/checkpoints/W075": 15,
+    "experiments/EXP-031/checkpoints/W125": 15,
+    "experiments/EXP-031/checkpoints/W150": 15,
+    "experiments/EXP-031/checkpoints/W200": 15,
+    "experiments/EXP-031/checkpoints/W250": 15,
+    "experiments/EXP-031/runs/W100/checkpoints": 15,
+    "experiments/EXP-031/smoke_out/checkpoints/W050": 1,
+    "experiments/EXP-031/smoke_out/checkpoints/W250": 1,
+    "experiments/EXP-032/cache": 15,
+    "experiments/EXP-032/checkpoints": 45,
+    "experiments/EXP-034/checkpoints/W050_500ep": 15,
+    "experiments/EXP-034/checkpoints/W075_500ep": 15,
+    "experiments/EXP-034/checkpoints/W100_500ep": 15,
+    "experiments/EXP-034/checkpoints/p1_100k_500ep": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W100_L60/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W100_L600/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W100_acc_only/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W100_ihr_only/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W100_no_meta/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W_10k/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W_25k/checkpoints": 15,
+    "experiments/EXP-034_professor_audit/part2_runs/W_50k/checkpoints": 15
+  },
+  "live_model_parameters": {
+    "Compact-BiGRU (p1_100k)": {
+      "total_params": 98940,
+      "trainable_params": 98940,
+      "fp32_param_bytes": 395760,
+      "fp32_param_kib": 386.48,
+      "params_by_leaf_type": {
+        "Conv1d": 28224,
+        "GroupNorm": 480,
+        "Linear": 8692,
+        "LayerNorm": 440,
+        "GRU": 61104
+      },
+      "quant_eligible_linear_gru_params": 69796,
+      "quant_eligible_pct": 70.54
+    },
+    "Legacy-BiGRU (ModelA)": {
+      "total_params": 163940,
+      "trainable_params": 163940,
+      "fp32_param_bytes": 655760,
+      "fp32_param_kib": 640.39,
+      "params_by_leaf_type": {
+        "Conv1d": 49920,
+        "GroupNorm": 640,
+        "Linear": 14884,
+        "LayerNorm": 576,
+        "GRU": 97920
+      },
+      "quant_eligible_linear_gru_params": 112804,
+      "quant_eligible_pct": 68.81
+    },
+    "Baseline-BiGRU (W100)": {
+      "total_params": 163940,
+      "trainable_params": 163940,
+      "fp32_param_bytes": 655760,
+      "fp32_param_kib": 640.39,
+      "params_by_leaf_type": {
+        "Conv1d": 49920,
+        "GroupNorm": 640,
+        "Linear": 14884,
+        "LayerNorm": 576,
+        "GRU": 97920
+      },
+      "quant_eligible_linear_gru_params": 112804,
+      "quant_eligible_pct": 68.81
+    },
+    "FiLM-BiGRU (film_only)": {
+      "total_params": 172260,
+      "trainable_params": 172260,
+      "fp32_param_bytes": 689040,
+      "fp32_param_kib": 672.89,
+      "params_by_leaf_type": {
+        "Conv1d": 58240,
+        "GroupNorm": 640,
+        "Linear": 14884,
+        "LayerNorm": 576,
+        "GRU": 97920
+      },
+      "quant_eligible_linear_gru_params": 112804,
+      "quant_eligible_pct": 65.48
+    },
+    "Pyramid-Only-BiGRU (pyramid_only)": {
+      "total_params": 182468,
+      "trainable_params": 182468,
+      "fp32_param_bytes": 729872,
+      "fp32_param_kib": 712.77,
+      "params_by_leaf_type": {
+        "Conv1d": 49920,
+        "GroupNorm": 640,
+        "Linear": 33412,
+        "LayerNorm": 576,
+        "GRU": 97920
+      },
+      "quant_eligible_linear_gru_params": 131332,
+      "quant_eligible_pct": 71.98
+    },
+    "Pyramid-BiGRU (full_v5)": {
+      "total_params": 190788,
+      "trainable_params": 190788,
+      "fp32_param_bytes": 763152,
+      "fp32_param_kib": 745.27,
+      "params_by_leaf_type": {
+        "Conv1d": 58240,
+        "GroupNorm": 640,
+        "Linear": 33412,
+        "LayerNorm": 576,
+        "GRU": 97920
+      },
+      "quant_eligible_linear_gru_params": 131332,
+      "quant_eligible_pct": 68.84
+    },
+    "Parameter-Matched-BiGRU (P190)": {
+      "total_params": 190940,
+      "trainable_params": 190940,
+      "fp32_param_bytes": 763760,
+      "fp32_param_kib": 745.86,
+      "params_by_leaf_type": {
+        "Conv1d": 63072,
+        "GroupNorm": 720,
+        "Linear": 17332,
+        "LayerNorm": 616,
+        "GRU": 109200
+      },
+      "quant_eligible_linear_gru_params": 126532,
+      "quant_eligible_pct": 66.27
+    },
+    "SLAMSS-IFS (Official 5.47M)": {
+      "total_params": 5465768,
+      "trainable_params": 5465768,
+      "fp32_param_bytes": 21863072,
+      "fp32_param_kib": 21350.66,
+      "params_by_leaf_type": {
+        "GRU": 434976,
+        "Conv1d": 4991168,
+        "Linear": 39528
+      },
+      "quant_eligible_linear_gru_params": 474504,
+      "quant_eligible_pct": 8.68
+    },
+    "BiGRU-10k (W_10k)": {
+      "total_params": 10124,
+      "trainable_params": 10124,
+      "fp32_param_bytes": 40496,
+      "fp32_param_kib": 39.55,
+      "params_by_leaf_type": {
+        "Conv1d": 3264,
+        "GroupNorm": 160,
+        "Linear": 1044,
+        "LayerNorm": 136,
+        "GRU": 5520
+      },
+      "quant_eligible_linear_gru_params": 6564,
+      "quant_eligible_pct": 64.84
+    },
+    "BiGRU-25k (W_25k)": {
+      "total_params": 25060,
+      "trainable_params": 25060,
+      "fp32_param_bytes": 100240,
+      "fp32_param_kib": 97.89,
+      "params_by_leaf_type": {
+        "Conv1d": 7200,
+        "GroupNorm": 240,
+        "Linear": 2284,
+        "LayerNorm": 216,
+        "GRU": 15120
+      },
+      "quant_eligible_linear_gru_params": 17404,
+      "quant_eligible_pct": 69.45
+    },
+    "BiGRU-43k (W050)": {
+      "total_params": 43108,
+      "trainable_params": 43108,
+      "fp32_param_bytes": 172432,
+      "fp32_param_kib": 168.39,
+      "params_by_leaf_type": {
+        "Conv1d": 12672,
+        "GroupNorm": 320,
+        "Linear": 3908,
+        "LayerNorm": 288,
+        "GRU": 25920
+      },
+      "quant_eligible_linear_gru_params": 29828,
+      "quant_eligible_pct": 69.19
+    },
+    "BiGRU-50k (W_50k)": {
+      "total_params": 50388,
+      "trainable_params": 50388,
+      "fp32_param_bytes": 201552,
+      "fp32_param_kib": 196.83,
+      "params_by_leaf_type": {
+        "Conv1d": 12672,
+        "GroupNorm": 320,
+        "Linear": 4164,
+        "LayerNorm": 304,
+        "GRU": 32928
+      },
+      "quant_eligible_linear_gru_params": 37092,
+      "quant_eligible_pct": 73.61
+    }
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "bidsleep_raw": {
+    "raw_dir_name": "a-multi-night-instantaneous-heart-rate-and-accelerometry-dataset-with-eeg-sleep-stage-labels-1.0.0",
+    "top_level_files": [
+      "LICENSE.txt",
+      "README.md",
+      "SHA256SUMS.txt"
+    ],
+    "n_subjects": 47,
+    "n_recorded_nights": 253,
+    "nights_per_subject_min": 3,
+    "nights_per_subject_max": 7,
+    "raw_label_unique_values": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "raw_valid_epochs_total": 215914,
+    "raw_unlabeled_epochs_total": 2363,
+    "raw_pooled_stage_counts": {
+      "Wake": 23850,
+      "Light": 96295,
+      "Deep": 39908,
+      "REM": 55861
+    },
+    "raw_pooled_stage_pct": {
+      "Wake": 11.05,
+      "Light": 44.6,
+      "Deep": 18.48,
+      "REM": 25.87
+    },
+    "raw_participant_avg_stage_pct": {
+      "Wake": 10.97,
+      "Light": 44.51,
+      "Deep": 18.55,
+      "REM": 25.97
+    },
+    "raw_participant_sd_stage_pct": {
+      "Wake": 4.7,
+      "Light": 5.84,
+      "Deep": 5.43,
+      "REM": 5.19
+    },
+    "native_ihr_nights_measured": 253,
+    "native_ihr_median_dt_sec": 5.0,
+    "native_ihr_median_hz": 0.2,
+    "native_ihr_iqr_hz": 0.0,
+    "native_ihr_samples_per_30s": 6.0
+  },
+  "bidsleep_cache": {
+    "n_usable_nights": 246,
+    "n_unique_subjects": 47,
+    "excluded_nights_from_raw": [
+      "Bidslab08__7",
+      "Bidslab16__2",
+      "Bidslab34__1",
+      "Bidslab42__1",
+      "Bidslab42__3",
+      "Bidslab49__1",
+      "Bidslab60__1"
+    ],
+    "n_excluded_nights": 7,
+    "feature_shapes_C_by_S": [
+      [
+        13,
+        30
+      ]
+    ],
+    "total_epoch_slots": 211841,
+    "valid_epochs_total": 203338,
+    "invalid_or_unknown_epochs": 8503,
+    "valid_epochs_x3_seeds": 610014,
+    "pooled_stage_counts": {
+      "Wake": 22021,
+      "Light": 89885,
+      "Deep": 38444,
+      "REM": 52988
+    },
+    "pooled_stage_pct": {
+      "Wake": 10.83,
+      "Light": 44.2,
+      "Deep": 18.91,
+      "REM": 26.06
+    },
+    "participant_avg_stage_pct": {
+      "Wake": 10.78,
+      "Light": 43.94,
+      "Deep": 19.0,
+      "REM": 26.28
+    },
+    "per_night_ihr_median_range": [
+      -0.0004,
+      0.0005
+    ],
+    "per_night_acc_median_range": [
+      -0.0001,
+      0.0001
+    ]
+  },
+  "five_fold_splits": {
+    "fold_manifests_sha256": "36d840207e937081655438a9aa4170a682cfb90e9bac3fb63c8ec0d9b15adfcf",
+    "all_folds_strictly_disjoint": true,
+    "csv_matches_json_manifests": true,
+    "n_outer_test_total": 47,
+    "n_outer_test_unique": 47,
+    "exact_47_subject_partition": true,
+    "folds": {
+      "fold_1": {
+        "n_inner_train": 32,
+        "n_inner_val": 5,
+        "n_outer_test": 10,
+        "total": 47
+      },
+      "fold_2": {
+        "n_inner_train": 32,
+        "n_inner_val": 5,
+        "n_outer_test": 10,
+        "total": 47
+      },
+      "fold_3": {
+        "n_inner_train": 33,
+        "n_inner_val": 5,
+        "n_outer_test": 9,
+        "total": 47
+      },
+      "fold_4": {
+        "n_inner_train": 33,
+        "n_inner_val": 5,
+        "n_outer_test": 9,
+        "total": 47
+      },
+      "fold_5": {
+        "n_inner_train": 33,
+        "n_inner_val": 5,
+        "n_outer_test": 9,
+        "total": 47
+      }
+    }
+  },
+  "sleepaccel": {
+    "n_preprocessed_files": 31,
+    "excluded_subjects": [
+      "3509524",
+      "4018081",
+      "46343",
+      "5132496",
+      "759667",
+      "7749105"
+    ],
+    "cohorts": {
+      "qc_clean_n25": {
+        "n_subjects": 25,
+        "valid_epochs_total": 22633,
+        "invalid_epochs": 1184,
+        "pooled_stage_counts": {
+          "Wake": 1865,
+          "Light": 13069,
+          "Deep": 2507,
+          "REM": 5192
+        },
+        "pooled_stage_pct": {
+          "Wake": 8.24,
+          "Light": 57.74,
+          "Deep": 11.08,
+          "REM": 22.94
+        },
+        "participant_avg_stage_pct": {
+          "Wake": 8.35,
+          "Light": 57.53,
+          "Deep": 11.03,
+          "REM": 23.09
+        },
+        "zero_deep_subjects": [
+          "1455390"
+        ]
+      },
+      "all_N31": {
+        "n_subjects": 31,
+        "valid_epochs_total": 25138,
+        "invalid_epochs": 2073,
+        "pooled_stage_counts": {
+          "Wake": 2169,
+          "Light": 14233,
+          "Deep": 3189,
+          "REM": 5547
+        },
+        "pooled_stage_pct": {
+          "Wake": 8.63,
+          "Light": 56.62,
+          "Deep": 12.69,
+          "REM": 22.07
+        },
+        "participant_avg_stage_pct": {
+          "Wake": 9.53,
+          "Light": 55.77,
+          "Deep": 13.7,
+          "REM": 21.0
+        },
+        "zero_deep_subjects": [
+          "1455390"
+        ]
+      }
+    },
+    "qc_summary_rows": [
+      {
+        "subject_id": 1066528,
+        "n_epochs": 952,
+        "usable_frac": 0.8571428571428571,
+        "qc_pass": true,
+        "raw_hr_median": 59.0,
+        "raw_mag_median": 0.9930027022326192,
+        "cov_hr_mean": 0.9655112044817928,
+        "cov_mo_mean": 0.8581582633053222
+      },
+      {
+        "subject_id": 1360686,
+        "n_epochs": 968,
+        "usable_frac": 0.9545454545454546,
+        "qc_pass": true,
+        "raw_hr_median": 70.0,
+        "raw_mag_median": 1.0011212986373117,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.956404958677686
+      },
+      {
+        "subject_id": 1449548,
+        "n_epochs": 965,
+        "usable_frac": 0.917098445595855,
+        "qc_pass": true,
+        "raw_hr_median": 68.0,
+        "raw_mag_median": 1.0014506808447503,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.9271502590673576
+      },
+      {
+        "subject_id": 1455390,
+        "n_epochs": 990,
+        "usable_frac": 0.9646464646464646,
+        "qc_pass": true,
+        "raw_hr_median": 52.0,
+        "raw_mag_median": 1.0020615468607357,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 1818471,
+        "n_epochs": 988,
+        "usable_frac": 0.9696356275303644,
+        "qc_pass": true,
+        "raw_hr_median": 76.0,
+        "raw_mag_median": 1.0013636142335118,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 2598705,
+        "n_epochs": 983,
+        "usable_frac": 0.8555442522889115,
+        "qc_pass": true,
+        "raw_hr_median": 48.0,
+        "raw_mag_median": 0.998388918377756,
+        "cov_hr_mean": 0.9796541200406916,
+        "cov_mo_mean": 0.9027806035944388
+      },
+      {
+        "subject_id": 2638030,
+        "n_epochs": 969,
+        "usable_frac": 0.9762641898864808,
+        "qc_pass": true,
+        "raw_hr_median": 57.0,
+        "raw_mag_median": 0.9949100124412322,
+        "cov_hr_mean": 0.9982112143102856,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 3509524,
+        "n_epochs": 417,
+        "usable_frac": 1.0,
+        "qc_pass": false,
+        "raw_hr_median": 90.0,
+        "raw_mag_median": 0.9933711231446034,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 3997827,
+        "n_epochs": 977,
+        "usable_frac": 0.9805527123848516,
+        "qc_pass": true,
+        "raw_hr_median": 53.0,
+        "raw_mag_median": 1.000157515539242,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 4018081,
+        "n_epochs": 510,
+        "usable_frac": 0.9725490196078432,
+        "qc_pass": false,
+        "raw_hr_median": 63.0,
+        "raw_mag_median": 0.9950519187184635,
+        "cov_hr_mean": 0.9983006535947712,
+        "cov_mo_mean": 0.974313725490196
+      },
+      {
+        "subject_id": 4314139,
+        "n_epochs": 970,
+        "usable_frac": 0.990721649484536,
+        "qc_pass": true,
+        "raw_hr_median": 60.0,
+        "raw_mag_median": 0.9969234063554564,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 4426783,
+        "n_epochs": 980,
+        "usable_frac": 1.0,
+        "qc_pass": true,
+        "raw_hr_median": 56.0,
+        "raw_mag_median": 0.9943017587261692,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 46343,
+        "n_epochs": 567,
+        "usable_frac": 0.9770723104056436,
+        "qc_pass": false,
+        "raw_hr_median": 82.0,
+        "raw_mag_median": 0.9996399701167727,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 5132496,
+        "n_epochs": 465,
+        "usable_frac": 1.0,
+        "qc_pass": false,
+        "raw_hr_median": 82.0,
+        "raw_mag_median": 0.9955551783002172,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 5383425,
+        "n_epochs": 978,
+        "usable_frac": 0.803680981595092,
+        "qc_pass": true,
+        "raw_hr_median": 72.0,
+        "raw_mag_median": 0.9946277690599774,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 5498603,
+        "n_epochs": 759,
+        "usable_frac": 0.9776021080368906,
+        "qc_pass": true,
+        "raw_hr_median": 67.0,
+        "raw_mag_median": 0.9988665616877797,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.997364953886693
+      },
+      {
+        "subject_id": 5797046,
+        "n_epochs": 962,
+        "usable_frac": 0.976091476091476,
+        "qc_pass": true,
+        "raw_hr_median": 58.0,
+        "raw_mag_median": 1.0007189829632288,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 6220552,
+        "n_epochs": 982,
+        "usable_frac": 0.9725050916496945,
+        "qc_pass": true,
+        "raw_hr_median": 63.0,
+        "raw_mag_median": 0.9968395656965094,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 759667,
+        "n_epochs": 475,
+        "usable_frac": 0.9557894736842104,
+        "qc_pass": false,
+        "raw_hr_median": 64.0,
+        "raw_mag_median": 0.9923937953588092,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.9567719298245616
+      },
+      {
+        "subject_id": 7749105,
+        "n_epochs": 960,
+        "usable_frac": 0.1239583333333333,
+        "qc_pass": false,
+        "raw_hr_median": 71.0,
+        "raw_mag_median": 0.9958950036492102,
+        "cov_hr_mean": 0.7972916666666666,
+        "cov_mo_mean": 0.1364583333333333
+      },
+      {
+        "subject_id": 781756,
+        "n_epochs": 981,
+        "usable_frac": 0.99796126401631,
+        "qc_pass": true,
+        "raw_hr_median": 49.0,
+        "raw_mag_median": 0.9985043309783236,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.9972816853550798
+      },
+      {
+        "subject_id": 8000685,
+        "n_epochs": 965,
+        "usable_frac": 0.983419689119171,
+        "qc_pass": true,
+        "raw_hr_median": 68.0,
+        "raw_mag_median": 0.9993297909368012,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.9912607944732296
+      },
+      {
+        "subject_id": 8173033,
+        "n_epochs": 985,
+        "usable_frac": 0.9695431472081218,
+        "qc_pass": true,
+        "raw_hr_median": 66.0,
+        "raw_mag_median": 1.0012499775296382,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 8258170,
+        "n_epochs": 972,
+        "usable_frac": 0.9146090534979424,
+        "qc_pass": true,
+        "raw_hr_median": 54.0,
+        "raw_mag_median": 0.9979326498807424,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 844359,
+        "n_epochs": 949,
+        "usable_frac": 0.9441517386722866,
+        "qc_pass": true,
+        "raw_hr_median": 67.0,
+        "raw_mag_median": 0.997428703055296,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.9978925184404636
+      },
+      {
+        "subject_id": 8530312,
+        "n_epochs": 966,
+        "usable_frac": 0.9161490683229814,
+        "qc_pass": true,
+        "raw_hr_median": 60.0,
+        "raw_mag_median": 0.9972924563346992,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 0.935127674258109
+      },
+      {
+        "subject_id": 8686948,
+        "n_epochs": 971,
+        "usable_frac": 0.9835221421215242,
+        "qc_pass": true,
+        "raw_hr_median": 71.0,
+        "raw_mag_median": 0.9947132170077876,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 8692923,
+        "n_epochs": 965,
+        "usable_frac": 0.9699481865284976,
+        "qc_pass": true,
+        "raw_hr_median": 65.0,
+        "raw_mag_median": 0.9944275395827594,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 9106476,
+        "n_epochs": 975,
+        "usable_frac": 0.9856410256410256,
+        "qc_pass": true,
+        "raw_hr_median": 74.0,
+        "raw_mag_median": 1.001404291872233,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 9618981,
+        "n_epochs": 945,
+        "usable_frac": 0.9121693121693122,
+        "qc_pass": true,
+        "raw_hr_median": 61.0,
+        "raw_mag_median": 0.9961088429822764,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      },
+      {
+        "subject_id": 9961348,
+        "n_epochs": 720,
+        "usable_frac": 1.0,
+        "qc_pass": true,
+        "raw_hr_median": 53.0,
+        "raw_mag_median": 0.9934164754784311,
+        "cov_hr_mean": 1.0,
+        "cov_mo_mean": 1.0
+      }
+    ],
+    "raw_hr_median_hz": 0.2,
+    "git_provenance": {
+      "exp027_design_doc": "c4947de | 2026-11-22 23:14:01 +0600 | docs(prereg): lock EGM-resolved external validation spec for EXP-027 and EXP-028",
+      "exp027_inference_results": "bfdfae4 | 2026-11-23 00:49:00 +0600 | Stage D complete: EXP-019B, EXP-020, EXP-027/EXP-028 results & DEC-040/DEC-041 governance sync"
+    }
+  }
+}
