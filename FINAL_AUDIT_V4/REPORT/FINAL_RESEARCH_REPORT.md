@@ -112,6 +112,8 @@ All inferential statistics use the **participant** as the sole independent unit 
 - Mean-of-nights Macro-F1 per participant (`N = 47`): `Compact = 65.41%`, `SLAMSS = 66.16%`, `diff = -0.75 pp [-1.58, +0.04]`, $p = 0.1142$.
 - **Two-stage cluster bootstrap** (resampling participants, then resampling nights within participants): **`95% CI [-1.75, +0.25] pp`** (`+0.28 pp` wider than single-stage participant bootstrap, confirming `-1.50 pp` non-inferiority fails under cluster resampling too).
 
+Subject-level variance is high (inter-subject SD ~7.5 pp); the worst-performing subjects across all models consistently include Bidslab47 (40.7–48.9% Macro-F1) and Bidslab15 (42.6–44.6%).
+
 ![Figure 2: Participant-level paired Macro-F1 differences (`Model − SLAMSS-IFS`) with 95% bootstrap CIs across BIDSleep (`N = 47`, overlaying two-stage cluster bootstrap CI) and SleepAccel (`n = 25` QC-clean and `N = 31` sensitivity).](../FIGURES/fig_v4_02_paired_stats_and_cluster_ci.png)
 
 ---
