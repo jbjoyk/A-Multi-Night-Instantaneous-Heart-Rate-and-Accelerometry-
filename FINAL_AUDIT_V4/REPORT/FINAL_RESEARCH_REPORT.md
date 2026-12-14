@@ -1,13 +1,5 @@
 # FINAL RESEARCH REPORT: Parameter Scaling, Temporal Context, Cross-Cohort Generalization, Sensor-Dropout Dynamics, and Clinical Calibration in Compact Cardiorespiratory Sleep Staging
 
-**Report Type:** Comprehensive Independently Verified Technical Research Report (Advisor & Internal Evaluation Package — *Not a Manuscript Draft*)  
-**Audit Version:** `FINAL_AUDIT_V4` (builds non-destructively on locked `EXP-018`–`EXP-034` and `FINAL_AUDIT_V3` artifacts)  
-**Verification Date:** 2026-12-13  
-**Reproducibility Gate:** Locked repository gate `scripts/verify_manuscript_numbers.py` (`83/83 PASS`); V4 automated integrity gate [`06_verify_v4_integrity.py`](../EXPERIMENTS/06_verify_v4_integrity.py) → [`VERIFICATION_LOG_V4.md`](../LOGS/VERIFICATION_LOG_V4.md).  
-**Supporting Artifacts:** [`SUPPLEMENTARY_TABLES_V4.md`](../TABLES/SUPPLEMENTARY_TABLES_V4.md) (`Tables S1–S8`), [`FIGURES/`](../FIGURES/) (`fig_v4_01`–`fig_v4_08`), and raw CSV/JSON data in [`DATA/`](../DATA/).
-
----
-
 ## 1. Executive Research Summary
 
 This report synthesizes the complete experimental record, independent checkpoint reproduction, statistical verification, and four newly executed follow-up experiments (`FINAL_AUDIT_V4` Experiments A–D) investigating four-class sleep staging (Wake, Light [N1+N2], Deep [N3], REM) from wrist-worn instantaneous heart rate (IHR) and accelerometry.
