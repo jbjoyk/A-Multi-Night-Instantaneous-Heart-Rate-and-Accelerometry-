@@ -1,0 +1,154 @@
+{
+  "experiment": "EXP-037 Part 2 \u2014 Compact ONNX Loop Export for SLAMSS-IFS & BiGRU-10k..50k",
+  "environment": {
+    "python": "3.14.7",
+    "torch": "2.14.1+cu130",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  },
+  "exp035_unrolled_slamss_ifs": {
+    "file": "experiments/EXP-035_edge_onnx/bundle/slamss_ifs_fp32.onnx",
+    "size_bytes": 30499095,
+    "size_mib": 29.09,
+    "total_nodes": 62530,
+    "gru_nodes": 1206,
+    "loop_nodes": 0,
+    "host_1t_ms": 891.26,
+    "unrolling_cause": "export_and_verify_onnx.py::SLAMSSExportWrapper used a Python `for t in range(L):` loop traced with torch.onnx.export(..., dynamo=False), which statically unrolled all 1,200 autoregressive decoder steps into 1,200 static GRU + 1,200 Bahdanau Attention blocks (62,530 total nodes; 1,206 GRU nodes = 3 CNN BiGRU + 2 micro-GRU + 1 Encoder GRU + 1,200 Decoder GRU)."
+  },
+  "exp037_loop_slamss_ifs": {
+    "fp32": {
+      "file": "slamss_ifs_loop_fp32.onnx",
+      "sha256": "c844d06b58fdcc9c7a59883e2636b2c271b506bccc82c7037269fbdb7317ce4e",
+      "size_bytes": 22505578,
+      "size_mib": 21.46,
+      "total_nodes": 187,
+      "gru_nodes": 7,
+      "loop_nodes": 1,
+      "node_reduction_factor": 334.39,
+      "parity_vs_pytorch": {
+        "max_abs_logit_diff": 5.0067901611328125e-06,
+        "mean_abs_logit_diff": 1.188352712233609e-06,
+        "argmax_match_pct": 100.0
+      },
+      "host_1t_ms": 926.66,
+      "host_1t_speedup_vs_unrolled": 0.96
+    },
+    "int8": {
+      "exported": true,
+      "file": "slamss_ifs_loop_int8.onnx",
+      "sha256": "6d3b341bdf2c7ecbfde7ce84aba0b9302b016b1901945eefe9634bbcb41bc5ca",
+      "size_bytes": 22465362,
+      "size_mib": 21.42,
+      "quant_mode": "op_types=MatMul,Gemm;weight_type=QInt8",
+      "parity_vs_pytorch": {
+        "max_abs_logit_diff": 0.006172657012939453,
+        "mean_abs_logit_diff": 0.0014370862627401948,
+        "argmax_match_pct": 100.0
+      },
+      "host_1t_ms": 938.94
+    }
+  },
+  "small_bigru_models": [
+    {
+      "key": "bigru_10k",
+      "n_params": 10124,
+      "checkpoint": "experiments/EXP-034_professor_audit/part2_runs/W_10k/checkpoints/W_10k_fold1_seed42.pt",
+      "fp32": {
+        "file": "bigru_10k_fp32.onnx",
+        "sha256": "1e725f6f760c6bc503cc8901847f9273d5188665d5eb09933957dba24a4444c1",
+        "size_bytes": 75598,
+        "size_kib": 73.83,
+        "total_nodes": 191,
+        "gru_nodes": 2,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 3.2633543014526367e-06,
+          "mean_abs_logit_diff": 6.937499392734026e-07,
+          "argmax_match_pct": 100.0
+        },
+        "host_1t_ms": 8.19
+      },
+      "int8": {
+        "file": "bigru_10k_int8.onnx",
+        "sha256": "0c150b78c2cc00d51d85ee7da2094ae840ff3abcb24d9780fbf2195a7c75aafb",
+        "size_bytes": 96317,
+        "size_kib": 94.06,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.06027865409851074,
+          "mean_abs_logit_diff": 0.012130347080528736,
+          "argmax_match_pct": 99.33333333333333
+        },
+        "host_1t_ms": 18.68
+      }
+    },
+    {
+      "key": "bigru_25k",
+      "n_params": 25060,
+      "checkpoint": "experiments/EXP-034_professor_audit/part2_runs/W_25k/checkpoints/W_25k_fold1_seed42.pt",
+      "fp32": {
+        "file": "bigru_25k_fp32.onnx",
+        "sha256": "6dfda44b00fa9c2a0442d1ec4e424e706e2b542daf487e6076a82a99c4608b62",
+        "size_bytes": 135497,
+        "size_kib": 132.32,
+        "total_nodes": 191,
+        "gru_nodes": 2,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 2.5033950805664062e-06,
+          "mean_abs_logit_diff": 6.464246666837425e-07,
+          "argmax_match_pct": 100.0
+        },
+        "host_1t_ms": 13.14
+      },
+      "int8": {
+        "file": "bigru_25k_int8.onnx",
+        "sha256": "aeff32d74536d388f7399ce8ef50ecb86dddf2901b46cbfa095d961e058d8499",
+        "size_bytes": 140929,
+        "size_kib": 137.63,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.06306353211402893,
+          "mean_abs_logit_diff": 0.012859904207289219,
+          "argmax_match_pct": 100.0
+        },
+        "host_1t_ms": 27.99
+      }
+    },
+    {
+      "key": "bigru_50k",
+      "n_params": 50388,
+      "checkpoint": "experiments/EXP-034_professor_audit/part2_runs/W_50k/checkpoints/W_50k_fold1_seed42.pt",
+      "fp32": {
+        "file": "bigru_50k_fp32.onnx",
+        "sha256": "2839af518fcda5ffd6f254f5a8e2e6b39eddc6f4569bb7b0dfdb049c3ddf1053",
+        "size_bytes": 237008,
+        "size_kib": 231.45,
+        "total_nodes": 191,
+        "gru_nodes": 2,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 5.155801773071289e-06,
+          "mean_abs_logit_diff": 9.047211619872542e-07,
+          "argmax_match_pct": 100.0
+        },
+        "host_1t_ms": 18.88
+      },
+      "int8": {
+        "file": "bigru_50k_int8.onnx",
+        "sha256": "eaac303d630ba1083c8acf966849ee4f513bebe751d5a92d85a28eaa22b788aa",
+        "size_bytes": 220631,
+        "size_kib": 215.46,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.06162858009338379,
+          "mean_abs_logit_diff": 0.010005611926317215,
+          "argmax_match_pct": 99.5
+        },
+        "host_1t_ms": 36.72
+      }
+    }
+  ],
+  "android_rebenchmark": {
+    "bundle_dir": "experiments/EXP-037_engineering_fixes/android_rebench_bundle",
+    "device_target": "Infinix X6831 (MediaTek MT6769H aarch64, Termux + onnxruntime)",
+    "adb_transfer_cmd": "adb push experiments/EXP-037_engineering_fixes/android_rebench_bundle /sdcard/sleep_rebench && adb shell 'cp -r /sdcard/sleep_rebench ~/sleep_rebench'  # or in Termux: cp -r /sdcard/sleep_rebench ~/sleep_rebench",
+    "termux_benchmark_cmd": "cd ~/sleep_rebench && python bench_android_rebench.py --out ~/sleep_rebench/android_rebench_results.json 2>&1 | tee ~/sleep_rebench/rebench_live.log"
+  },
+  "elapsed_sec": 29.17
+}

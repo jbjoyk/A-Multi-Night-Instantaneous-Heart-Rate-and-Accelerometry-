@@ -1,0 +1,957 @@
+{
+  "strict_scoring_parity_gate": {
+    "passed": true,
+    "n_trimmed_previously_scored_epochs": 0,
+    "epoch_counts": {
+      "7749105": {
+        "n_scored_identical": 119,
+        "n_scored_obs_only": 119,
+        "active_sensor_len": 135,
+        "record_len": 960
+      },
+      "frac_0.0": {
+        "BIDSleep_N47_identical_epochs": 203338,
+        "BIDSleep_N47_obs_only_epochs": 203338,
+        "SleepAccel_n25_identical_epochs": 22633,
+        "SleepAccel_n25_obs_only_epochs": 22633
+      },
+      "frac_0.25": {
+        "BIDSleep_N47_identical_epochs": 156315,
+        "BIDSleep_N47_obs_only_epochs": 156315,
+        "SleepAccel_n25_identical_epochs": 16898,
+        "SleepAccel_n25_obs_only_epochs": 16898
+      },
+      "frac_0.5": {
+        "BIDSleep_N47_identical_epochs": 104168,
+        "BIDSleep_N47_obs_only_epochs": 104168,
+        "SleepAccel_n25_identical_epochs": 11093,
+        "SleepAccel_n25_obs_only_epochs": 11093
+      },
+      "frac_0.75": {
+        "BIDSleep_N47_identical_epochs": 51761,
+        "BIDSleep_N47_obs_only_epochs": 51761,
+        "SleepAccel_n25_identical_epochs": 5389,
+        "SleepAccel_n25_obs_only_epochs": 5389
+      },
+      "frac_0.864": {
+        "BIDSleep_N47_identical_epochs": 27964,
+        "BIDSleep_N47_obs_only_epochs": 27964,
+        "SleepAccel_n25_identical_epochs": 2789,
+        "SleepAccel_n25_obs_only_epochs": 2789
+      }
+    },
+    "note": "All valid labeled epochs across BIDSleep (N=47, 203,338 epochs), SleepAccel (n=25, 22,633 epochs), and SleepAccel 7749105 (119 epochs) have non-zero sensor coverage, so identical_epochs and observed_epochs_only masks are 100% identical (0 epochs removed)."
+  },
+  "subject_7749105_forensics": {
+    "Compact-BiGRU": {
+      "original_seq_len_N": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 21.43,
+          "macro_f1_present_classes_pct": 28.57,
+          "accuracy_pct": 25.21,
+          "kappa": 0.1775,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            32,
+            1,
+            0,
+            86
+          ],
+          "per_stage_f1_pct": [
+            85.71,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              30,
+              0,
+              0,
+              8
+            ],
+            [
+              2,
+              0,
+              0,
+              66
+            ],
+            [
+              0,
+              1,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 21.43,
+          "macro_f1_present_classes_pct": 28.57,
+          "accuracy_pct": 25.21,
+          "kappa": 0.1775,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            32,
+            1,
+            0,
+            86
+          ],
+          "per_stage_f1_pct": [
+            85.71,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              30,
+              0,
+              0,
+              8
+            ],
+            [
+              2,
+              0,
+              0,
+              66
+            ],
+            [
+              0,
+              1,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "fixed_sensor_active_len": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 39.54,
+          "macro_f1_present_classes_pct": 52.72,
+          "accuracy_pct": 58.82,
+          "kappa": 0.4189,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            37,
+            40,
+            0,
+            42
+          ],
+          "per_stage_f1_pct": [
+            93.33,
+            64.81,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              35,
+              0,
+              31
+            ],
+            [
+              0,
+              2,
+              0,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 39.54,
+          "macro_f1_present_classes_pct": 52.72,
+          "accuracy_pct": 58.82,
+          "kappa": 0.4189,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            37,
+            40,
+            0,
+            42
+          ],
+          "per_stage_f1_pct": [
+            93.33,
+            64.81,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              35,
+              0,
+              31
+            ],
+            [
+              0,
+              2,
+              0,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "Baseline-BiGRU": {
+      "original_seq_len_N": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 35.57,
+          "macro_f1_present_classes_pct": 47.42,
+          "accuracy_pct": 47.06,
+          "kappa": 0.3328,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            34,
+            24,
+            0,
+            61
+          ],
+          "per_stage_f1_pct": [
+            94.44,
+            47.83,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              34,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              22,
+              0,
+              46
+            ],
+            [
+              0,
+              2,
+              0,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 35.57,
+          "macro_f1_present_classes_pct": 47.42,
+          "accuracy_pct": 47.06,
+          "kappa": 0.3328,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            34,
+            24,
+            0,
+            61
+          ],
+          "per_stage_f1_pct": [
+            94.44,
+            47.83,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              34,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              22,
+              0,
+              46
+            ],
+            [
+              0,
+              2,
+              0,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "fixed_sensor_active_len": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 41.38,
+          "macro_f1_present_classes_pct": 55.18,
+          "accuracy_pct": 62.18,
+          "kappa": 0.4557,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            35,
+            44,
+            0,
+            40
+          ],
+          "per_stage_f1_pct": [
+            95.89,
+            69.64,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              39,
+              0,
+              29
+            ],
+            [
+              0,
+              2,
+              0,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 41.38,
+          "macro_f1_present_classes_pct": 55.18,
+          "accuracy_pct": 62.18,
+          "kappa": 0.4557,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            35,
+            44,
+            0,
+            40
+          ],
+          "per_stage_f1_pct": [
+            95.89,
+            69.64,
+            0.0,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              39,
+              0,
+              29
+            ],
+            [
+              0,
+              2,
+              0,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "Pyramid-Only-BiGRU": {
+      "original_seq_len_N": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 38.3,
+          "macro_f1_present_classes_pct": 51.07,
+          "accuracy_pct": 48.74,
+          "kappa": 0.3362,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            38,
+            26,
+            1,
+            54
+          ],
+          "per_stage_f1_pct": [
+            92.11,
+            46.81,
+            14.29,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              22,
+              0,
+              43
+            ],
+            [
+              0,
+              1,
+              1,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 38.3,
+          "macro_f1_present_classes_pct": 51.07,
+          "accuracy_pct": 48.74,
+          "kappa": 0.3362,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            38,
+            26,
+            1,
+            54
+          ],
+          "per_stage_f1_pct": [
+            92.11,
+            46.81,
+            14.29,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              22,
+              0,
+              43
+            ],
+            [
+              0,
+              1,
+              1,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "fixed_sensor_active_len": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 45.02,
+          "macro_f1_present_classes_pct": 60.03,
+          "accuracy_pct": 65.55,
+          "kappa": 0.4905,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            38,
+            46,
+            1,
+            34
+          ],
+          "per_stage_f1_pct": [
+            92.11,
+            73.68,
+            14.29,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              42,
+              0,
+              23
+            ],
+            [
+              0,
+              1,
+              1,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 45.02,
+          "macro_f1_present_classes_pct": 60.03,
+          "accuracy_pct": 65.55,
+          "kappa": 0.4905,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            38,
+            46,
+            1,
+            34
+          ],
+          "per_stage_f1_pct": [
+            92.11,
+            73.68,
+            14.29,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              42,
+              0,
+              23
+            ],
+            [
+              0,
+              1,
+              1,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "SLAMSS-IFS": {
+      "original_padded_L1200": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 50.32,
+          "macro_f1_present_classes_pct": 67.09,
+          "accuracy_pct": 68.91,
+          "kappa": 0.5418,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            41,
+            36,
+            42,
+            0
+          ],
+          "per_stage_f1_pct": [
+            88.61,
+            65.38,
+            47.27,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              2,
+              1,
+              0
+            ],
+            [
+              6,
+              34,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 50.32,
+          "macro_f1_present_classes_pct": 67.09,
+          "accuracy_pct": 68.91,
+          "kappa": 0.5418,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            41,
+            36,
+            42,
+            0
+          ],
+          "per_stage_f1_pct": [
+            88.61,
+            65.38,
+            47.27,
+            0.0
+          ],
+          "cm": [
+            [
+              35,
+              2,
+              1,
+              0
+            ],
+            [
+              6,
+              34,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "slamss_sensor_trimmed_unpadded": {
+        "identical_epochs": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 32.45,
+          "macro_f1_present_classes_pct": 43.27,
+          "accuracy_pct": 39.5,
+          "kappa": 0.2048,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            23,
+            23,
+            73,
+            0
+          ],
+          "per_stage_f1_pct": [
+            75.41,
+            24.18,
+            30.23,
+            0.0
+          ],
+          "cm": [
+            [
+              23,
+              12,
+              3,
+              0
+            ],
+            [
+              0,
+              11,
+              57,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "observed_epochs_only": {
+          "n_scored": 119,
+          "macro_f1_4class_pct": 32.45,
+          "macro_f1_present_classes_pct": 43.27,
+          "accuracy_pct": 39.5,
+          "kappa": 0.2048,
+          "true_counts": [
+            38,
+            68,
+            13,
+            0
+          ],
+          "pred_counts": [
+            23,
+            23,
+            73,
+            0
+          ],
+          "per_stage_f1_pct": [
+            75.41,
+            24.18,
+            30.23,
+            0.0
+          ],
+          "cm": [
+            [
+              23,
+              12,
+              3,
+              0
+            ],
+            [
+              0,
+              11,
+              57,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "slamss_ifs_tail_leakage_inspection": {
+    "code_audit": {
+      "file": "experiments/EXP-005/official_slamss_ifs/model/SLAMSS_IFS_Model.py",
+      "cnn_bilstm_packing": false,
+      "encoder_gru_packing": false,
+      "encoder_passes_t1199_hidden_to_decoder": true,
+      "bahdanau_attention_has_key_mask": false,
+      "decoder_attends_to_padded_tail_keys": true,
+      "summary": "Official SLAMSS_IFS_Model.py does NOT pack padded sequences or apply any attention mask. Padded/zero-tail epochs pass through CNN (3L BiGRU + multi-scale Conv1d), Encoder GRU (whose final hidden state at t=L-1=1199 initializes the Decoder), and Bahdanau Attention (unmasked F.softmax over all L=1200 encoder keys)."
+    },
+    "empirical_7749105": {
+      "label": "SleepAccel_7749105_orig_960ep",
+      "record_len_N": 960,
+      "padded_len_L": 1200,
+      "active_sensor_len": 135,
+      "total_zero_or_pad_tail_epochs": 1065,
+      "tail_fraction_of_L_pct": 88.75,
+      "mean_attn_mass_on_tail_pct": 31.13,
+      "max_attn_mass_on_tail_pct": 79.5,
+      "mean_attn_mass_on_record_zero_tail_pct": 24.2,
+      "mean_attn_mass_on_L1200_pad_pct": 6.93,
+      "encoder_h_active_end_vs_t1199_l2": 2.9638,
+      "encoder_h_active_end_vs_t1199_cos": 0.9468
+    },
+    "empirical_joint_tail_zero_example": [
+      {
+        "label": "SleepAccel_1066528_tail_0pct",
+        "record_len_N": 952,
+        "padded_len_L": 1200,
+        "active_sensor_len": 947,
+        "total_zero_or_pad_tail_epochs": 253,
+        "tail_fraction_of_L_pct": 21.08,
+        "mean_attn_mass_on_tail_pct": 2.54,
+        "max_attn_mass_on_tail_pct": 11.23,
+        "mean_attn_mass_on_record_zero_tail_pct": 0.15,
+        "mean_attn_mass_on_L1200_pad_pct": 2.39,
+        "encoder_h_active_end_vs_t1199_l2": 3.0481,
+        "encoder_h_active_end_vs_t1199_cos": 0.9452
+      },
+      {
+        "label": "SleepAccel_1066528_tail_50pct",
+        "record_len_N": 952,
+        "padded_len_L": 1200,
+        "active_sensor_len": 476,
+        "total_zero_or_pad_tail_epochs": 724,
+        "tail_fraction_of_L_pct": 60.33,
+        "mean_attn_mass_on_tail_pct": 31.78,
+        "max_attn_mass_on_tail_pct": 56.21,
+        "mean_attn_mass_on_record_zero_tail_pct": 29.11,
+        "mean_attn_mass_on_L1200_pad_pct": 2.67,
+        "encoder_h_active_end_vs_t1199_l2": 5.3044,
+        "encoder_h_active_end_vs_t1199_cos": 0.8187
+      },
+      {
+        "label": "SleepAccel_1066528_tail_86pct",
+        "record_len_N": 952,
+        "padded_len_L": 1200,
+        "active_sensor_len": 129,
+        "total_zero_or_pad_tail_epochs": 1071,
+        "tail_fraction_of_L_pct": 89.25,
+        "mean_attn_mass_on_tail_pct": 81.43,
+        "max_attn_mass_on_tail_pct": 93.59,
+        "mean_attn_mass_on_record_zero_tail_pct": 72.35,
+        "mean_attn_mass_on_L1200_pad_pct": 9.08,
+        "encoder_h_active_end_vs_t1199_l2": 3.3645,
+        "encoder_h_active_end_vs_t1199_cos": 0.9329
+      }
+    ]
+  },
+  "elapsed_sec": 3664.88
+}
