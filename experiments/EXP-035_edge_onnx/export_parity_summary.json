@@ -1,0 +1,351 @@
+{
+  "experiment": "EXP-035_edge_onnx",
+  "phase": "Phase 1 \u2014 ONNX Export, Parity Check & Android Bundle",
+  "seq_len": 1200,
+  "batch_size": 1,
+  "opset_version": 17,
+  "dynamo": false,
+  "sample_input_file": "bundle/sample_input_L1200.npz",
+  "sample_input_sha256": "c72b070b95ece4570c8ba10470c51e247f675229a76669c36601cd219bee9b45",
+  "sample_input_seed": 42,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.3"
+  },
+  "total_onnx_files": 12,
+  "models": [
+    {
+      "key": "compact_p1_100k",
+      "display_name": "p1_100k (Compact BiGRU)",
+      "input_kind": "split",
+      "n_params": 98940,
+      "checkpoint": "experiments/EXP-030/checkpoints/p1_100k/p1_100k_L1200_fold1_seed42.pt",
+      "checkpoint_sha256": "6839354fbe57ea6cdfcd56eaeb644f9714a17c680c47221d401b4c8aeb43c7fa",
+      "output_shape": [
+        1,
+        1200,
+        4
+      ],
+      "input_names": [
+        "x_ihr",
+        "x_accel",
+        "x_meta"
+      ],
+      "wrapper_vs_pytorch": {
+        "max_abs_logit_diff": 0.0,
+        "mean_abs_logit_diff": 0.0,
+        "argmax_match_pct": 100.0
+      },
+      "fp32": {
+        "file": "compact_p1_100k_fp32.onnx",
+        "sha256": "4df5559db83045e665bb16bc57918ec149cae7a359fd2c7631c3c6cdf172eb2f",
+        "size_bytes": 431386,
+        "size_kib": 421.28,
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 2.0265579223632812e-06,
+          "mean_abs_logit_diff": 5.171462476027955e-07,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "int8": {
+        "file": "compact_p1_100k_int8.onnx",
+        "sha256": "3d018af0604e6425809dc5ed7b0fcda71c478e1a4ee4bfff13ab188d2e16c5e5",
+        "size_bytes": 355245,
+        "size_kib": 346.92,
+        "size_ratio_vs_fp32": 0.8235,
+        "quant_mode": "default(Conv,MatMul,Gemm);weight_type=QInt8",
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.03899717330932617,
+          "mean_abs_logit_diff": 0.007756194099783897,
+          "argmax_match_pct": 99.66666666666667
+        },
+        "parity_vs_fp32_onnx": {
+          "max_abs_logit_diff": 0.038997769355773926,
+          "mean_abs_logit_diff": 0.007756279315799475,
+          "argmax_match_pct": 99.66666666666667
+        }
+      },
+      "export_elapsed_sec": 0.5
+    },
+    {
+      "key": "baseline_w100",
+      "display_name": "W100 (Baseline-BiGRU)",
+      "input_kind": "split",
+      "n_params": 163940,
+      "checkpoint": "experiments/EXP-031/runs/W100/checkpoints/W100_L1200_fold1_seed42.pt",
+      "checkpoint_sha256": "9cbf86756d8f8cb037f7a8b8afd69ba2d125bd4b32abb4bcc7f870b6ea0e124b",
+      "output_shape": [
+        1,
+        1200,
+        4
+      ],
+      "input_names": [
+        "x_ihr",
+        "x_accel",
+        "x_meta"
+      ],
+      "wrapper_vs_pytorch": {
+        "max_abs_logit_diff": 0.0,
+        "mean_abs_logit_diff": 0.0,
+        "argmax_match_pct": 100.0
+      },
+      "fp32": {
+        "file": "baseline_w100_fp32.onnx",
+        "sha256": "11238c6b9171fb5be58a5af2762751b1b8855e22a2bf7e158e1d6926e28db16e",
+        "size_bytes": 691567,
+        "size_kib": 675.36,
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 4.202127456665039e-06,
+          "mean_abs_logit_diff": 8.522133043697977e-07,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "int8": {
+        "file": "baseline_w100_int8.onnx",
+        "sha256": "3ed581e614b822ab28ad22cef25d727bef4d6d1deee4690dabcf104511040b9f",
+        "size_bytes": 532240,
+        "size_kib": 519.77,
+        "size_ratio_vs_fp32": 0.7696,
+        "quant_mode": "default(Conv,MatMul,Gemm);weight_type=QInt8",
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.039914608001708984,
+          "mean_abs_logit_diff": 0.00946458987891674,
+          "argmax_match_pct": 99.91666666666667
+        },
+        "parity_vs_fp32_onnx": {
+          "max_abs_logit_diff": 0.039913058280944824,
+          "mean_abs_logit_diff": 0.009464533999562263,
+          "argmax_match_pct": 99.91666666666667
+        }
+      },
+      "export_elapsed_sec": 0.46
+    },
+    {
+      "key": "pyramid_only",
+      "display_name": "Pyramid-Only-BiGRU",
+      "input_kind": "pyramid",
+      "n_params": 182468,
+      "checkpoint": "experiments/EXP-029/checkpoints/pyramid_only/pyramid_only_L1200_fold1_seed42.pt",
+      "checkpoint_sha256": "35318862d9047844744eb759f53dbc8835985ec6d2c90c8f14c67512e36c2ee2",
+      "output_shape": [
+        1,
+        1200,
+        4
+      ],
+      "input_names": [
+        "x_ihr",
+        "x_accel",
+        "x_meta"
+      ],
+      "wrapper_vs_pytorch": {
+        "max_abs_logit_diff": 0.0,
+        "mean_abs_logit_diff": 0.0,
+        "argmax_match_pct": 100.0
+      },
+      "fp32": {
+        "file": "pyramid_only_fp32.onnx",
+        "sha256": "7a6194d586a3ab90b581f9844af383f46ea4c99ace3ada40eeca6ab51a24f7fb",
+        "size_bytes": 762799,
+        "size_kib": 744.92,
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 3.039836883544922e-06,
+          "mean_abs_logit_diff": 5.065752475275076e-07,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "int8": {
+        "file": "pyramid_only_int8.onnx",
+        "sha256": "f253b2c2c025f4bdca6957c653286e8c87475213c1985c8e6210b64fb14e6af1",
+        "size_bytes": 545955,
+        "size_kib": 533.16,
+        "size_ratio_vs_fp32": 0.7157,
+        "quant_mode": "default(Conv,MatMul,Gemm);weight_type=QInt8",
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.04714830964803696,
+          "mean_abs_logit_diff": 0.008505838923156261,
+          "argmax_match_pct": 99.66666666666667
+        },
+        "parity_vs_fp32_onnx": {
+          "max_abs_logit_diff": 0.04714909940958023,
+          "mean_abs_logit_diff": 0.00850585661828518,
+          "argmax_match_pct": 99.66666666666667
+        }
+      },
+      "export_elapsed_sec": 0.4
+    },
+    {
+      "key": "pyramid_full_v5",
+      "display_name": "full_v5 (Pyramid-BiGRU)",
+      "input_kind": "pyramid",
+      "n_params": 190788,
+      "checkpoint": "experiments/EXP-029/checkpoints/full_v5/full_v5_L1200_fold1_seed42.pt",
+      "checkpoint_sha256": "9e0dd32254d2b52e7bcdc54c7472ca43a82c00a54a09859e82926385f545b83b",
+      "output_shape": [
+        1,
+        1200,
+        4
+      ],
+      "input_names": [
+        "x_ihr",
+        "x_accel",
+        "x_meta"
+      ],
+      "wrapper_vs_pytorch": {
+        "max_abs_logit_diff": 0.0,
+        "mean_abs_logit_diff": 0.0,
+        "argmax_match_pct": 100.0
+      },
+      "fp32": {
+        "file": "pyramid_full_v5_fp32.onnx",
+        "sha256": "bf9343e25842ea8edb3b3f5457c3c6506ab03825ce1db18d8bb7397531e9ea47",
+        "size_bytes": 798557,
+        "size_kib": 779.84,
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 1.5497207641601562e-06,
+          "mean_abs_logit_diff": 2.946293307104497e-07,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "int8": {
+        "file": "pyramid_full_v5_int8.onnx",
+        "sha256": "14877f92195e0fe5a58808f6dc2d195605e235b55886ebb6ce13b3f8b98bb4df",
+        "size_bytes": 559705,
+        "size_kib": 546.59,
+        "size_ratio_vs_fp32": 0.7009,
+        "quant_mode": "default(Conv,MatMul,Gemm);weight_type=QInt8",
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.0327305793762207,
+          "mean_abs_logit_diff": 0.0067108129151165485,
+          "argmax_match_pct": 99.25
+        },
+        "parity_vs_fp32_onnx": {
+          "max_abs_logit_diff": 0.0327305793762207,
+          "mean_abs_logit_diff": 0.0067108203656971455,
+          "argmax_match_pct": 99.25
+        }
+      },
+      "export_elapsed_sec": 0.42
+    },
+    {
+      "key": "param_matched_p190",
+      "display_name": "P190 (Param-Matched BiGRU)",
+      "input_kind": "split",
+      "n_params": 190940,
+      "checkpoint": "experiments/EXP-031/checkpoints/P190/P190_L1200_fold1_seed42.pt",
+      "checkpoint_sha256": "9cde8fd5d6c3da33b0db27f0c6b1c4db45b32c176f673d06e7d8d848818133a4",
+      "output_shape": [
+        1,
+        1200,
+        4
+      ],
+      "input_names": [
+        "x_ihr",
+        "x_accel",
+        "x_meta"
+      ],
+      "wrapper_vs_pytorch": {
+        "max_abs_logit_diff": 0.0,
+        "mean_abs_logit_diff": 0.0,
+        "argmax_match_pct": 100.0
+      },
+      "fp32": {
+        "file": "param_matched_p190_fp32.onnx",
+        "sha256": "2ae26e8f510a800a5b24daecfaa25d7a4217a1925d5ad27846ed96666a2e7f58",
+        "size_bytes": 799599,
+        "size_kib": 780.86,
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 4.887580871582031e-06,
+          "mean_abs_logit_diff": 1.532741180199082e-06,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "int8": {
+        "file": "param_matched_p190_int8.onnx",
+        "sha256": "3408201980cd21d6bb74a6a753d5e98e83ff068ba03b66eec99ab966b2e01759",
+        "size_bytes": 593688,
+        "size_kib": 579.77,
+        "size_ratio_vs_fp32": 0.7425,
+        "quant_mode": "default(Conv,MatMul,Gemm);weight_type=QInt8",
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.04302823543548584,
+          "mean_abs_logit_diff": 0.009701922535896301,
+          "argmax_match_pct": 100.0
+        },
+        "parity_vs_fp32_onnx": {
+          "max_abs_logit_diff": 0.04303222894668579,
+          "mean_abs_logit_diff": 0.009702869690954685,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "export_elapsed_sec": 0.51
+    },
+    {
+      "key": "slamss_ifs",
+      "display_name": "Official SLAMSS-IFS",
+      "input_kind": "slamss",
+      "n_params": 5465768,
+      "checkpoint": "experiments/EXP-021/checkpoints/slamss_ifs_official_L1200_fold1_seed42.pt",
+      "checkpoint_sha256": "5264ae1cf6715aa0f27f9b9affd69fdcc2c3a0d0d2d7826cffc1a81bb80d8e25",
+      "output_shape": [
+        1,
+        1200,
+        4
+      ],
+      "input_names": [
+        "x_signal",
+        "x_meta"
+      ],
+      "wrapper_vs_pytorch": {
+        "max_abs_logit_diff": 1.6689300537109375e-06,
+        "mean_abs_logit_diff": 4.080015685303806e-07,
+        "argmax_match_pct": 100.0
+      },
+      "fp32": {
+        "file": "slamss_ifs_fp32.onnx",
+        "sha256": "cc54c6a17ae0f3c04d21e035653b35eda931d3e77982fbdf4b42d1d052497a09",
+        "size_bytes": 30499095,
+        "size_kib": 29784.27,
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 5.0067901611328125e-06,
+          "mean_abs_logit_diff": 1.188352712233609e-06,
+          "argmax_match_pct": 100.0
+        }
+      },
+      "int8": {
+        "file": "slamss_ifs_int8.onnx",
+        "sha256": "90dde59793b0a3e8186d6b331e61042812bc80ef9c2c8da31abc09df0f427012",
+        "size_bytes": 19006287,
+        "size_kib": 18560.83,
+        "size_ratio_vs_fp32": 0.6232,
+        "quant_mode": "default(Conv,MatMul,Gemm);weight_type=QInt8",
+        "onnx_checker_passed": true,
+        "parity_vs_pytorch": {
+          "max_abs_logit_diff": 0.06393316388130188,
+          "mean_abs_logit_diff": 0.03547034040093422,
+          "argmax_match_pct": 99.91666666666667
+        },
+        "parity_vs_fp32_onnx": {
+          "max_abs_logit_diff": 0.06393253803253174,
+          "mean_abs_logit_diff": 0.0354701429605484,
+          "argmax_match_pct": 99.91666666666667
+        }
+      },
+      "export_elapsed_sec": 70.81
+    }
+  ]
+}
