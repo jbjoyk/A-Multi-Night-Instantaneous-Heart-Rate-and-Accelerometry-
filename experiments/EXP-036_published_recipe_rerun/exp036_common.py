@@ -63,9 +63,9 @@ def get_rng_state(device: torch.device) -> Dict[str, Any]:
 def set_rng_state(state: Dict[str, Any], device: torch.device) -> None:
     random.setstate(state["python"])
     np.random.set_state(state["numpy"])
-    torch.set_rng_state(state["torch_cpu"])
+    torch.set_rng_state(state["torch_cpu"].detach().to("cpu", dtype=torch.uint8))
     if device.type == "cuda" and "torch_cuda" in state:
-        torch.cuda.set_rng_state(state["torch_cuda"], device)
+        torch.cuda.set_rng_state(state["torch_cuda"].detach().to("cpu", dtype=torch.uint8), device)
 
 
 def assert_no_batchnorm(model: nn.Module, model_name: str) -> None:
