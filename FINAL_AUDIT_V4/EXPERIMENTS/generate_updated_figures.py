@@ -171,7 +171,7 @@ def make_fig1_pareto() -> None:
     c_pub_f1 = exp036["oof_best_ckpt_summary"]["compact_pub"]["macro_f1_mean"] * 100.0
     s_pub_f1 = exp036["oof_best_ckpt_summary"]["slamss_pub"]["macro_f1_mean"] * 100.0
     ax.scatter([98.94, 5465.768], [c_pub_f1, s_pub_f1], marker="*", s=105, color=C_AMBER,
-               edgecolors="#5D4037", linewidths=0.7, zorder=7, label="EXP-036 Pub. Recipe (BIDSleep)")
+               edgecolors="#5D4037", linewidths=0.7, zorder=7, label="Published-Recipe Rerun (BIDSleep)")
 
     ax.annotate("Compact\n(98.9k)", xy=(98.94, get_f1("Compact-BiGRU", "BIDSleep_N47", "OOF_3seed_mean")),
                 xytext=(48, 67.6), fontsize=6.9, fontweight="bold", color=C_BLUE,
@@ -187,7 +187,7 @@ def make_fig1_pareto() -> None:
     ax.set_ylim(56.2, 69.5)
     ax.set_xlabel("Parameters (Thousands, Log Scale)")
     ax.set_ylabel("Macro-F1 (%)")
-    ax.set_title("(A) Capacity Scaling & EXP-036 Recipe")
+    ax.set_title("(A) Capacity Scaling & Published Recipe")
     ax.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.5)
 
     # --- Panel B: On-Device Android ARM64 Latency Pareto (4T FP32, Median + Mean whisker for high CV) ---
@@ -340,7 +340,7 @@ def make_fig2_exp036() -> None:
     ax.set_xlim(-2.3, 8.6)
     ax.set_ylim(-0.6, len(rows) - 0.15)
     ax.set_xlabel("Paired Difference: Compact-BiGRU − SLAMSS-IFS (pp, N=47)")
-    ax.set_title("(A) EXP-036 Paired Bootstrap CIs vs. Rerun Rule")
+    ax.set_title("(A) Published-Recipe Paired CIs vs. Rerun Rule")
     ax.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.3)
 
     # --- Panel B: 500-epoch inner_val trajectories (5-fold mean +/- SD) ---
