@@ -1,0 +1,850 @@
+{
+  "experiment": "EXP-037 Part 3b \u2014 Saerens EM Implementation Unit Test & Empirical Source-Prior Check (CPU-Only)",
+  "device": "cpu",
+  "stage_order": [
+    "Wake",
+    "Light",
+    "Deep",
+    "REM"
+  ],
+  "target_prior_sleepaccel": [
+    0.0824,
+    0.5774,
+    0.1108,
+    0.2294
+  ],
+  "unit_test_calibrated_bayes": {
+    "passed": true,
+    "source_prior": [
+      0.1083,
+      0.442,
+      0.1891,
+      0.2606
+    ],
+    "target_prior_true": [
+      0.0824,
+      0.5774,
+      0.1108,
+      0.2294
+    ],
+    "exact_quadrature": {
+      "n_iters": 98,
+      "pi_est": [
+        0.0824,
+        0.577401,
+        0.1108,
+        0.229399
+      ],
+      "tv_error": 1.28e-06,
+      "max_abs_prior_error": 1.28e-06,
+      "weighted_mean_max_posterior_diff": 1.01e-06
+    },
+    "monte_carlo_saerens_em": {
+      "n_samples": 200000,
+      "seed": 42,
+      "n_iters": 52,
+      "pi_est": [
+        0.082516,
+        0.578701,
+        0.110414,
+        0.228368
+      ],
+      "tv_error": 0.001417,
+      "max_abs_prior_error": 0.001301,
+      "max_abs_posterior_diff_vs_bayes_oracle": 0.001685,
+      "mean_abs_posterior_diff_vs_bayes_oracle": 0.000503,
+      "pre_em": {
+        "macro_f1_pct": 62.7663,
+        "accuracy_pct": 68.0555,
+        "nll": 0.7317,
+        "brier": 0.438,
+        "ece": 0.0338
+      },
+      "post_em": {
+        "macro_f1_pct": 60.3232,
+        "accuracy_pct": 70.1655,
+        "nll": 0.6984,
+        "brier": 0.4138,
+        "ece": 0.0022
+      },
+      "bayes_oracle": {
+        "macro_f1_pct": 60.3596,
+        "accuracy_pct": 70.1615,
+        "nll": 0.6984,
+        "brier": 0.4137,
+        "ece": 0.0023
+      }
+    }
+  },
+  "bidsleep_empirical_source_prior_check": {
+    "Compact-BiGRU": {
+      "n_fold_seed_runs": 15,
+      "mean_T_val": 1.049,
+      "mean_pi_train_true": [
+        0.109,
+        0.443,
+        0.1896,
+        0.2585
+      ],
+      "mean_pi_inner_val_true": [
+        0.1034,
+        0.4353,
+        0.1848,
+        0.2765
+      ],
+      "mean_P_inner_val_raw": [
+        0.1171,
+        0.4115,
+        0.1947,
+        0.2768
+      ],
+      "mean_P_inner_val_cal": [
+        0.1192,
+        0.4094,
+        0.1946,
+        0.2768
+      ],
+      "mean_pi_oof_true": [
+        0.1086,
+        0.4413,
+        0.1893,
+        0.2608
+      ],
+      "mean_P_oof_raw": [
+        0.1202,
+        0.4173,
+        0.1841,
+        0.2784
+      ],
+      "rcc_light_skew_inner_val_pp": -2.39,
+      "rcc_light_skew_oof_pp": -2.41,
+      "raw_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.1106,
+          0.4728,
+          0.1192,
+          0.2973
+        ],
+        "mean_tv_err": 0.1108,
+        "mean_light_prior_err_pp": -10.46,
+        "macro_f1_pre_pct": 65.05,
+        "macro_f1_post_pct": 64.59,
+        "macro_f1_delta_pp": -0.47,
+        "accuracy_pre_pct": 68.49,
+        "accuracy_post_pct": 68.39,
+        "accuracy_delta_pp": -0.1,
+        "nll_pre": 0.7545,
+        "nll_post": 0.7602,
+        "nll_delta": 0.0057
+      },
+      "raw_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1171,
+          0.4115,
+          0.1947,
+          0.2768
+        ],
+        "mean_pi_est": [
+          0.0968,
+          0.5494,
+          0.1041,
+          0.2497
+        ],
+        "mean_tv_err": 0.0662,
+        "mean_light_prior_err_pp": -2.8,
+        "macro_f1_pre_pct": 65.05,
+        "macro_f1_post_pct": 64.44,
+        "macro_f1_delta_pp": -0.61,
+        "accuracy_pre_pct": 68.49,
+        "accuracy_post_pct": 70.31,
+        "accuracy_delta_pp": 1.82,
+        "nll_pre": 0.7545,
+        "nll_post": 0.7279,
+        "nll_delta": -0.0266
+      },
+      "raw_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1202,
+          0.4173,
+          0.1841,
+          0.2784
+        ],
+        "mean_pi_est": [
+          0.0947,
+          0.5376,
+          0.1125,
+          0.2552
+        ],
+        "mean_tv_err": 0.0465,
+        "mean_light_prior_err_pp": -3.98,
+        "macro_f1_pre_pct": 65.05,
+        "macro_f1_post_pct": 65.53,
+        "macro_f1_delta_pp": 0.47,
+        "accuracy_pre_pct": 68.49,
+        "accuracy_post_pct": 70.8,
+        "accuracy_delta_pp": 2.31,
+        "nll_pre": 0.7545,
+        "nll_post": 0.7182,
+        "nll_delta": -0.0363
+      },
+      "cal_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.1213,
+          0.4576,
+          0.1187,
+          0.3025
+        ],
+        "mean_tv_err": 0.1265,
+        "mean_light_prior_err_pp": -11.98,
+        "macro_f1_pre_pct": 65.05,
+        "macro_f1_post_pct": 63.77,
+        "macro_f1_delta_pp": -1.29,
+        "accuracy_pre_pct": 68.49,
+        "accuracy_post_pct": 67.35,
+        "accuracy_delta_pp": -1.14,
+        "nll_pre": 0.7566,
+        "nll_post": 0.7815,
+        "nll_delta": 0.025
+      },
+      "cal_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1192,
+          0.4094,
+          0.1946,
+          0.2768
+        ],
+        "mean_pi_est": [
+          0.0982,
+          0.5501,
+          0.102,
+          0.2496
+        ],
+        "mean_tv_err": 0.063,
+        "mean_light_prior_err_pp": -2.73,
+        "macro_f1_pre_pct": 65.05,
+        "macro_f1_post_pct": 64.68,
+        "macro_f1_delta_pp": -0.38,
+        "accuracy_pre_pct": 68.49,
+        "accuracy_post_pct": 70.58,
+        "accuracy_delta_pp": 2.09,
+        "nll_pre": 0.7566,
+        "nll_post": 0.7275,
+        "nll_delta": -0.0291
+      },
+      "cal_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1225,
+          0.4156,
+          0.184,
+          0.2779
+        ],
+        "mean_pi_est": [
+          0.0959,
+          0.5394,
+          0.1109,
+          0.2538
+        ],
+        "mean_tv_err": 0.0447,
+        "mean_light_prior_err_pp": -3.8,
+        "macro_f1_pre_pct": 65.05,
+        "macro_f1_post_pct": 65.54,
+        "macro_f1_delta_pp": 0.49,
+        "accuracy_pre_pct": 68.49,
+        "accuracy_post_pct": 70.95,
+        "accuracy_delta_pp": 2.46,
+        "nll_pre": 0.7566,
+        "nll_post": 0.7183,
+        "nll_delta": -0.0383
+      }
+    },
+    "Baseline-BiGRU": {
+      "n_fold_seed_runs": 15,
+      "mean_T_val": 1.0776,
+      "mean_pi_train_true": [
+        0.109,
+        0.443,
+        0.1896,
+        0.2585
+      ],
+      "mean_pi_inner_val_true": [
+        0.1034,
+        0.4353,
+        0.1848,
+        0.2765
+      ],
+      "mean_P_inner_val_raw": [
+        0.1139,
+        0.4193,
+        0.1899,
+        0.2769
+      ],
+      "mean_P_inner_val_cal": [
+        0.1172,
+        0.415,
+        0.1902,
+        0.2775
+      ],
+      "mean_pi_oof_true": [
+        0.1086,
+        0.4413,
+        0.1893,
+        0.2608
+      ],
+      "mean_P_oof_raw": [
+        0.1187,
+        0.4208,
+        0.1821,
+        0.2783
+      ],
+      "rcc_light_skew_inner_val_pp": -1.61,
+      "rcc_light_skew_oof_pp": -2.05,
+      "raw_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.1069,
+          0.4872,
+          0.1161,
+          0.2898
+        ],
+        "mean_tv_err": 0.1044,
+        "mean_light_prior_err_pp": -9.02,
+        "macro_f1_pre_pct": 65.12,
+        "macro_f1_post_pct": 64.52,
+        "macro_f1_delta_pp": -0.6,
+        "accuracy_pre_pct": 68.7,
+        "accuracy_post_pct": 68.75,
+        "accuracy_delta_pp": 0.05,
+        "nll_pre": 0.7541,
+        "nll_post": 0.7606,
+        "nll_delta": 0.0065
+      },
+      "raw_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1139,
+          0.4193,
+          0.1899,
+          0.2769
+        ],
+        "mean_pi_est": [
+          0.0985,
+          0.5386,
+          0.1075,
+          0.2555
+        ],
+        "mean_tv_err": 0.0756,
+        "mean_light_prior_err_pp": -3.88,
+        "macro_f1_pre_pct": 65.12,
+        "macro_f1_post_pct": 64.59,
+        "macro_f1_delta_pp": -0.53,
+        "accuracy_pre_pct": 68.7,
+        "accuracy_post_pct": 70.16,
+        "accuracy_delta_pp": 1.46,
+        "nll_pre": 0.7541,
+        "nll_post": 0.735,
+        "nll_delta": -0.0191
+      },
+      "raw_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1187,
+          0.4208,
+          0.1821,
+          0.2783
+        ],
+        "mean_pi_est": [
+          0.0935,
+          0.5371,
+          0.1123,
+          0.2571
+        ],
+        "mean_tv_err": 0.0489,
+        "mean_light_prior_err_pp": -4.03,
+        "macro_f1_pre_pct": 65.12,
+        "macro_f1_post_pct": 65.51,
+        "macro_f1_delta_pp": 0.39,
+        "accuracy_pre_pct": 68.7,
+        "accuracy_post_pct": 70.74,
+        "accuracy_delta_pp": 2.04,
+        "nll_pre": 0.7541,
+        "nll_post": 0.7204,
+        "nll_delta": -0.0337
+      },
+      "cal_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.1207,
+          0.4689,
+          0.1158,
+          0.2946
+        ],
+        "mean_tv_err": 0.124,
+        "mean_light_prior_err_pp": -10.85,
+        "macro_f1_pre_pct": 65.12,
+        "macro_f1_post_pct": 63.94,
+        "macro_f1_delta_pp": -1.19,
+        "accuracy_pre_pct": 68.7,
+        "accuracy_post_pct": 68.01,
+        "accuracy_delta_pp": -0.69,
+        "nll_pre": 0.7538,
+        "nll_post": 0.7749,
+        "nll_delta": 0.0211
+      },
+      "cal_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1172,
+          0.415,
+          0.1902,
+          0.2775
+        ],
+        "mean_pi_est": [
+          0.1009,
+          0.5386,
+          0.1049,
+          0.2555
+        ],
+        "mean_tv_err": 0.0744,
+        "mean_light_prior_err_pp": -3.88,
+        "macro_f1_pre_pct": 65.12,
+        "macro_f1_post_pct": 64.83,
+        "macro_f1_delta_pp": -0.29,
+        "accuracy_pre_pct": 68.7,
+        "accuracy_post_pct": 70.5,
+        "accuracy_delta_pp": 1.8,
+        "nll_pre": 0.7538,
+        "nll_post": 0.7314,
+        "nll_delta": -0.0224
+      },
+      "cal_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1224,
+          0.4172,
+          0.1823,
+          0.2781
+        ],
+        "mean_pi_est": [
+          0.0956,
+          0.5393,
+          0.1098,
+          0.2553
+        ],
+        "mean_tv_err": 0.0475,
+        "mean_light_prior_err_pp": -3.81,
+        "macro_f1_pre_pct": 65.12,
+        "macro_f1_post_pct": 65.53,
+        "macro_f1_delta_pp": 0.41,
+        "accuracy_pre_pct": 68.7,
+        "accuracy_post_pct": 70.98,
+        "accuracy_delta_pp": 2.28,
+        "nll_pre": 0.7538,
+        "nll_post": 0.7172,
+        "nll_delta": -0.0366
+      }
+    },
+    "Pyramid-Only-BiGRU": {
+      "n_fold_seed_runs": 15,
+      "mean_T_val": 1.048,
+      "mean_pi_train_true": [
+        0.109,
+        0.443,
+        0.1896,
+        0.2585
+      ],
+      "mean_pi_inner_val_true": [
+        0.1034,
+        0.4353,
+        0.1848,
+        0.2765
+      ],
+      "mean_P_inner_val_raw": [
+        0.1105,
+        0.4338,
+        0.1858,
+        0.2699
+      ],
+      "mean_P_inner_val_cal": [
+        0.1124,
+        0.4305,
+        0.1864,
+        0.2707
+      ],
+      "mean_pi_oof_true": [
+        0.1086,
+        0.4413,
+        0.1893,
+        0.2608
+      ],
+      "mean_P_oof_raw": [
+        0.1144,
+        0.4376,
+        0.1772,
+        0.2708
+      ],
+      "rcc_light_skew_inner_val_pp": -0.16,
+      "rcc_light_skew_oof_pp": -0.38,
+      "raw_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.0958,
+          0.5379,
+          0.1023,
+          0.264
+        ],
+        "mean_tv_err": 0.0795,
+        "mean_light_prior_err_pp": -3.95,
+        "macro_f1_pre_pct": 65.78,
+        "macro_f1_post_pct": 64.42,
+        "macro_f1_delta_pp": -1.36,
+        "accuracy_pre_pct": 69.77,
+        "accuracy_post_pct": 70.14,
+        "accuracy_delta_pp": 0.37,
+        "nll_pre": 0.7331,
+        "nll_post": 0.7346,
+        "nll_delta": 0.0016
+      },
+      "raw_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1105,
+          0.4338,
+          0.1858,
+          0.2699
+        ],
+        "mean_pi_est": [
+          0.092,
+          0.563,
+          0.1007,
+          0.2444
+        ],
+        "mean_tv_err": 0.0568,
+        "mean_light_prior_err_pp": -1.44,
+        "macro_f1_pre_pct": 65.78,
+        "macro_f1_post_pct": 64.78,
+        "macro_f1_delta_pp": -1.0,
+        "accuracy_pre_pct": 69.77,
+        "accuracy_post_pct": 71.11,
+        "accuracy_delta_pp": 1.34,
+        "nll_pre": 0.7331,
+        "nll_post": 0.7191,
+        "nll_delta": -0.014
+      },
+      "raw_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1144,
+          0.4376,
+          0.1772,
+          0.2708
+        ],
+        "mean_pi_est": [
+          0.0882,
+          0.5576,
+          0.1065,
+          0.2476
+        ],
+        "mean_tv_err": 0.0363,
+        "mean_light_prior_err_pp": -1.98,
+        "macro_f1_pre_pct": 65.78,
+        "macro_f1_post_pct": 65.55,
+        "macro_f1_delta_pp": -0.23,
+        "accuracy_pre_pct": 69.77,
+        "accuracy_post_pct": 71.48,
+        "accuracy_delta_pp": 1.71,
+        "nll_pre": 0.7331,
+        "nll_post": 0.7066,
+        "nll_delta": -0.0265
+      },
+      "cal_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.1028,
+          0.5295,
+          0.102,
+          0.2657
+        ],
+        "mean_tv_err": 0.0869,
+        "mean_light_prior_err_pp": -4.79,
+        "macro_f1_pre_pct": 65.78,
+        "macro_f1_post_pct": 64.22,
+        "macro_f1_delta_pp": -1.56,
+        "accuracy_pre_pct": 69.77,
+        "accuracy_post_pct": 69.92,
+        "accuracy_delta_pp": 0.15,
+        "nll_pre": 0.7338,
+        "nll_post": 0.7395,
+        "nll_delta": 0.0057
+      },
+      "cal_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1124,
+          0.4305,
+          0.1864,
+          0.2707
+        ],
+        "mean_pi_est": [
+          0.0928,
+          0.5629,
+          0.0998,
+          0.2445
+        ],
+        "mean_tv_err": 0.0557,
+        "mean_light_prior_err_pp": -1.45,
+        "macro_f1_pre_pct": 65.78,
+        "macro_f1_post_pct": 64.88,
+        "macro_f1_delta_pp": -0.9,
+        "accuracy_pre_pct": 69.77,
+        "accuracy_post_pct": 71.27,
+        "accuracy_delta_pp": 1.5,
+        "nll_pre": 0.7338,
+        "nll_post": 0.7172,
+        "nll_delta": -0.0166
+      },
+      "cal_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1166,
+          0.435,
+          0.1776,
+          0.2708
+        ],
+        "mean_pi_est": [
+          0.0895,
+          0.5587,
+          0.1052,
+          0.2467
+        ],
+        "mean_tv_err": 0.0356,
+        "mean_light_prior_err_pp": -1.87,
+        "macro_f1_pre_pct": 65.78,
+        "macro_f1_post_pct": 65.52,
+        "macro_f1_delta_pp": -0.26,
+        "accuracy_pre_pct": 69.77,
+        "accuracy_post_pct": 71.61,
+        "accuracy_delta_pp": 1.84,
+        "nll_pre": 0.7338,
+        "nll_post": 0.7056,
+        "nll_delta": -0.0282
+      }
+    },
+    "SLAMSS-IFS": {
+      "n_fold_seed_runs": 15,
+      "mean_T_val": 1.2405,
+      "mean_pi_train_true": [
+        0.109,
+        0.443,
+        0.1896,
+        0.2585
+      ],
+      "mean_pi_inner_val_true": [
+        0.1034,
+        0.4353,
+        0.1848,
+        0.2765
+      ],
+      "mean_P_inner_val_raw": [
+        0.1101,
+        0.4227,
+        0.1978,
+        0.2694
+      ],
+      "mean_P_inner_val_cal": [
+        0.1208,
+        0.4125,
+        0.1984,
+        0.2683
+      ],
+      "mean_pi_oof_true": [
+        0.1086,
+        0.4413,
+        0.1893,
+        0.2608
+      ],
+      "mean_P_oof_raw": [
+        0.1127,
+        0.4355,
+        0.1938,
+        0.258
+      ],
+      "rcc_light_skew_inner_val_pp": -1.26,
+      "rcc_light_skew_oof_pp": -0.59,
+      "raw_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.0941,
+          0.5414,
+          0.1261,
+          0.2384
+        ],
+        "mean_tv_err": 0.0743,
+        "mean_light_prior_err_pp": -3.6,
+        "macro_f1_pre_pct": 66.02,
+        "macro_f1_post_pct": 65.22,
+        "macro_f1_delta_pp": -0.8,
+        "accuracy_pre_pct": 69.96,
+        "accuracy_post_pct": 70.6,
+        "accuracy_delta_pp": 0.64,
+        "nll_pre": 0.7562,
+        "nll_post": 0.7486,
+        "nll_delta": -0.0076
+      },
+      "raw_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1101,
+          0.4227,
+          0.1978,
+          0.2694
+        ],
+        "mean_pi_est": [
+          0.0895,
+          0.5757,
+          0.1156,
+          0.2192
+        ],
+        "mean_tv_err": 0.0593,
+        "mean_light_prior_err_pp": -0.17,
+        "macro_f1_pre_pct": 66.02,
+        "macro_f1_post_pct": 64.66,
+        "macro_f1_delta_pp": -1.37,
+        "accuracy_pre_pct": 69.96,
+        "accuracy_post_pct": 71.05,
+        "accuracy_delta_pp": 1.09,
+        "nll_pre": 0.7562,
+        "nll_post": 0.74,
+        "nll_delta": -0.0162
+      },
+      "raw_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1127,
+          0.4355,
+          0.1938,
+          0.258
+        ],
+        "mean_pi_est": [
+          0.0891,
+          0.5538,
+          0.1204,
+          0.2367
+        ],
+        "mean_tv_err": 0.0394,
+        "mean_light_prior_err_pp": -2.36,
+        "macro_f1_pre_pct": 66.02,
+        "macro_f1_post_pct": 65.93,
+        "macro_f1_delta_pp": -0.09,
+        "accuracy_pre_pct": 69.96,
+        "accuracy_post_pct": 71.45,
+        "accuracy_delta_pp": 1.49,
+        "nll_pre": 0.7562,
+        "nll_post": 0.7253,
+        "nll_delta": -0.0309
+      },
+      "cal_with_pi_train": {
+        "mean_pi_src_used": [
+          0.109,
+          0.443,
+          0.1896,
+          0.2585
+        ],
+        "mean_pi_est": [
+          0.1367,
+          0.4881,
+          0.1316,
+          0.2436
+        ],
+        "mean_tv_err": 0.1256,
+        "mean_light_prior_err_pp": -8.93,
+        "macro_f1_pre_pct": 66.02,
+        "macro_f1_post_pct": 63.36,
+        "macro_f1_delta_pp": -2.67,
+        "accuracy_pre_pct": 69.96,
+        "accuracy_post_pct": 67.96,
+        "accuracy_delta_pp": -2.0,
+        "nll_pre": 0.7436,
+        "nll_post": 0.7865,
+        "nll_delta": 0.0428
+      },
+      "cal_with_mean_P_inner_val": {
+        "mean_pi_src_used": [
+          0.1208,
+          0.4125,
+          0.1984,
+          0.2683
+        ],
+        "mean_pi_est": [
+          0.0958,
+          0.583,
+          0.1083,
+          0.2129
+        ],
+        "mean_tv_err": 0.0556,
+        "mean_light_prior_err_pp": 0.56,
+        "macro_f1_pre_pct": 66.02,
+        "macro_f1_post_pct": 64.24,
+        "macro_f1_delta_pp": -1.78,
+        "accuracy_pre_pct": 69.96,
+        "accuracy_post_pct": 71.42,
+        "accuracy_delta_pp": 1.47,
+        "nll_pre": 0.7436,
+        "nll_post": 0.7196,
+        "nll_delta": -0.024
+      },
+      "cal_with_mean_P_oof_oracle": {
+        "mean_pi_src_used": [
+          0.1235,
+          0.4244,
+          0.1944,
+          0.2577
+        ],
+        "mean_pi_est": [
+          0.0955,
+          0.5581,
+          0.1141,
+          0.2323
+        ],
+        "mean_tv_err": 0.0368,
+        "mean_light_prior_err_pp": -1.93,
+        "macro_f1_pre_pct": 66.02,
+        "macro_f1_post_pct": 65.49,
+        "macro_f1_delta_pp": -0.53,
+        "accuracy_pre_pct": 69.96,
+        "accuracy_post_pct": 71.73,
+        "accuracy_delta_pp": 1.77,
+        "nll_pre": 0.7436,
+        "nll_post": 0.7046,
+        "nll_delta": -0.039
+      }
+    }
+  },
+  "elapsed_sec": 457.99
+}
