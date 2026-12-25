@@ -308,7 +308,8 @@
           "verdict_ni_1p50": "INCONCLUSIVE"
         }
       }
-    }
+    },
+    "rng_consistency_note": "Using np.random.default_rng(42) (as in FINAL_AUDIT_V3/V4 PAIRED_COMPARISONS.csv and Figure 3) yields 3-seed Macro-F1 95% CI [-1.57, +0.15] pp; np.random.RandomState(42) yields [-1.56, +0.16] pp (0.01 pp Monte Carlo RNG difference). The report standardizes on [-1.57, +0.15] pp throughout to match Figure 3 and Supplementary Table S5."
   },
   "check3_upstream_notebook_z_mask_audit": {
     "files_inspected": [
@@ -497,6 +498,255 @@
       "time_to_best_exact_compact_orig": 18.76,
       "time_to_best_mean_x_mean_compact_pub": 10.63,
       "time_to_best_mean_x_mean_compact_orig": 18.74
+    },
+    "patience_25_early_stopping": {
+      "slamss_pub": {
+        "stop_epochs_patience25": [
+          88,
+          69,
+          86,
+          58,
+          87
+        ],
+        "mean_time_to_stop_min_per_fold": 180.74,
+        "sum_5fold_time_to_stop_hr": 15.06
+      },
+      "compact_pub": {
+        "stop_epochs_patience25": [
+          307,
+          149,
+          284,
+          221,
+          295
+        ],
+        "mean_time_to_stop_min_per_fold": 12.84,
+        "sum_5fold_time_to_stop_hr": 1.07
+      },
+      "compact_orig": {
+        "stop_epochs_patience25": [
+          126,
+          138,
+          180,
+          168,
+          129
+        ],
+        "mean_time_to_stop_min_per_fold": 7.86,
+        "sum_5fold_time_to_stop_hr": 0.65
+      },
+      "speedup_ratio_patience25_compact_pub": 14.08,
+      "speedup_ratio_patience25_compact_orig": 22.99
     }
+  },
+  "check5_sleepaccel_em_observed_priors": {
+    "stage_order": [
+      "Wake",
+      "Light",
+      "Deep",
+      "REM"
+    ],
+    "bidsleep_pi_src_pct": [
+      10.83,
+      44.2,
+      18.91,
+      26.06
+    ],
+    "sleepaccel_n25_true_prior_pct": [
+      8.24,
+      57.74,
+      11.08,
+      22.94
+    ],
+    "models": {
+      "Compact-BiGRU": {
+        "raw_mean_pred_prob_pct": [
+          7.99,
+          39.57,
+          19.1,
+          33.34
+        ],
+        "em_cohort_est_prior_pct": [
+          6.09,
+          26.37,
+          22.34,
+          45.2
+        ],
+        "em_cohort_tv_err": 0.3353,
+        "uncalibrated": {
+          "macro_f1_pct": 62.51,
+          "accuracy_pct": 67.52,
+          "nll": 0.7407
+        },
+        "unsupervised_em_cohort": {
+          "macro_f1_pct": 54.8,
+          "accuracy_pct": 56.35,
+          "nll": 0.9828
+        },
+        "em_with_empirical_pi_val_est_prior_pct": [
+          5.08,
+          33.96,
+          20.36,
+          40.6
+        ],
+        "em_with_empirical_pi_val_tv_err": 0.2695,
+        "em_with_empirical_pi_val_metrics": {
+          "macro_f1_pct": 58.58,
+          "accuracy_pct": 62.15,
+          "nll": 0.8539
+        }
+      },
+      "Baseline-BiGRU": {
+        "raw_mean_pred_prob_pct": [
+          7.95,
+          39.88,
+          17.66,
+          34.51
+        ],
+        "em_cohort_est_prior_pct": [
+          5.88,
+          28.77,
+          19.19,
+          46.16
+        ],
+        "em_cohort_tv_err": 0.3133,
+        "uncalibrated": {
+          "macro_f1_pct": 62.93,
+          "accuracy_pct": 67.94,
+          "nll": 0.7276
+        },
+        "unsupervised_em_cohort": {
+          "macro_f1_pct": 56.76,
+          "accuracy_pct": 58.89,
+          "nll": 0.9372
+        },
+        "em_with_empirical_pi_val_est_prior_pct": [
+          5.19,
+          34.04,
+          18.19,
+          42.58
+        ],
+        "em_with_empirical_pi_val_tv_err": 0.2675,
+        "em_with_empirical_pi_val_metrics": {
+          "macro_f1_pct": 59.26,
+          "accuracy_pct": 62.99,
+          "nll": 0.849
+        }
+      },
+      "Pyramid-Only-BiGRU": {
+        "raw_mean_pred_prob_pct": [
+          7.37,
+          42.08,
+          19.13,
+          31.42
+        ],
+        "em_cohort_est_prior_pct": [
+          4.69,
+          35.65,
+          20.95,
+          38.72
+        ],
+        "em_cohort_tv_err": 0.2565,
+        "uncalibrated": {
+          "macro_f1_pct": 63.96,
+          "accuracy_pct": 69.98,
+          "nll": 0.7021
+        },
+        "unsupervised_em_cohort": {
+          "macro_f1_pct": 59.96,
+          "accuracy_pct": 64.66,
+          "nll": 0.8193
+        },
+        "em_with_empirical_pi_val_est_prior_pct": [
+          4.45,
+          37.69,
+          20.79,
+          37.07
+        ],
+        "em_with_empirical_pi_val_tv_err": 0.2384,
+        "em_with_empirical_pi_val_metrics": {
+          "macro_f1_pct": 60.72,
+          "accuracy_pct": 66.07,
+          "nll": 0.7954
+        }
+      },
+      "SLAMSS-IFS": {
+        "raw_mean_pred_prob_pct": [
+          7.46,
+          41.74,
+          19.62,
+          31.18
+        ],
+        "em_cohort_est_prior_pct": [
+          5.19,
+          35.66,
+          21.56,
+          37.58
+        ],
+        "em_cohort_tv_err": 0.2512,
+        "uncalibrated": {
+          "macro_f1_pct": 62.8,
+          "accuracy_pct": 69.24,
+          "nll": 0.7296
+        },
+        "unsupervised_em_cohort": {
+          "macro_f1_pct": 58.65,
+          "accuracy_pct": 64.0,
+          "nll": 0.8395
+        },
+        "em_with_empirical_pi_val_est_prior_pct": [
+          4.84,
+          39.76,
+          20.12,
+          35.27
+        ],
+        "em_with_empirical_pi_val_tv_err": 0.2138,
+        "em_with_empirical_pi_val_metrics": {
+          "macro_f1_pct": 60.23,
+          "accuracy_pct": 66.98,
+          "nll": 0.7873
+        }
+      }
+    }
+  },
+  "check6_compact_seed42_coincidence_audit": {
+    "exp030_unified_p1_100k_seed42_macro_f1_pct": 66.873485,
+    "exp036_compact_orig_seed42_macro_f1_pct": 66.874544,
+    "exp030_unified_p1_100k_seed42_accuracy_pct": 68.049557,
+    "exp036_compact_orig_seed42_accuracy_pct": 68.031101,
+    "per_subject_abs_diff_mean_pp": 1.3241,
+    "per_subject_abs_diff_max_pp": 3.9592,
+    "exact_subject_matches_out_of_47": 0,
+    "confirmed_distinct_locked_unified_checkpoints": true,
+    "fold_checkpoint_provenance": [
+      {
+        "fold": 1,
+        "best_epoch": 90,
+        "sha256_prefix": "6839354fbe57",
+        "exp036_orig_best_epoch": 101
+      },
+      {
+        "fold": 2,
+        "best_epoch": 97,
+        "sha256_prefix": "ad8e6cae6a9b",
+        "exp036_orig_best_epoch": 113
+      },
+      {
+        "fold": 3,
+        "best_epoch": 99,
+        "sha256_prefix": "d6ce2e047822",
+        "exp036_orig_best_epoch": 155
+      },
+      {
+        "fold": 4,
+        "best_epoch": 56,
+        "sha256_prefix": "b7f2f4c05c02",
+        "exp036_orig_best_epoch": 143
+      },
+      {
+        "fold": 5,
+        "best_epoch": 100,
+        "sha256_prefix": "eb45970342b8",
+        "exp036_orig_best_epoch": 104
+      }
+    ]
   }
 }

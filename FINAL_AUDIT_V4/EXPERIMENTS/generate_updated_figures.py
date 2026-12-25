@@ -171,7 +171,7 @@ def make_fig1_pareto() -> None:
     c_pub_f1 = exp036["oof_best_ckpt_summary"]["compact_pub"]["macro_f1_mean"] * 100.0
     s_pub_f1 = exp036["oof_best_ckpt_summary"]["slamss_pub"]["macro_f1_mean"] * 100.0
     ax.scatter([98.94, 5465.768], [c_pub_f1, s_pub_f1], marker="*", s=105, color=C_AMBER,
-               edgecolors="#5D4037", linewidths=0.7, zorder=7, label="Published-Recipe Rerun (BIDSleep)")
+               edgecolors="#5D4037", linewidths=0.7, zorder=7, label="Paper-Text Recipe Rerun (BIDSleep)")
 
     ax.annotate("Compact\n(98.9k)", xy=(98.94, get_f1("Compact-BiGRU", "BIDSleep_N47", "OOF_3seed_mean")),
                 xytext=(48, 67.6), fontsize=6.9, fontweight="bold", color=C_BLUE,
@@ -187,7 +187,7 @@ def make_fig1_pareto() -> None:
     ax.set_ylim(56.2, 69.5)
     ax.set_xlabel("Parameters (Thousands, Log Scale)")
     ax.set_ylabel("Macro-F1 (%)")
-    ax.set_title("(A) Capacity Scaling & Published Recipe")
+    ax.set_title("(A) Capacity Scaling & Paper-Text Recipe")
     ax.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.5)
 
     # --- Panel B: On-Device Android ARM64 Latency Pareto (4T FP32, Median + Mean whisker for high CV) ---
@@ -308,30 +308,30 @@ def make_fig2_exp036() -> None:
     # --- Panel A: Paired Bootstrap CIs vs Locked Rerun Decision Margin (-1.50 pp) ---
     ax = axes[0]
     rows = [
-        ("Primary: Compact_pub − SLAMSS\n(Macro-F1, best inner_val)", s["primary_decision"], True),
-        ("Sens.: Compact_orig − SLAMSS\n(Macro-F1, best inner_val)", s["sensitivity_checks"]["compact_orig_vs_slamss_best"], False),
-        ("Sens.: Compact_pub − SLAMSS\n(Macro-F1, epoch 500)", s["sensitivity_checks"]["winning_vs_slamss_final500"], False),
-        ("Sens.: Compact_orig − SLAMSS\n(Macro-F1, epoch 500)", s["sensitivity_checks"]["compact_orig_vs_slamss_final500"], False),
-        ("Sec.: Accuracy (Primary pair)", s["secondary_metrics_primary_pair"]["accuracy"], False),
-        ("Sec.: Weighted-F1 (Primary pair)", s["secondary_metrics_primary_pair"]["weighted_f1"], False),
-        ("Sec.: Cohen's κ×100 (Primary pair)", s["secondary_metrics_primary_pair"]["kappa"], False),
+        ("Primary: Compact_pub − SLAMSS\n(Macro-F1, best inner_val)", s["primary_decision"], True, False),
+        ("Sens.: Compact_orig − SLAMSS\n(Macro-F1, best inner_val)", s["sensitivity_checks"]["compact_orig_vs_slamss_best"], False, False),
+        ("Diag.: Compact_pub − SLAMSS\n(Macro-F1, unstopped ep 500)", s["sensitivity_checks"]["winning_vs_slamss_final500"], False, True),
+        ("Diag.: Compact_orig − SLAMSS\n(Macro-F1, unstopped ep 500)", s["sensitivity_checks"]["compact_orig_vs_slamss_final500"], False, True),
+        ("Sec.: Accuracy (Primary pair)", s["secondary_metrics_primary_pair"]["accuracy"], False, False),
+        ("Sec.: Weighted-F1 (Primary pair)", s["secondary_metrics_primary_pair"]["weighted_f1"], False, False),
+        ("Sec.: Cohen's κ×100 (Primary pair)", s["secondary_metrics_primary_pair"]["kappa"], False, False),
     ]
     y_pos = np.arange(len(rows))[::-1]
     ax.axvline(-1.5, color=C_RED, lw=1.4, ls="--", label="Locked rerun margin (−1.50 pp)")
     ax.axvline(0.0, color="#2C3E50", lw=0.9, ls=":")
     ax.axvspan(-2.3, -1.5, color=C_RED, alpha=0.07)
 
-    for yp, (lbl, rec, is_prim) in zip(y_pos, rows):
+    for yp, (lbl, rec, is_prim, is_diag) in zip(y_pos, rows):
         d = rec["delta_mean_pp"]
         lo = rec["ci_low_pp"]
         hi = rec["ci_high_pp"]
         v = rec["verdict"]
-        col = C_TEAL if "PASS" in v else C_AMBER
+        col = C_SLATE if is_diag else (C_TEAL if "PASS" in v else C_AMBER)
         lw = 2.4 if is_prim else 1.6
         ms = 7.0 if is_prim else 5.5
         ax.errorbar([d], [yp], xerr=[[d - lo], [hi - d]], fmt="o", color=col,
                     ecolor=col, elinewidth=lw, capsize=3.5, ms=ms, zorder=4)
-        tag = "PASS" if "PASS" in v else "INCONC."
+        tag = "sup. diag." if is_diag else ("PASS" if "PASS" in v else "INCONC.")
         ax.text(hi + 0.12, yp, f"{d:+.2f} [{lo:+.2f}, {hi:+.2f}] ({tag})",
                 va="center", ha="left", fontsize=6.4, fontweight="bold" if is_prim else "normal", color=col)
 
@@ -340,7 +340,7 @@ def make_fig2_exp036() -> None:
     ax.set_xlim(-2.3, 8.6)
     ax.set_ylim(-0.6, len(rows) - 0.15)
     ax.set_xlabel("Paired Difference: Compact-BiGRU − SLAMSS-IFS (pp, N=47)")
-    ax.set_title("(A) Published-Recipe Paired CIs vs. Rerun Rule")
+    ax.set_title("(A) Paper-Text Recipe Paired CIs vs. Rerun Rule")
     ax.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.3)
 
     # --- Panel B: 500-epoch inner_val trajectories (5-fold mean +/- SD) ---

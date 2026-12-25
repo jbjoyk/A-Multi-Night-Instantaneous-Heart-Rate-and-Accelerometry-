@@ -34,9 +34,11 @@
 | Comparison | Δ Macro-F1 (pp) | 95% Bootstrap CI (pp) | Win / Loss (of 47) | Verdict (`> −1.50 pp`) |
 | :--- | :---: | :---: | :---: | :---: |
 | **Primary: `Compact_pub − SLAMSS` (best `inner_val`)** | **`−0.22`** | **`[−1.32, +0.83]`** | **`25 / 22`** | **`PASS (No Worse)`** |
-| Sensitivity: `Compact_orig − SLAMSS` (best `inner_val`) | `+0.22` | `[−0.75, +1.14]` | `24 / 23` | `PASS (No Worse)` |
-| Sensitivity: `Compact_pub − SLAMSS` (epoch 500) | `+3.30` | `[+1.87, +4.61]` | `37 / 10` | `PASS (No Worse)` |
-| Sensitivity: `Compact_orig − SLAMSS` (epoch 500) | `+2.81` | `[+1.67, +3.93]` | `37 / 10` | `PASS (No Worse)` |
+| Sensitivity: `Compact_orig − SLAMSS` (best `inner_val`) | `+0.22` | `[−0.75, +1.14]` | `29 / 18` | `PASS (No Worse)` |
+| Diagnostic: `Compact_pub − SLAMSS` (epoch 500) | `+3.30` | `[+1.87, +4.61]` | `38 / 9` | `n/a (superiority diag.)` |
+| Diagnostic: `Compact_orig − SLAMSS` (epoch 500) | `+2.81` | `[+1.67, +3.93]` | `35 / 12` | `n/a (superiority diag.)` |
+
+> **Erratum (2026-12-25):** An earlier revision of this table manually transcribed `24 / 23`, `37 / 10`, and `37 / 10` for the bottom three rows because `evaluate_exp036.py` printed `win/loss` to stdout only for the primary row (`25 / 22`). The counts above (`29 / 18`, `38 / 9`, `35 / 12`; zero ties across all `N = 47` subjects) match `exp036_subject_metrics.csv` and `exp036_summary.json` verbatim (reconciliation logged in `experiments/EXP-037_engineering_fixes/pre_send_checks.json`).
 
 ## 5. Key Takeaways
 
